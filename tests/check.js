@@ -1,0 +1,221 @@
+#!/usr/bin/env node
+/* Playwright QA for the built site (_site) served under /BlueMinch-website/.
+   Checks: console/page errors, failed requests, broken internal links, horizontal overflow at 360/390/1440,
+   one <h1>, unique titles + descriptions, alt text, mobile menu, filters, form validation + mocked submit,
+   reduced motion. `--screenshots` also writes docs/screenshots/after/*.png.  Writes docs/TEST-REPORT.md. */
+process.env.PORT = process.env.PORT || '8090';
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const server = require('../scripts/serve.js');
+const BASE = `http://localhost:${process.env.PORT}/BlueMinch-website/`;
+const SHOTS = process.argv.includes('--screenshots');
+const OUTDIR = 'docs/screenshots/after';
+
+const sitemap = fs.readFileSync('_site/sitemap.xml', 'utf8');
+const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
+const origin = new URL(site.site.url).origin + new URL(site.site.url).pathname.replace(/\/?$/, '/');
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(origin.replace(/\/$/, ''), '').replace(/^\//, ''));
+paths.push('404.html');
+const slug = (p) => (p === '' ? 'home' : p.replace(/\.html$/, '').replace(/\/$/, '').replace(/\//g, '-'));
+
+const results = { pages: [], links: { checked: 0, broken: [] }, forms: [], interactions: [], failures: [] };
+const fail = (m) => { results.failures.push(m); console.log('  ✗ ' + m); };
+const pass = (m) => console.log('  ✓ ' + m);
+
+async function settle(page) {
+  await page.evaluate(() => document.querySelectorAll('.reveal,.split').forEach((e) => e.classList.add('in')));
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1300); // let any running count-up finish, then pin final values for stable screenshots
+  await page.evaluate(() => document.querySelectorAll('[data-count]').forEach((e) => { e.textContent = e.dataset.count; e.removeAttribute('data-count'); }));
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  if (SHOTS) fs.mkdirSync(OUTDIR, { recursive: true });
+  const titles = new Map(), descs = new Map(), links = new Set();
+
+  for (const p of paths) {
+    const row = { path: '/' + p, errors: [], overflow: {} };
+    for (const [vp, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844], ['small', 360, 740]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: vp === 'desktop' ? 1 : 2 });
+      const page = await ctx.newPage();
+      page.on('console', (m) => m.type() === 'error' && row.errors.push(`[${vp}] console: ${m.text()}`));
+      page.on('pageerror', (e) => row.errors.push(`[${vp}] pageerror: ${e.message}`));
+      page.on('response', (r) => { if (r.status() >= 400 && !(p === '404.html' && r.url().endsWith('404.html'))) row.errors.push(`[${vp}] ${r.status()} ${r.url()}`); });
+      const resp = await page.goto(BASE + p, { waitUntil: 'networkidle' });
+      row.status = resp.status();
+      await settle(page);
+      const ov = await page.evaluate(() => {
+        const sw = document.documentElement.scrollWidth, iw = window.innerWidth;
+        const offenders = sw > iw ? [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.marquee,.army-strip,.mmenu,.vmodal,.sticky-cta,.skip'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className) : [];
+        return { sw, iw, offenders };
+      });
+      row.overflow[vp] = ov.sw > ov.iw ? ov : 'ok';
+      if (vp === 'desktop') {
+        const info = await page.evaluate(() => ({
+          title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content,
+          h1: document.querySelectorAll('h1').length, lang: document.documentElement.lang,
+          canonical: !!document.querySelector('link[rel=canonical]'), og: !!document.querySelector('meta[property="og:image"]'),
+          ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { return JSON.parse(s.textContent)['@type']; } catch (e) { return 'INVALID'; } }),
+          noAlt: [...document.querySelectorAll('img')].filter((i) => !i.hasAttribute('alt')).length,
+          landmarks: ['header', 'main', 'footer', 'nav'].every((t) => document.querySelector(t)),
+          links: [...document.querySelectorAll('a[href]')].map((a) => a.href)
+        }));
+        Object.assign(row, { title: info.title, h1: info.h1, ld: info.ld, noAlt: info.noAlt });
+        if (p !== '404.html') { titles.set(info.title, (titles.get(info.title) || 0) + 1); descs.set(info.desc, (descs.get(info.desc) || 0) + 1); }
+        if (info.h1 !== 1) row.errors.push(`h1 count ${info.h1}`);
+        if (info.noAlt) row.errors.push(`${info.noAlt} img without alt`);
+        if (!info.landmarks) row.errors.push('missing landmark');
+        if (info.ld.includes('INVALID')) row.errors.push('invalid JSON-LD');
+        if (!info.canonical || !info.og || !info.desc) row.errors.push('missing canonical/og/description');
+        info.links.filter((u) => u.startsWith(BASE)).forEach((u) => links.add(u.split('#')[0]));
+      }
+      if (SHOTS && (vp === 'desktop' || vp === 'mobile')) {
+        await page.screenshot({ path: `${OUTDIR}/${slug(p)}-${vp}.png`, fullPage: true });
+        if (p === '' || p === 'work/' || p === 'solutions/ai-video-ads/') await page.screenshot({ path: `${OUTDIR}/${slug(p)}-${vp}-hero.png` });
+      }
+      await ctx.close();
+    }
+    if (row.status !== (p === '404.html' ? 404 : 200) && !(p === '404.html' && row.status === 200)) row.errors.push('HTTP ' + row.status);
+    Object.entries(row.overflow).forEach(([vp, o]) => { if (o !== 'ok') row.errors.push(`overflow at ${vp}: ${o.sw}px > ${o.iw}px ${o.offenders.join(', ')}`); });
+    console.log(`${row.errors.length ? '✗' : '✓'} /${p}  ${row.title || ''}`);
+    row.errors.forEach((e) => fail(`/${p}: ${e}`));
+    results.pages.push(row);
+  }
+
+  // Unique titles/descriptions
+  [...titles].filter(([, n]) => n > 1).forEach(([t]) => fail('duplicate title: ' + t));
+  [...descs].filter(([, n]) => n > 1).forEach(([t]) => fail('duplicate description: ' + t));
+
+  // Internal links
+  for (const u of links) {
+    const r = await fetch(u, { redirect: 'follow' });
+    results.links.checked++;
+    if (r.status !== 200) { results.links.broken.push(`${r.status} ${u}`); fail('broken link ' + r.status + ' ' + u); }
+  }
+  pass(`${results.links.checked} unique internal links checked, ${results.links.broken.length} broken`);
+
+  // Interactions
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const it = async (name, fn) => { try { await fn(); results.interactions.push([name, 'pass']); pass(name); } catch (e) { results.interactions.push([name, 'FAIL: ' + e.message]); fail(name + ': ' + e.message); } };
+  const assert = (c, m) => { if (!c) throw new Error(m); };
+
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await it('Mobile menu opens full-screen and closes with Escape', async () => {
+    await page.click('[data-burger]'); assert(await page.isVisible('#mmenu'), 'menu not visible');
+    const box = await page.locator('#mmenu').boundingBox(); assert(box.width >= 389, 'menu not full width');
+    await page.keyboard.press('Escape'); assert(!(await page.isVisible('#mmenu')), 'menu did not close');
+  });
+  await it('Sticky mobile CTA appears after scrolling', async () => {
+    await page.evaluate(() => scrollTo(0, 1600)); await page.waitForTimeout(400);
+    assert(await page.evaluate(() => document.querySelector('[data-sticky-cta]').classList.contains('show')), 'not shown');
+  });
+  await page.goto(BASE + 'work/', { waitUntil: 'networkidle' });
+  await it('Work filter shows only the chosen category', async () => {
+    await page.click('[data-filters="#work-grid"]:not([data-key]) button[data-filter="UGC"]');
+    const cats = await page.$$eval('#work-grid .vt:not([hidden])', (els) => els.map((e) => e.dataset.cat));
+    assert(cats.length > 0 && cats.every((c) => c === 'UGC'), 'got ' + cats.join(','));
+    assert(page.url().includes('cat=UGC'), 'URL not updated');
+  });
+  await it('Work AI-ads sub-filter narrows to one type', async () => {
+    await page.click('[data-filters="#work-grid"]:not([data-key]) button[data-filter="AI Ads"]');
+    assert(await page.isVisible('.filters-sub'), 'sub filters hidden');
+    await page.click('.filters-sub button[data-filter="Avatar Ads"]');
+    const subs = await page.$$eval('#work-grid .vt:not([hidden])', (els) => els.map((e) => e.dataset.sub));
+    assert(subs.length === 1 && subs[0] === 'Avatar Ads', 'got ' + subs.join(','));
+  });
+  await page.goto(BASE + 'work/?cat=MicroDrama', { waitUntil: 'networkidle' });
+  await it('Work ?cat= deep link preselects filter', async () => {
+    const cats = await page.$$eval('#work-grid .vt:not([hidden])', (els) => els.map((e) => e.dataset.cat));
+    assert(cats.length && cats.every((c) => c === 'MicroDrama'), 'got ' + cats.join(','));
+  });
+  await page.goto(BASE + 'solutions/ai-video-ads/', { waitUntil: 'networkidle' });
+  await it('AI Video Ads page has the 6 PRD portfolio filters', async () => {
+    const f = await page.$$eval('#svc-grid', () => [...document.querySelectorAll('[data-filters="#svc-grid"] button')].map((b) => b.textContent.trim()));
+    assert(f.length === 7, 'got ' + f.join('|'));
+  });
+  await it('Video tile opens the modal player (lazy src), full-screen control, Escape closes', async () => {
+    // No real videos are supplied yet, so inject a playable tile into the served HTML before main.js binds.
+    const vp = await ctx.newPage();
+    await vp.route(BASE + 'work/', async (r) => { const res = await r.fetch(); let b = await res.text();
+      b = b.replace('<div class="vgrid vgrid-work" id="work-grid">', '<div class="vgrid vgrid-work" id="work-grid"><figure class="vt" data-cat="UGC"><button class="vt-frame" id="qa-vid" type="button" data-video="about:blank" data-type="embed" data-title="QA video">play</button></figure>');
+      r.fulfill({ response: res, body: b }); });
+    await vp.goto(BASE + 'work/', { waitUntil: 'networkidle' });
+    await vp.click('#qa-vid');
+    assert(await vp.isVisible('#vmodal'), 'modal not open');
+    assert(await vp.$('#vmodal iframe'), 'player not injected');
+    assert(await vp.isVisible('#vmodal [data-vfs]'), 'no fullscreen button');
+    await vp.keyboard.press('Escape'); assert(!(await vp.isVisible('#vmodal')), 'did not close');
+    assert(!(await vp.$('#vmodal iframe')), 'player not torn down');
+    await vp.close();
+  });
+
+  // Forms
+  const formPages = [['enquiry', 'enquire/'], ['contact', 'contact/'], ['academy', 'academy/'], ['careers', 'careers/']];
+  for (const [id, p] of formPages) {
+    await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    const f = `form[data-form="${id}"]`;
+    const rec = { form: id, page: '/' + p };
+    await it(`[${id}] empty submit is blocked with inline errors`, async () => {
+      await page.click(`${f} button[type=submit]`);
+      rec.emptyErrors = await page.$$eval(`${f} [aria-invalid=true]`, (e) => e.length);
+      assert(rec.emptyErrors > 0, 'no errors'); assert(await page.isVisible(`${f} .form-errsum`), 'no summary');
+    });
+    await it(`[${id}] invalid email is rejected`, async () => {
+      await page.fill(`${f} input[type=email]`, 'not-an-email'); await page.click(`${f} button[type=submit]`);
+      assert(await page.getAttribute(`${f} input[type=email]`, 'aria-invalid') === 'true', 'email accepted');
+    });
+    // fill valid
+    await page.evaluate((sel) => {
+      const form = document.querySelector(sel);
+      form.querySelectorAll('input,select,textarea').forEach((el) => {
+        if (el.name === '_gotcha' || el.closest('[data-only][hidden]')) return;
+        if (el.type === 'checkbox') { if (el.required || el.closest('[data-req-group]')) { const g = el.closest('[data-req-group]'); if (!g || !g.querySelector('input:checked')) el.checked = true; } return; }
+        if (el.type === 'radio') return;
+        if (el.tagName === 'SELECT') { if (el.required) el.selectedIndex = 1; return; }
+        if (!el.required) return;
+        el.value = el.type === 'email' ? 'qa@example.com' : el.type === 'url' ? 'https://example.com/brief' : el.type === 'tel' ? '+00 0000 000000' : el.tagName === 'TEXTAREA' ? 'Automated QA test message — please ignore this submission.' : 'QA Tester';
+      });
+    }, f);
+    await it(`[${id}] valid submit with no endpoint shows "not connected" and sends nothing`, async () => {
+      let sent = false; page.on('request', (r) => { if (r.method() === 'POST') sent = true; });
+      await page.click(`${f} button[type=submit]`);
+      const s = await page.textContent(`${f} .form-status`);
+      assert(/not connected/i.test(s), 'status: ' + s); assert(!sent, 'a POST was sent');
+    });
+    await it(`[${id}] valid submit posts JSON to a configured endpoint`, async () => {
+      let body = null;
+      await page.route('https://formspree.test/**', (r) => { body = r.request().postDataJSON(); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+      await page.evaluate((fid) => { window.BM.forms[fid].endpoint = 'https://formspree.test/f/qa'; }, id);
+      await page.click(`${f} button[type=submit]`);
+      await page.waitForFunction((sel) => /Received/.test(document.querySelector(sel + ' .form-status').textContent), f);
+      assert(body && body._form === id && body.email === 'qa@example.com', 'bad payload');
+      rec.payloadKeys = Object.keys(body).length;
+    });
+    results.forms.push(rec);
+  }
+  await page.goto(BASE + 'enquire/?type=brief', { waitUntil: 'networkidle' });
+  await it('Enquiry ?type=brief preselects brief and reveals the assets field', async () => {
+    assert(await page.isChecked('input[name=type][value=brief]'), 'not checked'); assert(await page.isVisible('#assets'), 'assets hidden');
+  });
+  await ctx.close();
+
+  const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const rp = await rctx.newPage(); await rp.goto(BASE, { waitUntil: 'networkidle' });
+  await it('prefers-reduced-motion: content visible without animation', async () => {
+    const op = await rp.$eval('.s-numbers .reveal', (e) => getComputedStyle(e).opacity);
+    const anim = await rp.$eval('.marquee-track', (e) => getComputedStyle(e).animationName);
+    assert(op === '1' && anim === 'none', `opacity ${op}, animation ${anim}`);
+  });
+  await rctx.close();
+  await browser.close(); server.close();
+
+  // Report
+  const ok = results.failures.length === 0;
+  const md = `# QA report\n\nGenerated ${new Date().toISOString()} by \`npm test\` (Playwright ${require('playwright/package.json').version}).\n\n**Result: ${ok ? 'PASS' : 'FAIL'}** — ${results.pages.length} pages × 3 viewports (1440 / 390 / 360), ${results.links.checked} internal links, ${results.interactions.length} interaction checks.\n\n| Page | HTTP | h1 | JSON-LD | Overflow 1440 / 390 / 360 | Errors |\n|---|---|---|---|---|---|\n${results.pages.map((r) => `| \`${r.path}\` | ${r.status} | ${r.h1} | ${(r.ld || []).join(', ')} | ${['desktop', 'mobile', 'small'].map((v) => (r.overflow[v] === 'ok' ? 'ok' : 'OVERFLOW')).join(' / ')} | ${r.errors.length ? r.errors.join('<br>') : 'none'} |`).join('\n')}\n\n## Interactions & forms\n\n| Check | Result |\n|---|---|\n${results.interactions.map(([n, r]) => `| ${n} | ${r} |`).join('\n')}\n\n## Broken links\n\n${results.links.broken.length ? results.links.broken.map((b) => '- ' + b).join('\n') : 'None.'}\n`;
+  fs.writeFileSync('docs/TEST-REPORT.md', md);
+  console.log(`\n${ok ? 'PASS' : 'FAIL'}: ${results.failures.length} failure(s). Report → docs/TEST-REPORT.md`);
+  process.exit(ok ? 0 : 1);
+})().catch((e) => { console.error(e); server.close(); process.exit(1); });
