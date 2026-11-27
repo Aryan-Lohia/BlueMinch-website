@@ -1,0 +1,143 @@
+// Six Solutions pages (PRD §8.1, §4.3, §5, §10). AI Video Ads hero/portfolio/capabilities follow PRD §10 exactly;
+// everything else is built from the PRD tagline repository + figures + the client's previous site (inferred spec).
+const servicePage = require('../partials/service');
+const { chip, label, btn, esc } = require('../lib');
+const nav = require('../partials/nav');
+
+const sample = (ctx) => ({ q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Send us your brief</a> and we’ll agree what the sample covers.` });
+const pricing = { q: 'How does pricing work?', a: 'We quote per brief, based on formats, volume and timelines. Share your requirements for a proposal.' };
+
+const pages = [
+  servicePage({
+    name: 'AI Video Ads', path: 'solutions/ai-video-ads/', category: 'AI Ads', subFilters: true,
+    spec: 'prd-partial',
+    title: 'AI Video Ads — High-volume AI ad production',
+    description: 'High-volume AI video ad production for brands that need continuous creative output, fast turnaround and scalable execution. Send the script — we build production-ready creatives at speed.',
+    hero: `Make more ads. ${chip('reel')} Find more winners.`,
+    sub: '“High-volume AI video ad production built for brands that never stop testing. Send us your scripts, references and requirements. We’ll turn them into production-ready creatives at speed.”',
+    explore: 'Explore Our Work',
+    portfolioH: 'Yes, that’s AI. Look again.',
+    capsH: 'If you can script it, we can build it.',
+    caps: ['AI UGC', 'AI Avatar Ads', 'Product Demonstrations', 'AI Storytelling', 'Multiple Creative Variations', 'Multilingual Video Ads', 'Editing and Final Delivery'],
+    capsNote: 'We prefer client-provided scripts and storyboards. We can support additional creative requirements — but what we sell is execution.',
+    stats: ['adTat', 'aiMinutes', 'languages'],
+    statement: `Everyone has AI. ${chip('pop')} Not everyone has an army.`,
+    statementSub: 'More creatives. Less waiting. AI is the tool — execution is the advantage.',
+    processH: 'Give us a script. Start the clock.',
+    process: [{ t: 'Send your script', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Unleash the army', d: 'The right team on your volume.' }, { t: 'Perfect every frame', d: 'Human quality checks on every creative.' }, { t: 'Delivered ready to launch', d: 'In the formats and languages you need.' }],
+    faq: (ctx) => [
+      { q: 'How fast can you deliver AI ads?', a: `Standard briefs are built for ${ctx.fig('adTat')} turnaround. Complex briefs follow timelines agreed up front.` },
+      { q: 'Can you create variations for testing?', a: 'Yes — multiple creative variations is a core capability, so you can test hooks, visuals, languages and calls to action.' },
+      { q: 'Do I need to supply a script?', a: 'We prefer client-provided scripts and storyboards. We can support additional creative requirements when needed.' },
+      sample(ctx), pricing],
+    cta: 'Give us a script. Start the clock.'
+  }),
+  servicePage({
+    name: 'AI MicroDrama', path: 'solutions/ai-microdrama/', category: 'MicroDrama', spec: 'inferred',
+    title: 'AI MicroDrama — Episodic AI series production',
+    description: 'AI MicroDrama production at breakneck speed: entire episodic series with consistent characters and worlds, from your script.',
+    hero: `Fiction. ${chip('reel')} Without limits.`,
+    sub: 'Your script. An entire universe. Binge-worthy content at breakneck speed.',
+    portfolioH: 'Anyone can make a scene. We make entire series.',
+    capsH: 'More drama. Less production drama.',
+    caps: ['Episodic series production', 'Consistent characters and environments', 'Cinematic execution', 'Sound design and finishing', 'Script-to-screen delivery'],
+    stats: ['dramaHours', 'dramaTat', 'dramaCapacity'],
+    statement: `Binge-worthy content. ${chip('pop')} Breakneck speed.`,
+    statementSub: 'Your next cliffhanger starts here.',
+    processH: 'Your script. An entire universe.',
+    process: [{ t: 'The blueprint', d: 'Script, characters, episode plan.' }, { t: 'World building', d: 'Characters and environments locked for consistency.' }, { t: 'Lights. AI. Action.', d: 'Episodes produced in sequence.' }, { t: 'The finishing touch', d: 'Edit, sound and quality checks.' }, { t: 'Ready for the binge', d: 'Delivered to your platform specs.' }],
+    faq: (ctx) => [
+      { q: 'How long does a series take?', a: `A standard MicroDrama turnaround is ${ctx.fig('dramaTat')}, depending on length, complexity and approvals.` },
+      { q: 'How much can you produce each month?', a: `Our MicroDrama capacity is ${ctx.fig('dramaCapacity')}, and we’ve produced ${ctx.fig('dramaHours')} so far.` },
+      sample(ctx), pricing],
+    cta: 'Give us a story. We’ll give it a world.'
+  }),
+  servicePage({
+    name: 'White-Label Video Production', path: 'solutions/white-label-video-production/', category: 'Video Editing', spec: 'inferred',
+    title: 'White-Label Video Production for agencies',
+    description: 'White-label video production for creative agencies: plug in Blue Minch’s production army, deliver under your brand, and scale without growing your payroll.',
+    hero: `Your brand. ${chip('blue')} Our army.`,
+    sub: 'Take on bigger clients. Accept bigger briefs. Deliver more content. We become the invisible production force behind your agency.',
+    portfolioH: 'We make it. You own the spotlight.',
+    capsH: 'Say yes to bigger briefs.',
+    caps: ['Video editing', 'AI video production', 'Performance creatives', 'Motion graphics', 'Podcasts', 'Multilingual content'],
+    stats: ['professionals', 'expansion', 'languages'],
+    statement: `Scale your agency. ${chip('pop')} Not your payroll.`,
+    statementSub: 'Your clients stay yours. Your success. Our best-kept secret.',
+    processH: 'You win the client. We handle the rest.',
+    process: [{ t: 'Get aligned', d: 'Your standards, formats and workflow.' }, { t: 'Test our execution', d: 'Start with a free sample.' }, { t: 'Plug in our army', d: 'A team sized to your pipeline.' }, { t: 'Deliver under your brand', d: 'Your name on the work.' }, { t: 'Grow together', d: 'Scale up as you win more.' }],
+    faq: (ctx) => [
+      { q: 'Will you ever contact our clients?', a: 'No — unless you explicitly ask us to. Your clients stay yours.' },
+      { q: 'Can you work under an NDA?', a: 'Yes, subject to agreed terms.' },
+      { q: 'How quickly can you add capacity?', a: `We can expand the workforce in ${ctx.fig('expansion')}.` },
+      sample(ctx), pricing],
+    cta: 'Go win bigger clients.'
+  }),
+  servicePage({
+    name: 'UGC Content', path: 'solutions/ugc-content/', category: 'UGC', spec: 'inferred',
+    title: 'UGC Content — Real and AI creators at scale',
+    description: 'UGC video production at scale with real creators and AI creators — content that looks organic and is built to scale, in ten languages.',
+    hero: `Looks organic. ${chip('photo')} Built to scale.`,
+    sub: 'Real creators. AI creators. Content that feels native to the feed.',
+    portfolioH: 'Made for the feed. Not the billboard.',
+    split: [{ h: 'Real humans', items: ['Real creators on camera', 'Physical products in hand', 'Regional languages'] }, { h: 'Virtual humans', items: ['Custom AI characters', 'Rapid variations', 'Multilingual production'] }],
+    capsH: 'More faces. More creative firepower.',
+    caps: ['Creator selection', 'High-volume production', 'Creative variations', 'Ten languages', 'Physical and digital products', 'Agreed usage rights'],
+    stats: ['ugcCreators', 'ugcCapacity', 'ugcTat'],
+    statement: `Your feed needs feeding. ${chip('pop')} We’ve got the content.`,
+    processH: 'Brief to feed. Without the chaos.',
+    process: [{ t: 'Drop your brief', d: 'Product, audience, angles.' }, { t: 'Find your faces', d: 'Creators or AI characters.' }, { t: 'Create at scale', d: 'Variations built in.' }, { t: 'Quality check', d: 'Against the agreed brief.' }, { t: 'Ship. Test. Repeat.', d: 'Feed the feed.' }],
+    faq: (ctx) => [
+      { q: 'What’s the turnaround?', a: `Typically ${ctx.fig('ugcTat')}, subject to creator availability and product logistics.` },
+      { q: 'Do creators post the content?', a: `UGC is delivered to you. If you want creators to post, see <a href="${ctx.url('solutions/influencer-marketing/')}">influencer marketing</a>.` },
+      sample(ctx), pricing],
+    cta: 'Your feed needs feeding. We’ve got the content.'
+  }),
+  servicePage({
+    name: 'Podcast Editing', path: 'solutions/podcast-editing/', category: 'Podcasts', spec: 'inferred',
+    title: 'Podcast Editing — Episodes and short-form cuts',
+    description: 'Podcast post-production: full episodes, multi-camera edits, audio clean-up and short-form clips from every recording.',
+    hero: `You do the talking. ${chip('reel')} We make it worth watching.`,
+    sub: 'From raw conversations to polished episodes and scroll-stopping short-form content.',
+    portfolioH: 'Good conversations. Great execution.',
+    capsH: 'One conversation. Endless content.',
+    caps: ['Full-length episode editing', 'Multi-camera editing', 'Audio post-production', 'Short-form repurposing', 'Captions and graphics', 'Trailers'],
+    stats: [],
+    statement: `Record. ${chip('blue')} Upload. Done.`,
+    statementSub: 'Consistent schedules, consistent branding, more content from every recording.',
+    processH: 'Record. Upload. Done.',
+    process: [{ t: 'Send your recording', d: 'Raw audio and video files.' }, { t: 'Establish your style', d: 'Look, sound, captions, cuts.' }, { t: 'We handle post-production', d: 'Episodes and clips.' }, { t: 'Ready to publish', d: 'On your schedule.' }],
+    faq: (ctx) => [
+      { q: 'Do you record podcasts?', a: 'This service focuses on post-production — you record, we do the rest.' },
+      { q: 'What’s the turnaround?', a: 'It depends on episode length and complexity; we agree a publishing schedule up front.' },
+      sample(ctx), pricing],
+    cta: 'Keep talking. We’ll keep creating.'
+  }),
+  servicePage({
+    name: 'Influencer Marketing', path: 'solutions/influencer-marketing/', spec: 'inferred',
+    title: 'Influencer Marketing — Relevance over reach',
+    description: 'Influencer campaigns built on relevance: creator discovery, outreach, creative alignment and campaign execution across a 100+ influencer network.',
+    hero: `Less celebrity. ${chip('pop')} More relevance.`,
+    sub: 'The right creators. The right audience. The right execution.',
+    intro: { k: '01 — Approach', h: 'Smaller followings. Meaningful connections.', p: 'We match brands with creators whose audiences actually fit — relevance over vanity metrics.' },
+    capsH: 'You set the goal. We handle the moving parts.',
+    caps: ['Creator discovery', 'Outreach', 'Creative alignment', 'Content review', 'Campaign execution', 'Agreed usage rights'],
+    stats: ['influencers'],
+    statement: `Find your people. ${chip('blue')} We’ll handle the rest.`,
+    processH: 'From brief to buzz.',
+    process: [{ t: 'Understand your brand', d: 'Goals and audience.' }, { t: 'Find the right creators', d: 'From our network.' }, { t: 'Coordinate the campaign', d: 'Briefs, timelines, reviews.' }, { t: 'Review and go live', d: 'Content checked before posting.' }],
+    faq: (ctx) => [{ q: 'How big is your creator network?', a: `Our influencer network is ${ctx.fig('influencers')} creators.` }, sample(ctx), pricing],
+    cta: 'Find your people. We’ll handle the rest.', ctaPrimary: 'Discuss Your Campaign'
+  })
+];
+
+// Solutions hub (added so /solutions/ resolves; not one of the PRD's 15 pages)
+pages.push({
+  path: 'solutions/', title: 'Solutions — Six ways to put the army to work', navTitle: 'Solutions', spec: 'added',
+  description: 'Blue Minch solutions: AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing.',
+  body(ctx) {
+    return `<section class="s-hero s-hero-inner"><div class="wrap">${label('Solutions')}<h1 id="h1" class="h1 split">Pick your ${chip('blue')} firepower.</h1><p class="lead reveal">Six production solutions. One army behind all of them.</p></div></section>
+<section class="s-firepower"><div class="wrap"><ol class="svc-list">${nav.solutions.map((n, i) => `<li class="svc ${n.flagship ? 'svc-flag' : i === 5 ? 'svc-minor' : ''} reveal"><a href="${ctx.url(n.path)}"><span class="svc-n mono">0${i + 1}</span><span class="svc-name">${esc(n.name)}</span><span class="svc-d">${esc(n.blurb)}</span><span class="svc-go mono">View service →</span></a></li>`).join('')}</ol></div></section>`;
+  }
+});
+module.exports = pages;
