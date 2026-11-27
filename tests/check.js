@@ -26,6 +26,12 @@ const pass = (m) => console.log('  ✓ ' + m);
 async function settle(page) {
   await page.evaluate(() => document.querySelectorAll('.reveal,.split').forEach((e) => e.classList.add('in')));
   await page.evaluate(() => document.fonts.ready);
+  // walk the page so lazy illustrations load, then wait for every image
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.8)) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
+    await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+    window.scrollTo(0, 0);
+  });
   await page.waitForTimeout(1300); // let any running count-up finish, then pin final values for stable screenshots
   await page.evaluate(() => document.querySelectorAll('[data-count]').forEach((e) => { e.textContent = e.dataset.count; e.removeAttribute('data-count'); }));
 }
@@ -48,7 +54,7 @@ async function settle(page) {
       await settle(page);
       const ov = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, iw = window.innerWidth;
-        const offenders = sw > iw ? [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.marquee,.army-strip,.mmenu,.vmodal,.sticky-cta,.skip'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className) : [];
+        const offenders = sw > iw ? [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.marquee,.army-strip,.hstrip,.mmenu,.vmodal,.sticky-cta,.skip'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className) : [];
         return { sw, iw, offenders };
       });
       row.overflow[vp] = ov.sw > ov.iw ? ov : 'ok';
@@ -59,6 +65,9 @@ async function settle(page) {
           canonical: !!document.querySelector('link[rel=canonical]'), og: !!document.querySelector('meta[property="og:image"]'),
           ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { return JSON.parse(s.textContent)['@type']; } catch (e) { return 'INVALID'; } }),
           noAlt: [...document.querySelectorAll('img')].filter((i) => !i.hasAttribute('alt')).length,
+          brokenImg: [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
+          sameAdj: (() => { const secs = [...document.querySelectorAll('main > section')]; const sig = (el) => ({ L: [...el.classList].find((c) => c.startsWith('L-')) || 'none', T: [...el.classList].find((c) => c.startsWith('tone-')) || 'none' });
+            const bad = []; secs.forEach((el, i) => { const a = sig(el); if (a.L === 'none' || a.T === 'none') bad.push('untagged:' + el.className); if (i) { const b = sig(secs[i - 1]); if (a.L === b.L || a.T === b.T) bad.push(b.L + '/' + b.T + ' → ' + a.L + '/' + a.T); } }); return bad; })(),
           landmarks: ['header', 'main', 'footer', 'nav'].every((t) => document.querySelector(t)),
           links: [...document.querySelectorAll('a[href]')].map((a) => a.href)
         }));
@@ -66,6 +75,8 @@ async function settle(page) {
         if (p !== '404.html') { titles.set(info.title, (titles.get(info.title) || 0) + 1); descs.set(info.desc, (descs.get(info.desc) || 0) + 1); }
         if (info.h1 !== 1) row.errors.push(`h1 count ${info.h1}`);
         if (info.noAlt) row.errors.push(`${info.noAlt} img without alt`);
+        if (info.brokenImg.length) row.errors.push("broken images: " + info.brokenImg.join(", "));
+        if (info.sameAdj.length) row.errors.push("adjacent sections share layout/tone: " + info.sameAdj.join("; "));
         if (!info.landmarks) row.errors.push('missing landmark');
         if (info.ld.includes('INVALID')) row.errors.push('invalid JSON-LD');
         if (!info.canonical || !info.og || !info.desc) row.errors.push('missing canonical/og/description');
