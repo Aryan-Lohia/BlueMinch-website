@@ -1,0 +1,60 @@
+# QA report
+
+Generated 2026-11-27T20:08:31.371Z by `npm test` (Playwright 1.65.1).
+
+**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 25 interaction checks.
+
+| Page | HTTP | h1 | JSON-LD | Overflow 1440 / 390 / 360 | Errors |
+|---|---|---|---|---|---|
+| `/` | 200 | 1 | Organization, FAQPage | ok / ok / ok | none |
+| `/solutions/ai-video-ads/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/ai-microdrama/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/white-label-video-production/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/ugc-content/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/podcast-editing/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/influencer-marketing/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/work/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/about/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/infrastructure/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/academy/` | 200 | 1 | Organization, BreadcrumbList, FAQPage | ok / ok / ok | none |
+| `/careers/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/enquire/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/contact/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/privacy-policy/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/terms-and-conditions/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/404.html` | 200 | 1 |  | ok / ok / ok | none |
+
+## Interactions & forms
+
+| Check | Result |
+|---|---|
+| Mobile menu opens full-screen and closes with Escape | pass |
+| Sticky mobile CTA appears after scrolling | pass |
+| Work filter shows only the chosen category | pass |
+| Work AI-ads sub-filter narrows to one type | pass |
+| Work ?cat= deep link preselects filter | pass |
+| AI Video Ads page has the 6 PRD portfolio filters | pass |
+| Video tile opens the modal player (lazy src), full-screen control, Escape closes | pass |
+| [enquiry] empty submit is blocked with inline errors | pass |
+| [enquiry] invalid email is rejected | pass |
+| [enquiry] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [enquiry] valid submit posts JSON to a configured endpoint | pass |
+| [contact] empty submit is blocked with inline errors | pass |
+| [contact] invalid email is rejected | pass |
+| [contact] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [contact] valid submit posts JSON to a configured endpoint | pass |
+| [academy] empty submit is blocked with inline errors | pass |
+| [academy] invalid email is rejected | pass |
+| [academy] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [academy] valid submit posts JSON to a configured endpoint | pass |
+| [careers] empty submit is blocked with inline errors | pass |
+| [careers] invalid email is rejected | pass |
+| [careers] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [careers] valid submit posts JSON to a configured endpoint | pass |
+| Enquiry ?type=brief preselects brief and reveals the assets field | pass |
+| prefers-reduced-motion: content visible without animation | pass |
+
+## Broken links
+
+None.
