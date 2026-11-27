@@ -1,5 +1,6 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, showreel, photo, clientWall, timeline, ctaBand, chip } = require('../lib');
+const { esc, label, btn, videoTile, photo, clientWall, timeline, ctaBand, chip, art } = require('../lib');
+const SVC_ART = ['svc-ai-ads', 'svc-microdrama', 'svc-whitelabel', 'svc-ugc', 'svc-podcast', 'svc-influencer'];
 const nav = require('../partials/nav');
 
 module.exports = {
@@ -20,151 +21,163 @@ module.exports = {
       'Podcast Editing': 'From raw conversations to polished episodes and short-form cuts.',
       'Influencer Marketing': 'Smaller followings. Meaningful connections.'
     };
-    const chipKind = ['reel', 'pop', 'blue', 'photo', 'blue', 'photo'];
+    
     return `
-<!-- S01 Hero -->
-<section class="s-hero" aria-labelledby="h1">
+<!-- S01 Hero — L-hero / paper -->
+<section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-top mono reveal"><span>Blue Minch® / Video production</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
-    <h1 id="h1" class="display split">We make ${chip('reel')} videos.<br>A lot ${chip('pop')} of them.</h1>
+    <h1 id="h1" class="display split">We make ${chip('chip-lens', { eager: true })} videos.<br>A lot ${chip('chip-clapper', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
       <div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('work/'), 'Watch Our Work', 'ghost')}</div>
     </div>
   </div>
 </section>
-<section class="s-reel" aria-label="Showreel">
-  <div class="wrap-wide">${showreel(ctx, 'Blue Minch showreel')}</div>
+
+<!-- Full-bleed image band — L-bleed / image -->
+<section class="s-band L-bleed tone-image" aria-label="Production at volume">
+  <div class="band-media">${art(ctx, 'band-production', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
+  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p><p class="band-note mono">Original illustration — not client work</p></div>
 </section>
 
-<!-- S02 Client logos -->
-<section class="s-clients" aria-labelledby="clients-h">
-  <div class="wrap split-head">
-    <div>${label('01 — Clients')}<h2 id="clients-h" class="h2 reveal">Good company to be in.</h2></div>
-    <p class="reveal">“We work with ambitious brands that don’t have the luxury of waiting. Brands that need content at scale, fast execution and production partners who can keep up.”</p>
+<!-- S02 Client logos — L-marquee / white -->
+<section class="s-clients L-marquee tone-white" aria-labelledby="clients-h">
+  <div class="wrap center-head">
+    ${label('01 — Clients')}<h2 id="clients-h" class="h3 reveal">Good company to be in.</h2>
+    <p class="reveal small muted">“We work with ambitious brands that don’t have the luxury of waiting. Brands that need content at scale, fast execution and production partners who can keep up.”</p>
   </div>
   <div class="logo-band" aria-label="Clients: ${esc(clients.list.map((c) => c.name).join(', '))}">${clients.html}</div>
-  <div class="wrap"><p class="note mono">${esc(s.clientsNote)}</p></div>
+  <div class="wrap"><p class="note mono center">${esc(s.clientsNote)}</p></div>
 </section>
 
-<!-- S03 Production numbers -->
-<section class="s-numbers" aria-labelledby="num-h">
+<!-- S03 Production numbers — L-statsimg / black + image -->
+<section class="s-numbers L-statsimg tone-ink" aria-labelledby="num-h">
+  <div class="statsimg-bg">${art(ctx, 'stats-skyline', { alt: '', sizes: '100vw' })}</div>
   <div class="wrap">
     ${label('02 — Capacity')}
     <h2 id="num-h" class="h2 reveal">The numbers go hard.</h2>
-    <div class="numbers">
+    <div class="numbers numbers-huge">
       ${['professionals', 'workstations', 'space', 'aiMinutes', 'dramaHours', 'aiScale'].map((id) => ctx.stat(id, 'num-row reveal')).join('')}
     </div>
   </div>
 </section>
 
-<!-- S04 Product overview -->
-<section class="s-firepower" aria-labelledby="fp-h">
+<!-- S04 Product overview — L-bento / paper -->
+<section class="s-firepower L-bento tone-paper" aria-labelledby="fp-h">
   <div class="wrap">
-    <div class="split-head">${label('03 — Solutions')}<h2 id="fp-h" class="h2 reveal">Pick your ${chip('blue')} firepower.</h2></div>
-    <ol class="svc-list">
-      ${nav.solutions.map((n, i) => `<li class="svc ${n.flagship ? 'svc-flag' : i === 5 ? 'svc-minor' : ''} reveal">
+    <div class="split-head">${label('03 — Solutions')}<h2 id="fp-h" class="h2 reveal">Pick your ${chip('svc-ai-ads')} firepower.</h2></div>
+    <ol class="bento">
+      ${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal">
         <a href="${ctx.url(n.path)}">
-          <span class="svc-n mono">0${i + 1}</span>
-          <span class="svc-name">${esc(n.name)}</span>
-          <span class="svc-prev">${chip(chipKind[i])}<span class="mono">${s.videos.some((v) => v.src) ? 'Preview' : 'Preview pending'}</span></span>
-          <span class="svc-d">${esc(svcDesc[n.name])}</span>
-          <span class="svc-go mono">View service →</span>
+          <span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span>
+          <span class="bt-n mono">0${i + 1}</span>
+          <span class="bt-name">${esc(n.name)}</span>
+          <span class="bt-d">${esc(svcDesc[n.name])}</span>
+          <span class="bt-go mono">View service →</span>
         </a></li>`).join('')}
     </ol>
+    <p class="note mono">Illustrations are original artwork, not samples of client work.</p>
   </div>
 </section>
 
-<!-- S05 Portfolio preview -->
-<section class="s-play" aria-labelledby="play-h">
-  <div class="wrap">
-    <div class="split-head">${label('04 — The work')}<h2 id="play-h" class="h2 reveal">Less talk. More play.</h2></div>
+<!-- S05 Portfolio preview — L-strip / white -->
+<section class="s-play L-strip tone-white" aria-labelledby="play-h">
+  <div class="wrap strip-head">
+    <div>${label('04 — The work')}<h2 id="play-h" class="h2 reveal">Less talk. More play.</h2></div>
     <div class="filters" role="group" aria-label="Filter work" data-filters="#home-grid">
       <button type="button" aria-pressed="true" data-filter="all">All</button>${s.videoCategories.map((c) => `<button type="button" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
     </div>
-    <div class="vgrid" id="home-grid">${featured.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
-    <p class="more">${btn(ctx.url('work/'), 'See the full portfolio', 'ghost')}</p>
   </div>
+  <div class="hstrip vgrid" id="home-grid" tabindex="0" aria-label="Featured work, scrolls sideways">${featured.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
+  <div class="wrap"><p class="more">${btn(ctx.url('work/'), 'See the full portfolio', 'ghost')}</p></div>
 </section>
 
-<!-- S06 Production advantage -->
-<section class="s-adv" aria-labelledby="adv-h">
-  <div class="wrap adv-grid">
-    <div class="adv-head">${label('05 — Why us')}<h2 id="adv-h" class="h2 reveal">Your deadline is our <span class="nw">warm-up.</span></h2>
+<!-- S06 Production advantage — L-sticky / blue -->
+<section class="s-adv L-sticky tone-blue" aria-labelledby="adv-h">
+  <div class="wrap sticky-grid">
+    <div class="sticky-col">${label('05 — Why us')}<h2 id="adv-h" class="h2 reveal">Your deadline is our <span class="nw">warm-up.</span></h2>
       <p class="reveal">Speed isn’t a slogan here. It comes from how we’re built: ${ctx.fig('professionals')} full-time professionals on ${ctx.fig('workstations')} in-house workstations, a residential editor ecosystem, our own academy feeding new talent, and AI-enabled workflows checked by people.</p></div>
-    <ul class="adv-list">
+    <ul class="sticky-list">
       ${[['Ridiculous bandwidth', 'Capacity most teams can’t build internally.'], ['Unbelievable TAT', 'Turnaround built into the operating structure, not promised in a pitch.'], ['Surgical precision', 'Every deliverable checked against the agreed requirements.'], ['In-house production control', 'Our floor, our people, our process.'], ['Scale without growing pains', `Workforce expansion in ${ctx.fig('expansion')}.`], ['AI-powered, human-perfected', 'AI speeds it up. People make it right.']]
         .map(([t, d], i) => `<li class="reveal"><span class="mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${d}</p></li>`).join('')}
     </ul>
   </div>
 </section>
 
-<!-- S07 Meet the Army -->
-<section class="s-army" aria-labelledby="army-h">
-  <div class="wrap split-head">
-    <div>${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2></div>
-    <p class="lead reveal">“150+ creative minds. One mission. Relentless execution.”</p>
+<!-- S07 Meet the Army — L-collage / paper -->
+<section class="s-army L-collage tone-paper" aria-labelledby="army-h">
+  <div class="wrap collage-grid">
+    <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
+      <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p>
+      <p class="note mono">Team photos (team, floor, editors, managers, workstations, collaboration) are pending from Blue Minch. The cube artwork is an abstract illustration — we never use stock or generated people.</p></div>
+    <div class="collage">
+      <div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
+      ${photo(ctx, 'team', 'cl cl-b')}${photo(ctx, 'floor', 'cl cl-c')}
+    </div>
   </div>
-  <div class="army-strip">${['team', 'floor', 'editors', 'managers', 'workstations', 'collab'].map((k, i) => photo(ctx, k, 'army-' + i)).join('')}</div>
-  <div class="wrap"><p class="note mono">Real Blue Minch photography only — images pending from client. No stock or generated people are used.</p></div>
 </section>
 
-<!-- S08 Academy -->
-<section class="s-academy" aria-labelledby="ac-h">
-  <div class="wrap ac-grid">
-    <div>${label('07 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, ${chip('pop')} we build.</h2></div>
-    <div class="ac-body reveal">
+<!-- S08 Academy — L-split / orange -->
+<section class="s-academy L-split tone-pop" aria-labelledby="ac-h">
+  <div class="wrap split-5050">
+    <div class="split-media float">${art(ctx, 'academy')}</div>
+    <div class="ac-body">
+      ${label('07 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, we build.</h2>
       <p class="lead">“Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.”</p>
       <div class="facts">
         <div class="stat"><span class="fig"><span class="fig-v">Free</span></span><span class="stat-l">practical education</span></div>
         ${ctx.stat('studentsTrained')}${ctx.stat('batchSize')}
       </div>
       <ul class="ticks"><li>Hands-on, practical video editing</li><li>Production-oriented training</li><li>A continuous talent pipeline for the industry</li></ul>
-      ${btn(ctx.url('academy/'), 'Explore the Academy', 'ghost')}
+      ${btn(ctx.url('academy/'), 'Explore the Academy', 'dark')}
     </div>
   </div>
 </section>
 
-<!-- S09 Residential ecosystem -->
-<section class="s-resi" aria-labelledby="resi-h">
-  <div class="wrap">
-    ${label('08 — Residential ecosystem')}
-    <h2 id="resi-h" class="h2 reveal">Talent lives here. Literally.</h2>
-    <p class="lead reveal">“Our residential editor ecosystem helps us build, onboard and coordinate production talent at scale.”</p>
-    <ul class="icons">
-      ${[['home', 'Accommodation for our editing workforce'], ['build', 'Build talent'], ['onboard', 'Onboard faster'], ['coord', 'Coordinate at scale']].map(([k, t]) => `<li class="reveal">${ICONS[k]}<span>${t}</span></li>`).join('')}
-    </ul>
+<!-- S09 Residential ecosystem — L-asym / white -->
+<section class="s-resi L-asym tone-white" aria-labelledby="resi-h">
+  <div class="wrap asym-grid">
+    <div class="asym-big">${ctx.shown('residential') ? `<span class="asym-num">${ctx.fig('residential', { unit: false })}</span><span class="mono asym-cap">${ctx.label('residential')}</span>` : ''}<div class="asym-art">${art(ctx, 'residential', { sizes: '(min-width:960px) 30vw, 80vw' })}</div></div>
+    <div>
+      ${label('08 — Residential ecosystem')}
+      <h2 id="resi-h" class="h2 reveal">Talent lives here. Literally.</h2>
+      <p class="lead reveal">“Our residential editor ecosystem helps us build, onboard and coordinate production talent at scale.”</p>
+      <ul class="icons">
+        ${[['home', 'Accommodation for our editing workforce'], ['build', 'Build talent'], ['onboard', 'Onboard faster'], ['coord', 'Coordinate at scale']].map(([k, t]) => `<li class="reveal">${ICONS[k]}<span>${t}</span></li>`).join('')}
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- S10 Production workflow -->
-<section class="s-flow" aria-labelledby="flow-h">
+<!-- S10 Production workflow — L-timeline / paper -->
+<section class="s-flow L-timeline tone-paper" aria-labelledby="flow-h">
   <div class="wrap">
-    ${label('09 — Workflow')}
-    <h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2>
+    <div class="split-head">${label('09 — Workflow')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
+    <div class="tl-art">${art(ctx, 'timeline', { sizes: '(min-width:1200px) 1200px, 100vw' })}</div>
     ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.' }])}
   </div>
 </section>
 
-<!-- S11 Languages -->
-<section class="s-lang" aria-labelledby="lang-h">
+<!-- S11 Languages — L-statement / black -->
+<section class="s-lang L-statement tone-ink" aria-labelledby="lang-h">
   <div class="wrap">
     ${label('10 — Languages')}
-    <h2 id="lang-h" class="h2 reveal">We speak content. In ten languages.</h2>
+    <h2 id="lang-h" class="statement reveal">We speak content. <em class="serif">In ten languages.</em></h2>
     <ul class="langs">${s.languages.map((l, i) => `<li class="reveal${i % 3 === 1 ? ' alt' : ''}"><span class="ln">${esc(l.name)}</span>${l.native !== l.name ? `<span class="lnat" lang="${LANGCODE[l.name]}">${esc(l.native)}</span>` : ''}</li>`).join('')}</ul>
     <p class="note mono">Content is produced in the language selected by the client, subject to the specific production requirements and availability of appropriate talent.</p>
   </div>
 </section>
 
-<!-- S12 Company origin -->
-<section class="s-origin" aria-labelledby="or-h">
-  <div class="wrap or-grid">
-    <svg class="corridor" viewBox="0 0 300 300" aria-hidden="true"><path d="M20 70 C 90 60, 120 110, 140 150 S 150 190, 175 205 S 250 230, 285 215" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 120 C 80 110, 115 140, 132 165 S 150 215, 178 228 S 250 260, 285 262" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="152" cy="188" r="6" fill="var(--pop)"/></svg>
-    <div>${label('11 — Origin')}
-      <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
-      <p class="lead reveal">“Founded in ${esc(s.brand.founded)}. Geography should never define ambition.”</p>
-      <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume production company from one of India’s most unconventional addresses — and we’re proud of it.</p>
-      ${btn(ctx.url('about/'), 'Our story', 'ghost')}</div>
+<!-- S12 Company origin — L-quote / white -->
+<section class="s-origin L-quote tone-white" aria-labelledby="or-h">
+  <div class="wrap quote-wrap">
+    ${label('11 — Origin')}
+    <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
+    <blockquote class="manifesto reveal"><p>“Founded in ${esc(s.brand.founded)}. <em class="serif">Geography should never define ambition.”</em></p></blockquote>
+    <div class="quote-art">${art(ctx, 'origin', { sizes: '(min-width:960px) 60vw, 100vw' })}</div>
+    <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume production company from one of India’s most unconventional addresses — and we’re proud of it.</p>
+    ${btn(ctx.url('about/'), 'Our story', 'ghost')}
   </div>
 </section>
 
@@ -181,7 +194,7 @@ ${ctx.faq([
 ])}
 
 <!-- S14 Final CTA -->
-${ctaBand(ctx, s.closingLine.text, { kicker: 'Your move', sub: 'Give us a brief. Experience our execution.', note: 'Closing line ' + s.closingLine.status + '.' })}
+${ctaBand(ctx, s.closingLine.text, { tone: 'blue', art: 'chip-clapper', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.', note: 'Closing line ' + s.closingLine.status + '.' })}
 `;
   }
 };
@@ -194,3 +207,4 @@ const ICONS = {
 };
 const LANGCODE = { Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Hindi: 'hi', Bengali: 'bn', Punjabi: 'pa', Marwari: 'mwr', Nepali: 'ne', English: 'en' };
 module.exports.ICONS = ICONS;
+module.exports.SVC_ART = SVC_ART;

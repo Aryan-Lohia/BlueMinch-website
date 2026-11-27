@@ -1,7 +1,8 @@
 // Six Solutions pages (PRD §8.1, §4.3, §5, §10). AI Video Ads hero/portfolio/capabilities follow PRD §10 exactly;
 // everything else is built from the PRD tagline repository + figures + the client's previous site (inferred spec).
 const servicePage = require('../partials/service');
-const { chip, label, btn, esc } = require('../lib');
+const { chip, label, btn, esc, art, pageHero, ctaBand } = require('../lib');
+const { SVC_ART } = require('./00-home');
 const nav = require('../partials/nav');
 
 const sample = (ctx) => ({ q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Send us your brief</a> and we’ll agree what the sample covers.` });
@@ -13,7 +14,7 @@ const pages = [
     spec: 'prd-partial',
     title: 'AI Video Ads — High-volume AI ad production',
     description: 'High-volume AI video ad production for brands that need continuous creative output, fast turnaround and scalable execution. Send the script — we build production-ready creatives at speed.',
-    hero: `Make more ads. ${chip('reel')} Find more winners.`,
+    hero: `Make more ads. ${chip('chip-lens', { eager: true })} Find more winners.`,
     sub: '“High-volume AI video ad production built for brands that never stop testing. Send us your scripts, references and requirements. We’ll turn them into production-ready creatives at speed.”',
     explore: 'Explore Our Work',
     portfolioH: 'Yes, that’s AI. Look again.',
@@ -33,10 +34,10 @@ const pages = [
     cta: 'Give us a script. Start the clock.'
   }),
   servicePage({
-    name: 'AI MicroDrama', path: 'solutions/ai-microdrama/', category: 'MicroDrama', spec: 'inferred',
+    name: 'AI MicroDrama', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama', spec: 'inferred',
     title: 'AI MicroDrama — Episodic AI series production',
     description: 'AI MicroDrama production at breakneck speed: entire episodic series with consistent characters and worlds, from your script.',
-    hero: `Fiction. ${chip('reel')} Without limits.`,
+    hero: `Fiction. ${chip('chip-clapper', { eager: true })} Without limits.`,
     sub: 'Your script. An entire universe. Binge-worthy content at breakneck speed.',
     portfolioH: 'Anyone can make a scene. We make entire series.',
     capsH: 'More drama. Less production drama.',
@@ -56,7 +57,7 @@ const pages = [
     name: 'White-Label Video Production', path: 'solutions/white-label-video-production/', category: 'Video Editing', spec: 'inferred',
     title: 'White-Label Video Production for agencies',
     description: 'White-label video production for creative agencies: plug in Blue Minch’s production army, deliver under your brand, and scale without growing your payroll.',
-    hero: `Your brand. ${chip('blue')} Our army.`,
+    hero: `Your brand. ${chip('chip-lens', { eager: true })} Our army.`,
     sub: 'Take on bigger clients. Accept bigger briefs. Deliver more content. We become the invisible production force behind your agency.',
     portfolioH: 'We make it. You own the spotlight.',
     capsH: 'Say yes to bigger briefs.',
@@ -74,10 +75,10 @@ const pages = [
     cta: 'Go win bigger clients.'
   }),
   servicePage({
-    name: 'UGC Content', path: 'solutions/ugc-content/', category: 'UGC', spec: 'inferred',
+    name: 'UGC Content', alt: true, path: 'solutions/ugc-content/', category: 'UGC', spec: 'inferred',
     title: 'UGC Content — Real and AI creators at scale',
     description: 'UGC video production at scale with real creators and AI creators — content that looks organic and is built to scale, in ten languages.',
-    hero: `Looks organic. ${chip('photo')} Built to scale.`,
+    hero: `Looks organic. ${chip('chip-clapper', { eager: true })} Built to scale.`,
     sub: 'Real creators. AI creators. Content that feels native to the feed.',
     portfolioH: 'Made for the feed. Not the billboard.',
     split: [{ h: 'Real humans', items: ['Real creators on camera', 'Physical products in hand', 'Regional languages'] }, { h: 'Virtual humans', items: ['Custom AI characters', 'Rapid variations', 'Multilingual production'] }],
@@ -97,7 +98,7 @@ const pages = [
     name: 'Podcast Editing', path: 'solutions/podcast-editing/', category: 'Podcasts', spec: 'inferred',
     title: 'Podcast Editing — Episodes and short-form cuts',
     description: 'Podcast post-production: full episodes, multi-camera edits, audio clean-up and short-form clips from every recording.',
-    hero: `You do the talking. ${chip('reel')} We make it worth watching.`,
+    hero: `You do the talking. ${chip('chip-lens', { eager: true })} We make it worth watching.`,
     sub: 'From raw conversations to polished episodes and scroll-stopping short-form content.',
     portfolioH: 'Good conversations. Great execution.',
     capsH: 'One conversation. Endless content.',
@@ -114,10 +115,10 @@ const pages = [
     cta: 'Keep talking. We’ll keep creating.'
   }),
   servicePage({
-    name: 'Influencer Marketing', path: 'solutions/influencer-marketing/', spec: 'inferred',
+    name: 'Influencer Marketing', alt: true, path: 'solutions/influencer-marketing/', spec: 'inferred',
     title: 'Influencer Marketing — Relevance over reach',
     description: 'Influencer campaigns built on relevance: creator discovery, outreach, creative alignment and campaign execution across a 100+ influencer network.',
-    hero: `Less celebrity. ${chip('pop')} More relevance.`,
+    hero: `Less celebrity. ${chip('chip-clapper', { eager: true })} More relevance.`,
     sub: 'The right creators. The right audience. The right execution.',
     intro: { k: '01 — Approach', h: 'Smaller followings. Meaningful connections.', p: 'We match brands with creators whose audiences actually fit — relevance over vanity metrics.' },
     capsH: 'You set the goal. We handle the moving parts.',
@@ -136,8 +137,9 @@ pages.push({
   path: 'solutions/', title: 'Solutions — Six ways to put the army to work', navTitle: 'Solutions', spec: 'added',
   description: 'Blue Minch solutions: AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing.',
   body(ctx) {
-    return `<section class="s-hero s-hero-inner"><div class="wrap">${label('Solutions')}<h1 id="h1" class="h1 split">Pick your ${chip('blue')} firepower.</h1><p class="lead reveal">Six production solutions. One army behind all of them.</p></div></section>
-<section class="s-firepower"><div class="wrap"><ol class="svc-list">${nav.solutions.map((n, i) => `<li class="svc ${n.flagship ? 'svc-flag' : i === 5 ? 'svc-minor' : ''} reveal"><a href="${ctx.url(n.path)}"><span class="svc-n mono">0${i + 1}</span><span class="svc-name">${esc(n.name)}</span><span class="svc-d">${esc(n.blurb)}</span><span class="svc-go mono">View service →</span></a></li>`).join('')}</ol></div></section>`;
+    return `${pageHero(ctx, { kicker: 'Solutions', title: `Pick your ${chip('svc-ai-ads', { eager: true })} firepower.`, sub: 'Six production solutions. One army behind all of them.', reel: false, heroArt: 'band-production' })}
+<section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}"><span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span><span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol><p class="note mono">Illustrations are original artwork, not samples of client work.</p></div></section>
+${ctaBand(ctx, 'Not sure which one? Give us a brief.', { tone: 'ink', kicker: 'Your move', sub: 'We’ll tell you which mix of solutions fits your volume.' })}`;
   }
 });
 module.exports = pages;

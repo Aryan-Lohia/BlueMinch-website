@@ -224,4 +224,21 @@
         .then(function () { btnEl.disabled = false; });
     });
   });
+
+  // Subtle parallax on full-bleed bands (off under reduced motion)
+  var px = $$('.parallax');
+  if (!reduce && px.length) {
+    var ticking = false;
+    var movePx = function () {
+      px.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+        el.style.transform = 'translate3d(0,' + (p * -8).toFixed(2) + '%,0)';
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(movePx); } }, { passive: true });
+    movePx();
+  }
 })();

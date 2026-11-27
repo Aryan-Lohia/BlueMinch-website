@@ -1,7 +1,17 @@
-// Shared Solutions page template. Section order: hero → portfolio → capabilities → proof → statement → process → FAQ → CTA.
-const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, chip } = require('../lib');
+// Shared Solutions page template. Each section uses a different layout (L-*) and tone; adjacent sections never match.
+// Order: hero split + art → showreel band → portfolio strip → intro asym → split columns → capabilities sticky list →
+// proof numerals → manifesto statement → illustrated timeline → FAQ with side art → giant-type CTA.
+// `d.alt` swaps the colour pair (caps/proof/CTA) so neighbouring service pages don't look identical either.
+const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, art } = require('../lib');
+const ART = {
+  'solutions/ai-video-ads/': 'svc-ai-ads', 'solutions/ai-microdrama/': 'svc-microdrama', 'solutions/white-label-video-production/': 'svc-whitelabel',
+  'solutions/ugc-content/': 'svc-ugc', 'solutions/podcast-editing/': 'svc-podcast', 'solutions/influencer-marketing/': 'svc-influencer'
+};
+const NUM = { 'svc-ai-ads': '01', 'svc-microdrama': '02', 'svc-whitelabel': '03', 'svc-ugc': '04', 'svc-podcast': '05', 'svc-influencer': '06' };
 
 module.exports = function servicePage(d) {
+  const key = ART[d.path];
+  const T = d.alt ? { caps: 'blue', proof: 'ink', cta: 'pop' } : { caps: 'ink', proof: 'pop', cta: 'blue' };
   return {
     path: d.path, title: d.title, navTitle: d.name, description: d.description,
     crumbs: [{ name: 'Solutions', p: 'solutions/' }],
@@ -15,32 +25,35 @@ module.exports = function servicePage(d) {
       const s = ctx.site;
       const vids = d.category ? s.videos.filter((v) => v.category === d.category) : [];
       const filters = d.subFilters ? s.aiAdFilters : null;
+      const hasStats = d.stats && d.stats.some((id) => ctx.shown(id));
       return `
-${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: d.name + ' reel' })}
+${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroArt: key, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: d.name + ' reel' })}
 ${d.category ? `
-<section class="s-play" aria-labelledby="pf-h">
-  <div class="wrap">
-    <div class="split-head">${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
+<section class="s-play L-strip tone-white" aria-labelledby="pf-h">
+  <div class="wrap strip-head">
+    <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
     ${filters ? `<div class="filters" role="group" aria-label="Filter ${esc(d.name)}" data-filters="#svc-grid" data-key="sub"><button type="button" aria-pressed="true" data-filter="all">All</button>${filters.map((f) => `<button type="button" aria-pressed="false" data-filter="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}
-    <div class="vgrid" id="svc-grid">${vids.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this filter yet.</p></div>
-    <p class="note mono">Video-first portfolio — files pending from client.</p>
   </div>
+  <div class="hstrip vgrid" id="svc-grid" tabindex="0" aria-label="${esc(d.name)} portfolio, scrolls sideways">${vids.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this filter yet.</p></div>
+  <div class="wrap"><p class="note mono">Video-first portfolio — files pending from client.</p></div>
 </section>` : ''}
-${d.intro ? `<section class="s-intro"><div class="wrap split-head">${label(d.intro.k)}<div><h2 class="h2 reveal">${d.intro.h}</h2><p class="lead reveal">${d.intro.p}</p></div></div></section>` : ''}
-${d.split ? `<section class="s-split"><div class="wrap split2">${d.split.map((c) => `<div class="reveal"><h3 class="h3">${esc(c.h)}</h3><ul class="ticks">${c.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
-<section class="s-caps" aria-labelledby="cap-h">
-  <div class="wrap caps-grid">
-    <div>${label('02 — Capabilities')}<h2 id="cap-h" class="h2 reveal">${d.capsH}</h2>${d.capsNote ? `<p class="reveal">${d.capsNote}</p>` : ''}</div>
-    <ol class="caps">${d.caps.map((c, i) => `<li class="reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${esc(c)}</li>`).join('')}</ol>
+${d.intro ? `<section class="s-intro L-asym tone-paper"><div class="wrap asym-grid"><div class="asym-big"><span class="asym-num" aria-hidden="true">${NUM[key]}</span></div><div>${label(d.intro.k)}<h2 class="h2 reveal">${d.intro.h}</h2><p class="lead reveal">${d.intro.p}</p></div></div></section>` : ''}
+${d.split ? `<section class="s-split L-cols tone-paper"><div class="wrap split2">${d.split.map((c, i) => `<div class="col-card col-${i} reveal"><span class="mono col-k">${i ? 'B' : 'A'}</span><h3 class="h3">${esc(c.h)}</h3><ul class="ticks">${c.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
+<section class="s-caps L-sticky tone-${T.caps}" aria-labelledby="cap-h">
+  <div class="wrap sticky-grid">
+    <div class="sticky-col">${label('02 — Capabilities')}<h2 id="cap-h" class="h2 reveal">${d.capsH}</h2>${d.capsNote ? `<p class="reveal">${d.capsNote}</p>` : ''}</div>
+    <ol class="caps sticky-list">${d.caps.map((c, i) => `<li class="reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span><h3>${esc(c)}</h3></li>`).join('')}</ol>
   </div>
 </section>
-${d.stats && d.stats.some((id) => ctx.shown(id)) ? `<section class="s-proof" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-row">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>` : ''}
-<section class="s-statement"><div class="wrap"><p class="statement reveal">${d.statement}</p>${d.statementSub ? `<p class="lead reveal">${d.statementSub}</p>` : ''}</div></section>
-<section class="s-flow" aria-labelledby="pr-h">
-  <div class="wrap">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2>${timeline(d.process)}</div>
+${hasStats ? (T.proof === 'ink'
+  ? `<section class="s-proof L-statsimg tone-ink" aria-label="${esc(d.name)} in numbers"><div class="statsimg-bg">${art(ctx, 'stats-skyline', { alt: '', sizes: '100vw' })}</div><div class="wrap"><div class="numbers numbers-huge">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`
+  : `<section class="s-proof L-numerals tone-pop" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-row">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`) : ''}
+<section class="s-statement L-quote tone-white"><div class="wrap quote-wrap"><p class="statement reveal">${d.statement}</p>${d.statementSub ? `<p class="lead reveal">${d.statementSub}</p>` : ''}</div></section>
+<section class="s-flow L-timeline tone-paper" aria-labelledby="pr-h">
+  <div class="wrap"><div class="split-head">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div><div class="tl-art">${art(ctx, 'timeline', { sizes: '(min-width:1200px) 1200px, 100vw' })}</div>${timeline(d.process)}</div>
 </section>
-${ctx.faq(d.faq(ctx))}
-${ctaBand(ctx, d.cta, { kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}
+${ctx.faq(d.faq(ctx), undefined, undefined, { tone: 'white' })}
+${ctaBand(ctx, d.cta, { tone: T.cta, art: key, kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}
 `;
     }
   };

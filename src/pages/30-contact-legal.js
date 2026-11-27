@@ -1,4 +1,4 @@
-const { esc, label, btn, chip, waLink } = require('../lib');
+const { esc, label, btn, chip, waLink, art, pageHero } = require('../lib');
 const forms = require('../partials/forms');
 
 const pend = (t) => `<span class="pending mono">${t}</span>`;
@@ -7,11 +7,9 @@ const enquire = {
   path: 'enquire/', title: 'Get a Free Sample or Submit a Brief', navTitle: 'Get a Free Sample', spec: 'prd',
   description: 'Request a free sample or submit a production brief to Blue Minch. Tell us the formats, volume, languages and deadline.',
   body(ctx) {
-    return `<section class="s-hero s-hero-inner s-hero-form" aria-labelledby="h1"><div class="wrap">${label('Free sample / production brief')}
-<h1 id="h1" class="h1 split">Don’t believe us? ${chip('pop')} Give us a brief.</h1>
-<p class="lead reveal">Send your scripts, references and requirements. We’ll show you what our execution looks like.</p></div></section>
-<section class="s-form" aria-label="Enquiry form"><div class="wrap form-grid"><div class="form-aside">${label('How it works')}
-<ol class="steps-mini mono"><li>01 Drop the brief</li><li>02 Test the waters</li><li>03 Unleash the army</li><li>04 Ship, scale, repeat</li></ol></div>${forms.enquiry(ctx.site)}</div></section>`;
+    return `${pageHero(ctx, { kicker: 'Free sample / production brief', title: `Don’t believe us? ${chip('chip-lens', { eager: true })} Give us a brief.`, sub: 'Send your scripts, references and requirements. We’ll show you what our execution looks like.', ctas: false, reel: false, heroArt: 'chip-clapper' })}
+<section class="s-form L-form tone-white" aria-label="Enquiry form"><div class="wrap form-grid"><div class="form-aside">${label('How it works')}
+<ol class="steps-mini mono"><li>01 Drop the brief</li><li>02 Test the waters</li><li>03 Unleash the army</li><li>04 Ship, scale, repeat</li></ol><div class="aside-art">${art(ctx, 'timeline', { sizes: '(min-width:960px) 30vw, 90vw' })}</div></div>${forms.enquiry(ctx.site)}</div></section>`;
   }
 };
 
@@ -20,11 +18,8 @@ const contact = {
   description: 'Contact Blue Minch about video production, white-label partnerships or anything else. For a free sample, use the enquiry form.',
   body(ctx) {
     const c = ctx.site.contact; const wa = waLink(ctx);
-    return `<section class="s-hero s-hero-inner" aria-labelledby="h1"><div class="wrap">${label('Contact us')}
-<h1 id="h1" class="h1 split">Enough scrolling. ${chip('reel')} Let’s make something.</h1>
-<p class="lead reveal">A brief. A deadline. A ridiculous production requirement. Whatever you’ve got, we’d love to hear it.</p>
-<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('enquire/?type=brief'), 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div></div></section>
-<section class="s-form" aria-label="Contact form"><div class="wrap form-grid"><div class="form-aside">${label('Direct')}
+    return `${pageHero(ctx, { kicker: 'Contact us', title: `Enough scrolling. ${chip('chip-clapper', { eager: true })} Let’s make something.`, sub: 'A brief. A deadline. A ridiculous production requirement. Whatever you’ve got, we’d love to hear it.', ctas: false, reel: false, heroArt: 'contact', extra: `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('enquire/?type=brief'), 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>` })}
+<section class="s-form L-form tone-ink" aria-label="Contact form"><div class="wrap form-grid"><div class="form-aside">${label('Direct')}
 <dl class="specs"><dt class="mono">Email</dt><dd>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : pend('Email pending')}</dd>
 <dt class="mono">Phone</dt><dd>${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : pend('Phone pending')}</dd>
 <dt class="mono">Office</dt><dd>${c.address ? esc(c.address) : pend('Office address pending')}</dd></dl></div>${forms.contact()}</div></section>`;
@@ -34,9 +29,9 @@ const contact = {
 const legal = (path, title, h, sections, desc) => ({
   path, title, navTitle: title, spec: 'inferred', description: desc,
   body(ctx) {
-    return `<section class="s-hero s-hero-inner s-hero-legal" aria-labelledby="h1"><div class="wrap">${label('Legal')}<h1 id="h1" class="h1">${h}</h1>
+    return `<section class="s-hero s-hero-inner s-hero-legal L-hero tone-ink" aria-labelledby="h1"><div class="wrap">${label('Legal')}<h1 id="h1" class="h1">${h} ${chip('chip-lens', { eager: true })}</h1>
 <p class="draft mono" role="note">Draft structure — not final legal copy. Final text pending the client’s legal review.</p></div></section>
-<section class="s-legal"><div class="wrap legal-grid"><nav class="toc mono" aria-label="On this page"><ol>${sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s[0])}</a></li>`).join('')}</ol></nav>
+<section class="s-legal L-doc tone-paper"><div class="wrap legal-grid"><nav class="toc mono" aria-label="On this page"><ol>${sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s[0])}</a></li>`).join('')}</ol></nav>
 <div class="legal-body">${sections.map((s, i) => `<section id="s${i + 1}"><h2 class="h3">${i + 1}. ${esc(s[0])}</h2><p>${s[1]}</p></section>`).join('')}</div></div></section>`;
   }
 });
@@ -66,8 +61,8 @@ const notFound = {
   path: '404.html', file: '404.html', title: 'Page not found', navTitle: '404', noindex: true, spec: 'added',
   description: 'This page doesn’t exist.',
   body(ctx) {
-    return `<section class="s-hero s-hero-inner s-404"><div class="wrap">${label('Error 404')}<h1 id="h1" class="display">Cut. ${chip('pop')} Wrong take.</h1>
-<p class="lead">This page doesn’t exist — but the work does.</p><div class="btns">${btn(ctx.url(''), 'Back to home')}${btn(ctx.url('work/'), 'Watch our work', 'ghost')}</div></div></section>`;
+    return `<section class="s-hero s-hero-inner s-404 L-hero-split tone-paper"><div class="wrap hero-split"><div>${label('Error 404')}<h1 id="h1" class="display">Cut. ${chip('chip-clapper', { eager: true })} Wrong take.</h1>
+<p class="lead">This page doesn’t exist — but the work does.</p><div class="btns">${btn(ctx.url(''), 'Back to home')}${btn(ctx.url('work/'), 'Watch our work', 'ghost')}</div></div><div class="hero-art float">${art(ctx, '404', { eager: true, sizes: '(min-width:960px) 40vw, 80vw' })}</div></div></section>`;
   }
 };
 
