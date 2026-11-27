@@ -106,6 +106,17 @@ All page links are relative, so the site works at `/BlueMinch-website/`, at a do
 - Dark appears only in the showreel band and the video modal. There are no glows, gradients or card grids, and every section has its own layout.
 - Motion is restrained: fade/rise reveals, headline chips that draw in, count-up figures, a slow logo marquee and a running timecode on the pending reel. All of it is disabled under `prefers-reduced-motion`.
 
+## Illustrations and section library
+- `assets/img/illustrations/` holds 21 original illustrations generated for this site. They are illustrative only: not client work, not real people, not the real office.
+  See [`CREDITS.md`](assets/img/illustrations/CREDITS.md) for which image is used where.
+- Each image ships as WebP at 480/960/1440 px wide, plus a 400×190 `-chip` crop for inline headline chips. `manifest.json` stores the sizes.
+- Use `art(ctx, key, { sizes, eager, alt, cls })` from `src/lib.js` to get a responsive `<img srcset>` with width/height, lazy loading and alt text.
+  `chip(key)` puts an illustration inside a headline at cap height.
+- To replace an image, drop new `{key}-{480,960,1440}.webp` files in place and update `manifest.json`, or add a new key there and in `ART_ALT`.
+- Sections are composed from a library of layouts (`L-*`) and tones (`tone-*`). No two adjacent sections share either, and the test suite enforces this.
+  The full library and the per-page mapping are in [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
+- Run `node scripts/page-weight.js` (with `npm run serve` running) to measure page weights.
+
 ## Accessibility & SEO
 
 - **Accessibility:**

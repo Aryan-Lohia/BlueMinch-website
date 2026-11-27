@@ -128,3 +128,18 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | SEO | Title + viewport only | Full meta/OG/JSON-LD/sitemap/robots/404/favicons |
 | A11y | No focus styles, no skip link, `<details>` dropdown | Landmarks, skip link, focus rings, ARIA menus/forms, reduced motion |
 | Deploy | Loose HTML files | Build script + GitHub Actions + Playwright QA |
+
+## Phase 3: visuals and section variety
+| Item | Status | Notes |
+|---|---|---|
+| Original illustration set (21 images, WebP, responsive, lazy, alt) | Done | `assets/img/illustrations/` and CREDITS.md. Illustrative only, never presented as client work, team or office |
+| Image chips in headlines (hero and every inner page) | Done | Glossy camera and clapperboard renders at cap height, as in the reference |
+| Full-bleed image band under the hero | Done | Home, Work and Infrastructure. The showreel-pending frame sits on a projector image |
+| Per-service hero art (6) | Done | Also used in the home and hub bento and as service CTA badges |
+| Process, infrastructure, academy, careers, contact, 404, FAQ and origin art | Done | See CREDITS.md |
+| Designed "pending" states (showreel, video tiles, photos) | Done | Labelled "pending" with timecode and render-bar detail. Real media still **pending from client** |
+| Varied section library and no repeated neighbours | Done | 23 layouts × 6 tones. Mapping in DESIGN-SYSTEM.md, enforced by `tests/check.js` |
+| Serif-italic accent (Instrument Serif) | Done | Quotes and manifesto only |
+| Float and parallax motion | Done | Subtle, and off under `prefers-reduced-motion` |
+| Real team, floor and office photography | Pending client | The abstract cube "army" art stands in. No stock or generated people are used |
+| Orange accent #FF4A1C | Pending approval | Used on the solid orange sections, numerals and badges |
