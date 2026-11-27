@@ -24,6 +24,8 @@ jobs:
           node-version: 20
       - id: pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Build site
         run: node build.js
         env:
