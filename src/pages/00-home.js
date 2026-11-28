@@ -38,7 +38,7 @@ module.exports = {
 <!-- Full-bleed image band — L-bleed / image -->
 <section class="s-band L-bleed tone-image" aria-label="Production at volume">
   <div class="band-media">${art(ctx, 'band-production', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
-  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p><p class="band-note mono">Original illustration — not client work</p></div>
+  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p></div>
 </section>
 
 <!-- S02 Client logos — L-marquee / white -->
@@ -48,7 +48,6 @@ module.exports = {
     <p class="reveal small muted">“We work with ambitious brands that don’t have the luxury of waiting. Brands that need content at scale, fast execution and production partners who can keep up.”</p>
   </div>
   <div class="logo-band" aria-label="Clients: ${esc(clients.list.map((c) => c.name).join(', '))}">${clients.html}</div>
-  <div class="wrap"><p class="note mono center">${esc(s.clientsNote)}</p></div>
 </section>
 
 <!-- S03 Production numbers — L-statsimg / black + image -->
@@ -77,7 +76,6 @@ module.exports = {
           <span class="bt-go mono">View service →</span>
         </a></li>`).join('')}
     </ol>
-    <p class="note mono">Illustrations are original artwork, not samples of client work.</p>
   </div>
 </section>
 
@@ -109,8 +107,7 @@ module.exports = {
 <section class="s-army L-collage tone-paper" aria-labelledby="army-h">
   <div class="wrap collage-grid">
     <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
-      <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p>
-      <p class="note mono">Team photos (team, floor, editors, managers, workstations, collaboration) are pending from Blue Minch. The cube artwork is an abstract illustration — we never use stock or generated people.</p></div>
+      <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
     <div class="collage">
       <div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
       ${photo(ctx, 'team', 'cl cl-b')}${photo(ctx, 'floor', 'cl cl-c')}
@@ -194,7 +191,7 @@ ${ctx.faq([
 ])}
 
 <!-- S14 Final CTA -->
-${ctaBand(ctx, s.closingLine.text, { tone: 'blue', art: 'chip-clapper', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.', note: 'Closing line ' + s.closingLine.status + '.' })}
+${ctaBand(ctx, s.closingLine.text, { tone: 'blue', art: 'chip-clapper', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.' })}
 `;
   }
 };

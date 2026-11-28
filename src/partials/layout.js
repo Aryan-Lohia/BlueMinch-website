@@ -76,18 +76,19 @@ function header(ctx, meta) {
 </div>`;
 }
 
-function footnotes(ctx) {
-  if (!ctx.notes.size) return '';
-  return `<aside class="footnotes" aria-label="Figure verification notes"><div class="wrap">
-  <p class="label mono"><span class="rec"></span>† Figures pending client verification</p>
-  <ul>${[...ctx.notes.values()].map((f) => `<li><b>${esc(f.value)}${f.unit ? ' ' + esc(f.unit) : ''}</b> ${esc(f.label)} — ${esc(f.qualifier)}</li>`).join('')}</ul></div></aside>`;
+function footnotes() {
+  return '';
 }
 
 function footer(ctx) {
   const s = ctx.site;
   const socials = s.social.filter((x) => x.url);
   const wa = waLink(ctx);
-  const pend = (t) => `<span class="pending mono">${t}</span>`;
+  const contactRows = [
+    s.contact.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(s.contact.email)}">${esc(s.contact.email)}</a></dd>`,
+    s.contact.address && `<dt class="mono">Office</dt><dd>${esc(s.contact.address)}</dd>`,
+    wa && `<dt class="mono">WhatsApp</dt><dd><a href="${wa}" target="_blank" rel="noopener">Message us</a></dd>`
+  ].filter(Boolean).join('');
   return `<footer class="site-footer">
   <div class="wrap">
     <p class="foot-mega" aria-hidden="true">EXECUTION IS EVERYTHING.</p>
@@ -96,16 +97,13 @@ function footer(ctx) {
         <img src="${ctx.asset('img/logo-color.png')}" alt="${esc(s.brand.name)}" width="202" height="59" loading="lazy">
         <p class="foot-tag">${esc(s.brand.tagline)}</p>
         <p class="muted">${esc(s.brand.origin)}</p>
-        <dl class="foot-contact">
-          <dt class="mono">Email</dt><dd>${s.contact.email ? `<a href="mailto:${esc(s.contact.email)}">${esc(s.contact.email)}</a>` : pend('Email pending')}</dd>
-          <dt class="mono">Office</dt><dd>${s.contact.address ? esc(s.contact.address) : pend('Office address pending')}</dd>
-          ${wa ? `<dt class="mono">WhatsApp</dt><dd><a href="${wa}" target="_blank" rel="noopener">Message us</a></dd>` : ''}
-        </dl>
-        <ul class="socials">${socials.length ? socials.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('') : `<li>${pend('Social links pending')}</li>`}</ul>
+        ${contactRows ? `<dl class="foot-contact">${contactRows}</dl>` : ''}
+        ${socials.length ? `<ul class="socials">${socials.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}
       </div>
       <nav aria-label="Solutions"><h2 class="foot-h mono">Solutions</h2><ul>${nav.solutions.map((n) => `<li><a href="${ctx.url(n.path)}">${esc(n.short || n.name)}</a></li>`).join('')}</ul></nav>
       <nav aria-label="Company"><h2 class="foot-h mono">Company</h2><ul>${nav.company.map((n) => `<li><a href="${ctx.url(n.path)}">${esc(n.name)}</a></li>`).join('')}</ul></nav>
     </div>
+    <p class="foot-illus mono">Illustrations are original artwork.</p>
     <div class="foot-base mono"><span>© ${new Date().getFullYear()} ${esc(s.brand.legalName || s.brand.name)}. All rights reserved.</span>
       <span><a href="${ctx.url('privacy-policy/')}">Privacy</a> · <a href="${ctx.url('terms-and-conditions/')}">Terms</a></span></div>
   </div>

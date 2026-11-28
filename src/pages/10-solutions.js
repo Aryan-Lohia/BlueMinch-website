@@ -48,7 +48,7 @@ const pages = [
     processH: 'Your script. An entire universe.',
     process: [{ t: 'The blueprint', d: 'Script, characters, episode plan.' }, { t: 'World building', d: 'Characters and environments locked for consistency.' }, { t: 'Lights. AI. Action.', d: 'Episodes produced in sequence.' }, { t: 'The finishing touch', d: 'Edit, sound and quality checks.' }, { t: 'Ready for the binge', d: 'Delivered to your platform specs.' }],
     faq: (ctx) => [
-      { q: 'How long does a series take?', a: `A standard MicroDrama turnaround is ${ctx.fig('dramaTat')}, depending on length, complexity and approvals.` },
+      { q: 'How long does a series take?', a: `A standard MicroDrama turnaround is ${ctx.fig('dramaTat')}. Length, complexity and approvals change the schedule.` },
       { q: 'How much can you produce each month?', a: `Our MicroDrama capacity is ${ctx.fig('dramaCapacity')}, and we’ve produced ${ctx.fig('dramaHours')} so far.` },
       sample(ctx), pricing],
     cta: 'Give us a story. We’ll give it a world.'
@@ -138,7 +138,7 @@ pages.push({
   description: 'Blue Minch solutions: AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing.',
   body(ctx) {
     return `${pageHero(ctx, { kicker: 'Solutions', title: `Pick your ${chip('svc-ai-ads', { eager: true })} firepower.`, sub: 'Six production solutions. One army behind all of them.', reel: false, heroArt: 'band-production' })}
-<section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}"><span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span><span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol><p class="note mono">Illustrations are original artwork, not samples of client work.</p></div></section>
+<section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}"><span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span><span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol></div></section>
 ${ctaBand(ctx, 'Not sure which one? Give us a brief.', { tone: 'ink', kicker: 'Your move', sub: 'We’ll tell you which mix of solutions fits your volume.' })}`;
   }
 });

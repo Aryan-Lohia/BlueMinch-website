@@ -4,11 +4,11 @@ const { esc } = require('../lib');
 const f = {
   text: (name, lab, o = {}) => `<div class="field${o.half ? ' half' : ''}"${o.only ? ` data-only="${o.only}"` : ''}>
     <label for="${o.id || name}">${esc(lab)}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>'}</label>
-    <input id="${o.id || name}" name="${name}" type="${o.type || 'text'}"${o.req ? ' required' : ''}${o.ac ? ` autocomplete="${o.ac}"` : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.pattern ? ` pattern="${o.pattern}"` : ''}${o.min ? ` minlength="${o.min}"` : ''} aria-describedby="${o.id || name}-err">
+    <input id="${o.id || name}" name="${name}" type="${o.type || 'text'}"${o.req ? ' required' : ''}${o.ac ? ` autocomplete="${o.ac}"` : ''}${o.pattern ? ` pattern="${o.pattern}"` : ''}${o.min ? ` minlength="${o.min}"` : ''} aria-describedby="${o.id || name}-err">
     <p class="err" id="${o.id || name}-err" aria-live="polite"></p></div>`,
   area: (name, lab, o = {}) => `<div class="field full"${o.only ? ` data-only="${o.only}"` : ''}>
     <label for="${name}">${esc(lab)}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>'}</label>
-    <textarea id="${name}" name="${name}" rows="${o.rows || 5}"${o.req ? ' required' : ''}${o.min ? ` minlength="${o.min}"` : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''} aria-describedby="${name}-err"></textarea>
+    <textarea id="${name}" name="${name}" rows="${o.rows || 5}"${o.req ? ' required' : ''}${o.min ? ` minlength="${o.min}"` : ''} aria-describedby="${name}-err"></textarea>
     <p class="err" id="${name}-err" aria-live="polite"></p></div>`,
   select: (name, lab, opts, o = {}) => `<div class="field${o.half ? ' half' : ''}">
     <label for="${name}">${esc(lab)}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>'}</label>

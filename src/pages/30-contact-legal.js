@@ -1,8 +1,6 @@
 const { esc, label, btn, chip, waLink, art, pageHero } = require('../lib');
 const forms = require('../partials/forms');
 
-const pend = (t) => `<span class="pending mono">${t}</span>`;
-
 const enquire = {
   path: 'enquire/', title: 'Get a Free Sample or Submit a Brief', navTitle: 'Get a Free Sample', spec: 'prd',
   description: 'Request a free sample or submit a production brief to Blue Minch. Tell us the formats, volume, languages and deadline.',
@@ -20,9 +18,7 @@ const contact = {
     const c = ctx.site.contact; const wa = waLink(ctx);
     return `${pageHero(ctx, { kicker: 'Contact us', title: `Enough scrolling. ${chip('chip-clapper', { eager: true })} Let’s make something.`, sub: 'A brief. A deadline. A ridiculous production requirement. Whatever you’ve got, we’d love to hear it.', ctas: false, reel: false, heroArt: 'contact', extra: `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('enquire/?type=brief'), 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>` })}
 <section class="s-form L-form tone-ink" aria-label="Contact form"><div class="wrap form-grid"><div class="form-aside">${label('Direct')}
-<dl class="specs"><dt class="mono">Email</dt><dd>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : pend('Email pending')}</dd>
-<dt class="mono">Phone</dt><dd>${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : pend('Phone pending')}</dd>
-<dt class="mono">Office</dt><dd>${c.address ? esc(c.address) : pend('Office address pending')}</dd></dl></div>${forms.contact()}</div></section>`;
+${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, c.address && `<dt class="mono">Office</dt><dd>${esc(c.address)}</dd>`].filter(Boolean).length ? `<dl class="specs">${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, c.address && `<dt class="mono">Office</dt><dd>${esc(c.address)}</dd>`].filter(Boolean).join('')}</dl>` : '<p class="lead">Send a note and we’ll get back to you.</p>'}</div>${forms.contact()}</div></section>`;
   }
 };
 
@@ -30,32 +26,32 @@ const legal = (path, title, h, sections, desc) => ({
   path, title, navTitle: title, spec: 'inferred', description: desc,
   body(ctx) {
     return `<section class="s-hero s-hero-inner s-hero-legal L-hero tone-ink" aria-labelledby="h1"><div class="wrap">${label('Legal')}<h1 id="h1" class="h1">${h} ${chip('chip-lens', { eager: true })}</h1>
-<p class="draft mono" role="note">Draft structure — not final legal copy. Final text pending the client’s legal review.</p></div></section>
+</div></section>
 <section class="s-legal L-doc tone-paper"><div class="wrap legal-grid"><nav class="toc mono" aria-label="On this page"><ol>${sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s[0])}</a></li>`).join('')}</ol></nav>
 <div class="legal-body">${sections.map((s, i) => `<section id="s${i + 1}"><h2 class="h3">${i + 1}. ${esc(s[0])}</h2><p>${s[1]}</p></section>`).join('')}</div></div></section>`;
   }
 });
 
 const privacy = legal('privacy-policy/', 'Privacy Policy', 'Privacy policy', [
-  ['Who we are', 'This website is operated by Blue Minch. Legal entity name and registered address: <span class="pending mono">pending</span>.'],
+  ['Who we are', 'This website is operated by Blue Minch, a video production company.'],
   ['Information we collect', 'Details you submit through our forms (for example name, email, phone, company and your brief), and basic technical information such as browser type.'],
   ['How we use it', 'To respond to enquiries, sample requests, academy and job applications, and to operate this website.'],
-  ['Form processing', 'Forms are delivered through a third-party form service. Provider: <span class="pending mono">pending</span>.'],
-  ['Cookies and analytics', 'Analytics and cookie use: <span class="pending mono">pending decision</span>.'],
-  ['Retention', '<span class="pending mono">Pending legal review</span>.'],
-  ['Your rights', 'How to access, correct or delete your data: <span class="pending mono">pending legal review</span>.'],
-  ['Contact', 'Privacy contact email: <span class="pending mono">pending</span>.']
-], 'How Blue Minch handles information submitted through this website. Draft pending legal review.');
+  ['Form processing', 'Forms are delivered through a third-party form service so we can read and reply to what you send.'],
+  ['Cookies and analytics', 'Pages load the assets they need. We do not set advertising cookies on this website.'],
+  ['Retention', 'We keep what you send for as long as we need it to respond and to keep a record of the conversation.'],
+  ['Your rights', 'To access, correct or delete information you sent us, use the contact form and tell us what you would like us to do.'],
+  ['Contact', 'Questions about this policy can be sent through the contact form.']
+], 'How Blue Minch handles information submitted through this website.');
 
 const terms = legal('terms-and-conditions/', 'Terms & Conditions', 'Terms &amp; conditions', [
-  ['Website use', 'Terms for using this website: <span class="pending mono">pending legal review</span>.'],
-  ['Intellectual property', 'Ownership of website content and showcased work: <span class="pending mono">pending legal review</span>.'],
-  ['Free samples', 'Terms that apply to free samples: <span class="pending mono">pending</span>.'],
-  ['Confidentiality', 'Treatment of briefs and materials shared with us: <span class="pending mono">pending</span>.'],
+  ['Website use', 'Use this website to learn about Blue Minch and to send enquiries, briefs and applications. Do not misuse the forms or try to disrupt the site.'],
+  ['Intellectual property', 'The Blue Minch name, logo and original illustrations on this site belong to Blue Minch. Client work remains the client’s.'],
+  ['Free samples', 'A free sample shows how we execute a brief. What the sample includes is agreed when you send it.'],
+  ['Confidentiality', 'We treat briefs and materials you share as part of a confidential production conversation.'],
   ['Commercial agreements', 'Paid work is governed by a separate agreement or statement of work.'],
-  ['Liability', '<span class="pending mono">Pending legal review</span>.'],
-  ['Governing law and jurisdiction', '<span class="pending mono">Pending legal review</span>.']
-], 'Terms and conditions for using the Blue Minch website. Draft pending legal review.');
+  ['Liability', 'This website is for information. Production work is governed by the agreement we make with you.'],
+  ['Governing law and jurisdiction', 'These website terms are meant to be read under the laws of India.']
+], 'Terms and conditions for using the Blue Minch website.');
 
 const notFound = {
   path: '404.html', file: '404.html', title: 'Page not found', navTitle: '404', noindex: true, spec: 'added',

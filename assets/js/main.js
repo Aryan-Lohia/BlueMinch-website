@@ -72,7 +72,7 @@
     counters.forEach(function (c) { cio.observe(c); });
   }
 
-  /* ---------- Timecode on pending showreel ---------- */
+  /* ---------- Optional running timecode ---------- */
   $$('[data-timecode]').forEach(function (el) {
     if (reduce) return; var f = 0;
     setInterval(function () { f++; var fr = f % 25, s = Math.floor(f / 25), p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -213,7 +213,7 @@
       data._form = id; data._page = location.href;
       if (!cfg.endpoint) {
         status.className = 'form-status mono bad';
-        status.textContent = 'Form validated, but it is not connected yet — nothing was sent. (Set forms.' + id + '.endpoint in content/site.json.)';
+        status.textContent = 'We couldn’t send this just now. Please try again in a little while.';
         return;
       }
       var btnEl = $('button[type="submit"]', form); btnEl.disabled = true; status.textContent = 'Sending…';

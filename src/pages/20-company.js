@@ -10,8 +10,7 @@ const academySplit = (ctx, k, h, p, tone, rev = false) => `<section class="s-aca
   <div class="split-media float">${art(ctx, 'academy')}</div>
   <div class="ac-body">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="lead">${p}</p>${btn(ctx.url('academy/'), 'Blue Minch Academy', tone === 'paper' || tone === 'white' ? 'ghost' : 'dark')}</div></div></section>`;
 const collage = (ctx, k, h, q, keys, tone) => `<section class="s-army L-collage tone-${tone}"><div class="wrap collage-grid">
-  <div class="collage-text">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="quote-serif reveal">${q}</p>
-  <p class="note mono">Photos pending from Blue Minch — real photography only. The cube artwork is abstract, not people.</p></div>
+  <div class="collage-text">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="quote-serif reveal">${q}</p></div>
   <div class="collage"><div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>${photo(ctx, keys[0], 'cl cl-b')}${photo(ctx, keys[1], 'cl cl-c')}</div></div></section>`;
 
 const work = {
@@ -24,7 +23,7 @@ const work = {
 <p class="lead reveal">No lengthy presentations. Just the work.</p></div></section>
 <section class="s-band L-bleed tone-image band-short" aria-label="Portfolio artwork">
   <div class="band-media">${art(ctx, 'band-production', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
-  <div class="wrap band-cap"><p class="band-line">Ads. AI. UGC. MicroDrama.<br>Editing. Podcasts.</p><p class="band-note mono">Original illustration — not client work</p></div>
+  <div class="wrap band-cap"><p class="band-line">Ads. AI. UGC. MicroDrama.<br>Editing. Podcasts.</p></div>
 </section>
 <section class="s-play s-work L-grid tone-white" aria-label="Portfolio"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter by category" data-filters="#work-grid" data-url>
@@ -34,7 +33,6 @@ const work = {
     <button type="button" aria-pressed="true" data-filter="all">All AI ads</button>${s.aiAdFilters.map((f) => `<button type="button" aria-pressed="false" data-filter="${esc(f)}">${esc(f)}</button>`).join('')}
   </div>
   <div class="vgrid vgrid-work" id="work-grid">${s.videos.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
-  <p class="note mono">Every tile marked “Video pending” is waiting for the client’s files. Videos are lazy-loaded and play full screen on click.</p>
 </div></section>
 ${ctaBand(ctx, 'Like what you see? Give us a brief.', { tone: 'pop', art: 'chip-lens' })}`;
   }
@@ -71,7 +69,7 @@ const infrastructure = {
 <p class="lead reveal">Built for volume. Engineered for speed. Here’s what’s behind the turnaround.</p></div></section>
 <section class="s-band L-bleed tone-image" aria-label="Production floor illustration">
   <div class="band-media">${art(ctx, 'infra-floor', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
-  <div class="wrap band-cap"><p class="band-line">${ctx.figText('workstations')} workstations.<br>One floor.</p><p class="band-note mono">Stylised illustration — real floor photos pending from Blue Minch</p></div>
+  <div class="wrap band-cap"><p class="band-line">${ctx.figText('workstations')} workstations.<br>One floor.</p></div>
 </section>
 <section class="s-numbers L-specs tone-white"><div class="wrap">${label('01 — The spec sheet')}<h2 class="h2 reveal">The numbers go hard.</h2>
   <div class="numbers spec-list">${['professionals', 'workstations', 'space', 'residential', 'aiMinutes', 'aiScale', 'expansion'].map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>
@@ -106,7 +104,7 @@ const academy = {
 <section class="s-intro L-split tone-ink"><div class="wrap split-5050">
   <div class="split-media">${art(ctx, 'timeline')}</div>
   <div>${label('03 — Programme details')}<h2 class="h2 reveal">The details.</h2>
-  <dl class="specs reveal"><dt class="mono">Duration</dt><dd class="pending mono">Pending from client</dd><dt class="mono">Location / format</dt><dd class="pending mono">Pending from client</dd><dt class="mono">Eligibility</dt><dd class="pending mono">Pending from client</dd><dt class="mono">Next intake</dt><dd class="pending mono">Pending from client</dd><dt class="mono">Fees</dt><dd>Free</dd></dl></div></div></section>
+  <dl class="specs reveal"><dt class="mono">Fees</dt><dd>Free</dd><dt class="mono">Training</dt><dd>Practical and production-oriented</dd><dt class="mono">Selection</dt><dd>Applications are reviewed before a place is offered</dd></dl></div></div></section>
 <section class="s-form L-form tone-paper" id="apply" aria-labelledby="apply-h"><div class="wrap form-grid"><div>${label('04 — Apply')}<h2 id="apply-h" class="h2 reveal">Your creative career starts here.</h2><p class="reveal">Applications are subject to selection.</p></div>${forms.academy()}</div></section>
 ${ctx.faq([{ q: 'Is the academy free?', a: 'Yes. Blue Minch Academy offers free practical training.' }, { q: 'What will I learn?', a: 'Practical video editing for real production work.' }, { q: 'How do I apply?', a: 'Use the application form on this page. Applications are subject to selection.' }], undefined, undefined, { tone: 'white' })}`;
   }

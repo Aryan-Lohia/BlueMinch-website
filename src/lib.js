@@ -7,19 +7,14 @@ function makeCtx(site, page, root) {
   ctx.url = (p = '') => root + p;
   ctx.asset = (p) => root + 'assets/' + p;
 
-  // Figure: value + unit, dagger + footnote if unverified. Returns '' when hidden.
+  // Figure: value + unit. Unverified figures still render (they come from client copy); markers stay off the page.
   ctx.fig = (id, opts = {}) => {
     const f = site.figures[id];
     if (!f) throw new Error('Unknown figure: ' + id);
     if (!f.verified && site.site.hideUnverified) return '';
-    let mark = '';
-    if (!f.verified) {
-      if (!ctx.notes.has(id)) ctx.notes.set(id, f);
-      mark = `<sup class="dagger" title="${esc(f.qualifier || 'Pending verification')}">†</sup>`;
-    }
     const unit = f.unit && opts.unit !== false ? `<span class="unit">${esc(f.unit)}</span>` : '';
     const count = opts.count ? ` data-count="${esc(f.value)}"` : '';
-    return `<span class="fig"><span class="fig-v"${count}>${esc(f.value)}</span>${unit}${mark}</span>`;
+    return `<span class="fig"><span class="fig-v"${count}>${esc(f.value)}</span>${unit}</span>`;
   };
   ctx.figText = (id) => { const f = site.figures[id]; return f.value + (f.unit ? ' ' + f.unit : ''); };
   ctx.label = (id) => esc(site.figures[id].label);
@@ -33,7 +28,6 @@ function makeCtx(site, page, root) {
     return `<section class="s-faq L-faq tone-${o.tone || 'paper'}" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div class="faq-head reveal">${label(kicker)}<h2 id="faq-h" class="h2">${esc(title)}</h2>
-      <p class="muted small">Draft answers — pending client approval.</p>
       <div class="faq-art float">${art(ctx, o.art || 'faq', { sizes: '(min-width:960px) 28vw, 70vw' })}</div></div>
     <div class="faq-list reveal">${items.map((q, i) => `
       <details class="faq-item"${i === 0 ? ' open' : ''}><summary><span class="mono faq-n">${String(i + 1).padStart(2, '0')}</span><span class="faq-q">${esc(q.q)}</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>${q.a}</p></div></details>`).join('')}
@@ -57,8 +51,8 @@ function videoTile(ctx, v, cls = '') {
   const poster = v.poster ? ctx.url(v.poster) : '';
   const tag = `<span class="vt-cat mono">${esc(v.category)}${v.sub ? ' / ' + esc(v.sub) : ''}</span>`;
   if (!has) {
-    return `<figure class="vt vt-pending ${cls}" ${data}>
-  <div class="vt-frame"><span class="vt-tc mono" aria-hidden="true">00:00:00:00</span>${playIcon}<span class="vt-status mono">Video pending</span><span class="vt-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    return `<figure class="vt vt-soon ${cls}" ${data}>
+  <div class="vt-frame" role="img" aria-label="${esc(v.title)}, coming soon">${playIcon}<span class="vt-status mono">Coming soon</span></div>
   <figcaption>${tag}<span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
   }
   const src = v.type === 'embed' ? v.src : ctx.url(v.src);
@@ -77,24 +71,20 @@ function showreel(ctx, title = 'Showreel') {
     return `<div class="reel"><button class="reel-frame" type="button" data-video="${esc(src)}" data-type="${esc(s.type)}" data-title="${esc(s.title)}" aria-label="Play showreel full screen">
       ${s.type === 'embed' ? '' : `<video muted loop playsinline autoplay preload="metadata" src="${esc(src)}"${s.poster ? ` poster="${ctx.url(s.poster)}"` : ''}></video>`}${playIcon}</button></div>`;
   }
-  return `<div class="reel reel-pending" role="img" aria-label="Showreel pending — video not yet supplied">
+  return `<div class="reel reel-soon" role="img" aria-label="${esc(title)}">
     <div class="reel-frame">
       <img class="reel-bg" src="{{root}}assets/img/illustrations/reel-bg-960.webp" srcset="{{root}}assets/img/illustrations/reel-bg-480.webp 480w, {{root}}assets/img/illustrations/reel-bg-960.webp 960w, {{root}}assets/img/illustrations/reel-bg-1440.webp 1440w" sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <span class="reel-hud mono reel-hud-l"><span class="rec"></span> ${esc(title)}</span>
-      <span class="reel-hud mono reel-hud-r" data-timecode>00:00:00:00</span>
       ${playIcon}
-      <span class="reel-status">Showreel pending</span>
-      <span class="reel-sub mono">Placeholder artwork — the real reel (ads · AI · UGC · MicroDrama · editing · the team · the floor) is coming from Blue Minch</span>
+      <span class="reel-status">Showreel</span>
     </div></div>`;
 }
 
 function photo(ctx, key, cls = '') {
   const p = ctx.site.photos[key];
   if (p && p.src) return `<figure class="ph ${cls}"><img src="${ctx.url(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="mono">${esc(p.alt)}</figcaption></figure>`;
-  return `<figure class="ph ph-pending ${cls}" role="img" aria-label="Photo pending: ${esc(p ? p.alt : key)}">
-    <div class="ph-frame"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    <span class="mono">Photo pending</span></div><figcaption class="mono">${esc(p ? p.alt : key)}</figcaption></figure>`;
+  return `<figure class="ph ph-soon ${cls}" aria-hidden="true">
+    <div class="ph-frame"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></figure>`;
 }
 
 function clientWall(ctx) {

@@ -23,6 +23,35 @@ const results = { pages: [], links: { checked: 0, broken: [] }, forms: [], inter
 const fail = (m) => { results.failures.push(m); console.log('  ✗ ' + m); };
 const pass = (m) => console.log('  ✓ ' + m);
 
+// Public HTML must not carry internal notes. Match case-insensitively where the token is a word.
+const BANNED = [
+  [/prd/i, 'PRD'],
+  [/§/, '§'],
+  [/pending/i, 'pending'],
+  [/placeholder/i, 'placeholder'],
+  [/†/, '†'],
+  [/tbd/i, 'TBD']
+];
+function scanPublicHtml(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) scanPublicHtml(p);
+    else if (ent.name.endsWith('.html')) {
+      const html = fs.readFileSync(p, 'utf8');
+      for (const [re, name] of BANNED) {
+        const m = html.match(re);
+        if (m) {
+          const i = m.index;
+          const snip = html.slice(Math.max(0, i - 48), i + m[0].length + 48).replace(/\s+/g, ' ');
+          fail(`${p} contains “${name}”: …${snip}…`);
+        }
+      }
+    }
+  }
+}
+scanPublicHtml('_site');
+if (!results.failures.length) pass('public HTML has no internal notes');
+
 async function settle(page) {
   await page.evaluate(() => document.querySelectorAll('.reveal,.split').forEach((e) => e.classList.add('in')));
   await page.evaluate(() => document.fonts.ready);
@@ -143,7 +172,7 @@ async function settle(page) {
     assert(cats.length && cats.every((c) => c === 'MicroDrama'), 'got ' + cats.join(','));
   });
   await page.goto(BASE + 'solutions/ai-video-ads/', { waitUntil: 'networkidle' });
-  await it('AI Video Ads page has the 6 PRD portfolio filters', async () => {
+  await it('AI Video Ads page has the six portfolio filters', async () => {
     const f = await page.$$eval('#svc-grid', () => [...document.querySelectorAll('[data-filters="#svc-grid"] button')].map((b) => b.textContent.trim()));
     assert(f.length === 7, 'got ' + f.join('|'));
   });
@@ -194,7 +223,7 @@ async function settle(page) {
       let sent = false; page.on('request', (r) => { if (r.method() === 'POST') sent = true; });
       await page.click(`${f} button[type=submit]`);
       const s = await page.textContent(`${f} .form-status`);
-      assert(/not connected/i.test(s), 'status: ' + s); assert(!sent, 'a POST was sent');
+      assert(/couldn.t send/i.test(s), 'status: ' + s); assert(!sent, 'a POST was sent');
     });
     await it(`[${id}] valid submit posts JSON to a configured endpoint`, async () => {
       let body = null;

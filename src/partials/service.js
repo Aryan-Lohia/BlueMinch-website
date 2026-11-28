@@ -35,7 +35,6 @@ ${d.category ? `
     ${filters ? `<div class="filters" role="group" aria-label="Filter ${esc(d.name)}" data-filters="#svc-grid" data-key="sub"><button type="button" aria-pressed="true" data-filter="all">All</button>${filters.map((f) => `<button type="button" aria-pressed="false" data-filter="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}
   </div>
   <div class="hstrip vgrid" id="svc-grid" tabindex="0" aria-label="${esc(d.name)} portfolio, scrolls sideways">${vids.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this filter yet.</p></div>
-  <div class="wrap"><p class="note mono">Video-first portfolio — files pending from client.</p></div>
 </section>` : ''}
 ${d.intro ? `<section class="s-intro L-asym tone-paper"><div class="wrap asym-grid"><div class="asym-big"><span class="asym-num" aria-hidden="true">${NUM[key]}</span></div><div>${label(d.intro.k)}<h2 class="h2 reveal">${d.intro.h}</h2><p class="lead reveal">${d.intro.p}</p></div></div></section>` : ''}
 ${d.split ? `<section class="s-split L-cols tone-paper"><div class="wrap split2">${d.split.map((c, i) => `<div class="col-card col-${i} reveal"><span class="mono col-k">${i ? 'B' : 'A'}</span><h3 class="h3">${esc(c.h)}</h3><ul class="ticks">${c.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
