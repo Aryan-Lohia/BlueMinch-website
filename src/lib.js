@@ -45,56 +45,85 @@ const btn = (href, text, kind = 'primary', extra = '') =>
 
 const playIcon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="play-ico"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 20v24l19-12z" fill="currentColor"/></svg>`;
 
+// Responsive photo from content/site.json photos (avif + webp + jpg fallback).
+function pic(ctx, key, o = {}) {
+  const p = ctx.site.photos[key]; if (!p || !p.src) throw new Error('Unknown photo ' + key);
+  const set = (ext) => [480, 960, 1600].map((w) => `${ctx.url(p.src)}-${w}.${ext} ${w}w`).join(', ');
+  const sizes = o.sizes || '(min-width: 960px) 50vw, 100vw';
+  return `<picture class="${o.pcls || ''}"><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img class="${o.cls || ''}" src="${ctx.url(p.src)}-960.jpg" width="${p.w}" height="${p.h}" alt="${o.alt === '' ? '' : esc(p.alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
+}
+
+const vById = (ctx, id) => { const v = ctx.site.videos.find((x) => x.id === id); if (!v) throw new Error('Unknown video ' + id); return v; };
+
+// Work tile: poster + 6s muted preview (hover-play on desktop, in-view play on touch); click opens the full reel with sound.
 function videoTile(ctx, v, cls = '') {
-  const has = !!v.src;
   const data = `data-cat="${esc(v.category)}"${v.sub ? ` data-sub="${esc(v.sub)}"` : ''}`;
-  const poster = v.poster ? ctx.url(v.poster) : '';
-  const tag = `<span class="vt-cat mono">${esc(v.category)}${v.sub ? ' / ' + esc(v.sub) : ''}</span>`;
-  if (!has) {
-    return `<figure class="vt vt-soon ${cls}" ${data}>
-  <div class="vt-frame" role="img" aria-label="${esc(v.title)}, coming soon">${playIcon}<span class="vt-status mono">Coming soon</span></div>
+  const tag = `<span class="vt-cat mono">${esc(v.category)}${v.sub ? ' / ' + esc(v.sub) : ''}${v.excerpt ? ' · Excerpt' : ''}</span>`;
+  if (!v.src) return '';
+  const land = v.orient === 'landscape';
+  return `<figure class="vt ${land ? 'vt-land' : 'vt-vert'} ${cls}" ${data}>
+  <button class="vt-frame" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg || v.poster))}" data-orient="${land ? 'landscape' : 'portrait'}" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
+    <img class="vt-poster" src="${ctx.url(v.poster)}" srcset="${ctx.url(v.poster)} ${land ? 640 : 360}w, ${ctx.url(v.posterLg)} ${land ? 1280 : 720}w" sizes="(min-width:960px) 22vw, 60vw" alt="" loading="lazy" decoding="async">
+    <video muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" data-hover aria-hidden="true"></video>
+    ${playIcon}<span class="vt-sound mono" aria-hidden="true">▶ Watch with sound</span></button>
   <figcaption>${tag}<span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
-  }
-  const src = v.type === 'embed' ? v.src : ctx.url(v.src);
-  return `<figure class="vt ${cls}" ${data}>
-  <button class="vt-frame" type="button" data-video="${esc(src)}" data-type="${esc(v.type || 'file')}" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} full screen">
-    ${v.type === 'embed' ? (poster ? `<img src="${poster}" alt="" loading="lazy">` : '') :
-      `<video muted loop playsinline preload="none" data-lazy="${esc(src)}"${poster ? ` poster="${poster}"` : ''}></video>`}
-    ${playIcon}</button>
-  <figcaption>${tag}<span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
+}
+
+// Phone-frame mockup with an autoplaying muted loop; tap opens the full reel.
+function phone(ctx, v, cls = '') {
+  return `<button class="phone ${cls}" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="portrait" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
+  <span class="phone-screen"><img src="${ctx.url(v.poster)}" alt="" loading="lazy" decoding="async" width="360" height="640"><video muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" aria-hidden="true"></video></span>
+  <span class="phone-cap mono">${esc(v.title)}</span></button>`;
+}
+function phoneRow(ctx, ids, o = {}) {
+  const vs = ids.map((id) => vById(ctx, id));
+  return `<section class="s-phones L-phones tone-${o.tone || 'ink'}" aria-label="${esc(o.aria || 'Selected work')}">
+  <div class="wrap phones-head">${label(o.kicker || 'Now playing')}${o.h ? `<h2 class="h2 reveal">${o.h}</h2>` : ''}${o.sub ? `<p class="lead reveal">${o.sub}</p>` : ''}</div>
+  <div class="phones" tabindex="0" aria-label="Phone previews, scrolls sideways">${vs.map((v, i) => phone(ctx, v, 'ph-' + (i % 5))).join('')}</div>
+  <p class="wrap phones-hint mono">Tap any screen to watch with sound</p>
+</section>`;
+}
+
+// Full-bleed muted video band (landscape loop) with an overlay line; tap opens the full piece.
+function bleedVideo(ctx, o) {
+  const open = o.open ? vById(ctx, o.open) : o.play || null;
+  const inner = `<video class="band-video" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(o.src))}"${o.srcSm ? ` data-lazy-sm="${esc(ctx.url(o.srcSm))}"` : ''} poster="${esc(ctx.url(o.poster))}" aria-hidden="true"></video>`;
+  return `<section class="s-band L-bleed tone-image band-video-wrap${o.cls ? ' ' + o.cls : ''}" aria-label="${esc(o.aria || 'Video')}">
+  <div class="band-media">${inner}</div>
+  <div class="wrap band-cap">${o.kicker ? `<p class="band-kicker mono">${esc(o.kicker)}</p>` : ''}<p class="band-line">${o.line}</p>${open ? `<button class="btn btn-ghost band-play" type="button" data-video="${esc(ctx.url(open.src))}" data-poster="${esc(ctx.url(open.posterLg || open.poster))}" data-orient="${open.orient || 'landscape'}" data-type="file" data-title="${esc(open.title)}"><span>${esc(o.cta || 'Watch with sound')}</span>${playMini}</button>` : ''}</div>
+</section>`;
+}
+const playMini = `<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>`;
+
+// Photo strip (BTS) — horizontal on mobile, staggered row on desktop.
+function photoStrip(ctx, keys, o = {}) {
+  return `<div class="bts${o.cls ? ' ' + o.cls : ''}" tabindex="0" aria-label="${esc(o.aria || 'Photos')}">${keys.map((k, i) => `<figure class="bts-i bts-${i % 6}">${pic(ctx, k, { sizes: '(min-width:960px) 22vw, 70vw' })}<figcaption class="mono">${esc(ctx.site.photos[k].cap || '')}</figcaption></figure>`).join('')}</div>`;
 }
 
 function showreel(ctx, title = 'Showreel') {
   const s = ctx.site.showreel;
-  if (s.src) {
-    const src = s.type === 'embed' ? s.src : ctx.url(s.src);
-    return `<div class="reel"><button class="reel-frame" type="button" data-video="${esc(src)}" data-type="${esc(s.type)}" data-title="${esc(s.title)}" aria-label="Play showreel full screen">
-      ${s.type === 'embed' ? '' : `<video muted loop playsinline autoplay preload="metadata" src="${esc(src)}"${s.poster ? ` poster="${ctx.url(s.poster)}"` : ''}></video>`}${playIcon}</button></div>`;
-  }
-  return `<div class="reel reel-soon" role="img" aria-label="${esc(title)}">
-    <div class="reel-frame">
-      <img class="reel-bg" src="{{root}}assets/img/illustrations/reel-bg-960.webp" srcset="{{root}}assets/img/illustrations/reel-bg-480.webp 480w, {{root}}assets/img/illustrations/reel-bg-960.webp 960w, {{root}}assets/img/illustrations/reel-bg-1440.webp 1440w" sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+  return `<div class="reel"><button class="reel-frame" type="button" data-video="${esc(ctx.url(s.src))}" data-poster="${esc(ctx.url(s.poster))}" data-orient="landscape" data-type="file" data-title="${esc(s.title)}" aria-label="Play the showreel full screen">
+      <video muted loop playsinline preload="none" data-lazy="${esc(ctx.url(s.src))}"${s.srcSm ? ` data-lazy-sm="${esc(ctx.url(s.srcSm))}"` : ''} poster="${ctx.url(s.poster)}" aria-hidden="true"></video>
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      ${playIcon}
-      <span class="reel-status">Showreel</span>
-    </div></div>`;
+      ${playIcon}<span class="reel-status">${esc(title)}</span></button></div>`;
 }
 
 function photo(ctx, key, cls = '') {
   const p = ctx.site.photos[key];
-  if (p && p.src) return `<figure class="ph ${cls}"><img src="${ctx.url(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption class="mono">${esc(p.alt)}</figcaption></figure>`;
-  return `<figure class="ph ph-soon ${cls}" aria-hidden="true">
-    <div class="ph-frame"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></figure>`;
+  return `<figure class="ph ${cls}">${pic(ctx, key, { sizes: '(min-width:960px) 30vw, 60vw' })}<figcaption class="mono">${esc(p.cap || '')}</figcaption></figure>`;
 }
 
 function clientWall(ctx) {
   const list = ctx.site.clients.filter((c) => c.permission === 'granted' || ctx.site.showPendingClients);
   const item = (c) => c.logo
-    ? `<li class="logo"><img src="${ctx.url(c.logo)}" alt="${esc(c.name)}" loading="lazy"></li>`
+    ? `<li class="logo logo-img"><img src="${ctx.url(c.logo)}" alt="${esc(c.name)}" loading="lazy" decoding="async"></li>`
     : `<li class="logo logo-text"><span>${esc(c.name)}</span></li>`;
   const row = (arr, rev) => `<div class="marquee${rev ? ' rev' : ''}"><ul class="marquee-track">${arr.map(item).join('')}</ul><ul class="marquee-track" aria-hidden="true">${arr.map(item).join('')}</ul></div>`;
-  const half = Math.ceil(list.length / 2);
-  return { html: `${row(list.slice(0, half))}${row(list.slice(half), true)}`, list };
+  // logos and wordmarks alternate so each row mixes both
+  const withLogo = list.filter((c) => c.logo), noLogo = list.filter((c) => !c.logo), mixed = [];
+  while (withLogo.length || noLogo.length) { if (withLogo.length) mixed.push(withLogo.shift()); if (withLogo.length) mixed.push(withLogo.shift()); if (noLogo.length) mixed.push(noLogo.shift()); }
+  const half = Math.ceil(mixed.length / 2);
+  return { html: `${row(mixed.slice(0, half))}${row(mixed.slice(half), true)}`, list };
 }
 
 function timeline(steps, cls = '') {
@@ -119,16 +148,16 @@ const waLink = (ctx) => {
   return w && w.number ? `https://wa.me/${w.number}?text=${encodeURIComponent(w.message || '')}` : '';
 };
 
-const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroArt, extra = '' }) => `
+const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroArt, heroPhoto, extra = '' }) => `
 <section class="s-hero s-hero-inner L-hero-split tone-paper" aria-labelledby="h1">
   <div class="wrap hero-split"><div>
     ${label(kicker)}
     <h1 id="h1" class="h1 split">${title}</h1>
     ${sub ? `<p class="lead reveal">${sub}</p>` : ''}
     ${ctas ? `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(exploreHref || ctx.url('work/'), explore, 'ghost')}</div>` : ''}${extra}
-  </div>${heroArt ? `<div class="hero-art float">${art(ctx, heroArt, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : ''}</div>
+  </div>${heroPhoto ? `<div class="hero-art hero-photo">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroArt ? `<div class="hero-art float">${art(ctx, heroArt, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : ''}</div>
 </section>
-${reel ? `<section class="s-reel L-bleed tone-image" aria-label="Showreel"><div class="wrap-wide">${showreel(ctx, reelTitle)}</div></section>` : ''}`;
+${reel === 'phones' ? '' : reel ? `<section class="s-reel L-bleed tone-image" aria-label="Showreel"><div class="wrap-wide">${showreel(ctx, reelTitle)}</div></section>` : ''}`;
 
 // ---------- Original illustration set (assets/img/illustrations, see CREDITS.md) ----------
 const MAN = require('../assets/img/illustrations/manifest.json');
@@ -166,10 +195,10 @@ function art(ctx, key, o = {}) {
 
 // Inline headline chip. With an art key it shows that illustration (decorative); otherwise a solid colour pill.
 const chip = (kind = 'reel', o = {}) => {
-  if (o.src) return `<span class="chip-in chip-media" aria-hidden="true"><video muted loop playsinline autoplay preload="none" src="${esc(o.src)}"></video></span>`;
+  if (o.video) return `<span class="chip-in chip-media" aria-hidden="true"><img src="{{root}}${esc(o.video.poster)}" alt="" width="360" height="640"${o.eager ? '' : ' loading="lazy"'} decoding="async"><video muted loop playsinline preload="none" data-lazy="{{root}}${esc(o.video.loop)}"></video></span>`;
   if (MAN[kind]) return `<span class="chip-in chip-img" aria-hidden="true"><img src="{{root}}assets/img/illustrations/${kind}-chip.webp" alt="" width="400" height="190"${o.eager ? '' : ' loading="lazy"'} decoding="async"></span>`;
   const inner = kind === 'reel' ? `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>` : (o.text ? `<span>${esc(o.text)}</span>` : '');
   return `<span class="chip-in chip-${kind}" aria-hidden="true">${inner}</span>`;
 };
 
-module.exports = { chip, art, ART_ALT, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
+module.exports = { chip, art, ART_ALT, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };

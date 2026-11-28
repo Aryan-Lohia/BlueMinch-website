@@ -7,13 +7,20 @@ Everything below is clearly labelled as *pending* on the live site until it is s
 - [ ] **1. The complete PRD.** The PDF we received stops at page 20, mid-sentence in §10 ("…should not position itself as primarily a creative dir").
   - Missing: the rest of AI Video Ads, the specs for the other 5 Solutions pages, Our Work, About, Infrastructure, Academy, Careers, Contact and Legal, plus the Visual Identity, Design System, Functionality and Technical Architecture chapters.
   - Those pages are built from an inferred spec (see IMPLEMENTATION-MAP, status 🔷).
-- [ ] **2. Showreel and portfolio videos.**
-  - A homepage showreel (formats, AI, UGC, ads, MicroDrama, editing, team, floor).
-  - Videos for AI Ads, covering each of: AI UGC, Avatar, Product, Performance, Storytelling and Multilingual.
-  - Videos for MicroDrama, UGC, Video Editing / White-label and Podcasts.
-  - MP4/WebM, or YouTube/Vimeo links, plus poster frames. → `showreel`, `videos[]`
-- [ ] **3. Official logos for all 17 clients, plus written permission to display each** (PRD §7.1). SVG or transparent PNG preferred. → `clients[].logo`, `clients[].permission`
-- [ ] **4. Real photography**: team, production floor, editors at work, production managers, workstations, collaboration (PRD §9 S07). → `photos.*`
+- [~] **2. Showreel and portfolio videos.** *Partly received (Drive folder, 28 Nov 2026) — see `docs/MEDIA.md`.*
+  - [x] Homepage showreel — built as a 12-second three-panel cut from the supplied ads, UGC and MicroDrama (no edited master reel was supplied; an official edited showreel with sound would replace it).
+  - [x] AI Ads: ad films, AI UGC and Avatar Ads (11 pieces live).
+  - [x] MicroDrama (5 pieces, 3 shown as excerpts) and UGC (4 pieces).
+  - [ ] Still missing: Product, Performance, Storytelling and Multilingual AI ad examples (Drive subfolders were empty), Video Editing / White-label, and Podcasts (Drive folders empty), plus influencer campaign examples.
+  - [ ] Confirm each brand shown in the portfolio (Sri Mandir, superUp, LearnUp, Master, SpeakX, Seekho, Bullet, Kuku TV, Buddy) may be displayed publicly.
+- [~] **3. Official logos for all 17 clients, plus written permission to display each** (PRD §7.1). SVG or transparent PNG preferred. → `clients[].logo`, `clients[].permission`
+  - [x] Logos received for AstroTalk, PocketFM, UpGrad, HitWicket, UniCard, Kuku, Orcafy, Frnd, SpeakX, SuperNova, plus Seekho, Stan Shop and tfd (added to the wall from the Brand Logo folder). Several are app-store screenshots — vector files would look sharper.
+  - [ ] Still missing logos: The Powerful Human, QuickTV, AgencyAtlas, FoxandForth, Nubra, Rumik.Ai, MySivi (still shown as typeset names).
+  - [ ] One unlabelled app-icon screenshot (blue tile with a lightning bolt) was not used — which brand is it? Also confirm "tfd" is the right display name.
+  - [ ] Written display permission for every logo.
+- [~] **4. Real photography**: team, production floor, editors at work, production managers, workstations, collaboration (PRD §9 S07). → `photos.*`
+  - [x] Six Blue Minch Academy photos received and used (Academy, home, About, Infrastructure, Careers). Captions say "Blue Minch Academy".
+  - [ ] Still missing: the main production floor, team/group photo and production managers — the "Blue Minch Office" Drive folder was empty. The Infrastructure band still uses the illustrated floor until real floor photos arrive.
 - [ ] **5. Answers to the PRD §5 verification questions.** Figures marked † on the site:
   1. 10,000 AI video minutes/month: finished content, generation output, or capacity?
   2. 25,000 minutes in 6 weeks: guaranteed capacity or expansion target?

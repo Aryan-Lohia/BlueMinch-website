@@ -1,5 +1,5 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, photo, clientWall, timeline, ctaBand, chip, art } = require('../lib');
+const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, art, vById, showreel } = require('../lib');
 const SVC_ART = ['svc-ai-ads', 'svc-microdrama', 'svc-whitelabel', 'svc-ugc', 'svc-podcast', 'svc-influencer'];
 const nav = require('../partials/nav');
 
@@ -27,7 +27,7 @@ module.exports = {
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-top mono reveal"><span>Blue Minch® / Video production</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
-    <h1 id="h1" class="display split">We make ${chip('chip-lens', { eager: true })} videos.<br>A lot ${chip('chip-clapper', { eager: true })} of them.</h1>
+    <h1 id="h1" class="display split">We make ${chip('vid', { eager: true, video: vById(ctx, 'sri-mandir-krishna') })} videos.<br>A lot ${chip('vid', { eager: true, video: vById(ctx, 'bullet-talking-head') })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
       <div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('work/'), 'Watch Our Work', 'ghost')}</div>
@@ -35,10 +35,11 @@ module.exports = {
   </div>
 </section>
 
-<!-- Full-bleed image band — L-bleed / image -->
-<section class="s-band L-bleed tone-image" aria-label="Production at volume">
-  <div class="band-media">${art(ctx, 'band-production', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
-  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p></div>
+<!-- Showreel band — L-bleed / image (client footage, muted loop; tap for full screen) -->
+<section class="s-band s-band-reel L-bleed tone-image" aria-label="Showreel">
+  <div class="band-media"><video class="band-video" muted loop playsinline preload="none" data-lazy="${ctx.url(s.showreel.src)}" data-lazy-sm="${ctx.url(s.showreel.srcSm)}" poster="${ctx.url(s.showreel.poster)}" aria-hidden="true"></video></div>
+  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p>
+    <button class="btn btn-ghost band-play" type="button" data-video="${ctx.url(s.showreel.src)}" data-poster="${ctx.url(s.showreel.poster)}" data-orient="landscape" data-type="file" data-title="${esc(s.showreel.title)}"><span>Play the reel</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button></div>
 </section>
 
 <!-- S02 Client logos — L-marquee / white -->
@@ -69,7 +70,7 @@ module.exports = {
     <ol class="bento">
       ${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal">
         <a href="${ctx.url(n.path)}">
-          <span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span>
+          ${btArt(ctx, i)}
           <span class="bt-n mono">0${i + 1}</span>
           <span class="bt-name">${esc(n.name)}</span>
           <span class="bt-d">${esc(svcDesc[n.name])}</span>
@@ -110,7 +111,7 @@ module.exports = {
       <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
     <div class="collage">
       <div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
-      ${photo(ctx, 'team', 'cl cl-b')}${photo(ctx, 'floor', 'cl cl-c')}
+      ${photo(ctx, 'academy-room', 'cl cl-b')}${photo(ctx, 'academy-pair', 'cl cl-c')}
     </div>
   </div>
 </section>
@@ -118,7 +119,7 @@ module.exports = {
 <!-- S08 Academy — L-split / orange -->
 <section class="s-academy L-split tone-pop" aria-labelledby="ac-h">
   <div class="wrap split-5050">
-    <div class="split-media float">${art(ctx, 'academy')}</div>
+    <div class="split-media split-photo">${pic(ctx, 'academy-door', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
     <div class="ac-body">
       ${label('07 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, we build.</h2>
       <p class="lead">“Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.”</p>
@@ -205,3 +206,12 @@ const ICONS = {
 const LANGCODE = { Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Hindi: 'hi', Bengali: 'bn', Punjabi: 'pa', Marwari: 'mwr', Nepali: 'ne', English: 'en' };
 module.exports.ICONS = ICONS;
 module.exports.SVC_ART = SVC_ART;
+// Bento tile media: real work loops where the client supplied that category, illustrations elsewhere.
+const BT_VIDEO = { 0: 'sri-mandir-krishna', 1: 'kuku-commando', 3: 'buddy-1' };
+function btArt(ctx, i) {
+  const id = BT_VIDEO[i];
+  if (!id) return `<span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span>`;
+  const v = vById(ctx, id);
+  return `<span class="bt-art bt-vid"><img src="${ctx.url(v.posterLg)}" alt="" loading="lazy" decoding="async" width="720" height="1280"><video muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" aria-hidden="true"></video></span>`;
+}
+module.exports.btArt = btArt;

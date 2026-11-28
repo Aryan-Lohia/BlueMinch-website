@@ -116,13 +116,30 @@
   });
 
   /* ---------- Lazy video previews + full-screen modal ---------- */
+  // Muted loops: load near the viewport, play while visible, pause off-screen. Tiles marked data-hover play on
+  // hover where a mouse is available (in view on touch). Reduced motion: never load — the poster stays.
   var lazy = $$('video[data-lazy]');
-  if ('IntersectionObserver' in window) {
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var small = window.matchMedia('(max-width: 719px)').matches;
+  var load = function (v) { if (!v.getAttribute('src')) { v.src = (small && v.getAttribute('data-lazy-sm')) || v.getAttribute('data-lazy'); } };
+  var play = function (v) { load(v); var p = v.play(); p && p.catch(function () {}); };
+  lazy.forEach(function (v) {
+    v.addEventListener('playing', function () { v.classList.add('is-on'); });
+    if (reduce) return;
+    if (canHover && v.hasAttribute('data-hover')) {
+      var host = v.closest('.vt-frame') || v.parentNode;
+      host.addEventListener('mouseenter', function () { play(v); });
+      host.addEventListener('mouseleave', function () { v.pause(); });
+      host.addEventListener('focus', function () { play(v); });
+      host.addEventListener('blur', function () { v.pause(); });
+    }
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var v = e.target;
-        if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-lazy'); if (!reduce) { var p = v.play(); p && p.catch(function () {}); } }
-        else if (v.src) v.pause(); });
-    }, { rootMargin: '200px' });
+      es.forEach(function (e) { var v = e.target, hoverOnly = canHover && v.hasAttribute('data-hover');
+        if (e.isIntersecting) { if (!hoverOnly) play(v); }
+        else if (v.getAttribute('src')) v.pause(); });
+    }, { rootMargin: '120px', threshold: 0.25 });
     lazy.forEach(function (v) { vio.observe(v); });
   }
   var modal = $('#vmodal'), stage = modal && $('[data-vstage]', modal), lastFocus = null;
@@ -134,7 +151,8 @@
       $('[data-vtitle]', modal).textContent = b.getAttribute('data-title') || '';
       stage.innerHTML = type === 'embed'
         ? '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + (b.getAttribute('data-title') || 'Video') + '"></iframe>'
-        : '<video src="' + src + '" controls autoplay playsinline></video>';
+        : '<video src="' + src + '" controls autoplay playsinline' + (b.getAttribute('data-poster') ? ' poster="' + b.getAttribute('data-poster') + '"' : '') + '></video>';
+      stage.className = 'vmodal-stage' + (b.getAttribute('data-orient') === 'portrait' ? ' is-portrait' : '');
       modal.hidden = false; d.body.classList.add('menu-open'); $('[data-vclose]', modal).focus();
     });
   });

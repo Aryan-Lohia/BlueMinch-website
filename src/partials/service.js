@@ -2,7 +2,7 @@
 // Order: hero split + art → showreel band → portfolio strip → intro asym → split columns → capabilities sticky list →
 // proof numerals → manifesto statement → illustrated timeline → FAQ with side art → giant-type CTA.
 // `d.alt` swaps the colour pair (caps/proof/CTA) so neighbouring service pages don't look identical either.
-const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, art } = require('../lib');
+const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, art, phoneRow, bleedVideo } = require('../lib');
 const ART = {
   'solutions/ai-video-ads/': 'svc-ai-ads', 'solutions/ai-microdrama/': 'svc-microdrama', 'solutions/white-label-video-production/': 'svc-whitelabel',
   'solutions/ugc-content/': 'svc-ugc', 'solutions/podcast-editing/': 'svc-podcast', 'solutions/influencer-marketing/': 'svc-influencer'
@@ -23,12 +23,13 @@ module.exports = function servicePage(d) {
     }],
     body(ctx) {
       const s = ctx.site;
-      const vids = d.category ? s.videos.filter((v) => v.category === d.category) : [];
+      const vids = d.category ? s.videos.filter((v) => v.category === d.category).concat(d.alsoSub ? s.videos.filter((v) => v.category !== d.category && d.alsoSub.includes(v.sub)) : []) : [];
       const filters = d.subFilters ? s.aiAdFilters : null;
       const hasStats = d.stats && d.stats.some((id) => ctx.shown(id));
       return `
-${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroArt: key, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: d.name + ' reel' })}
-${d.category ? `
+${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroArt: key, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: 'Showreel', reel: d.phones ? 'phones' : true })}
+${d.phones ? phoneRow(ctx, d.phones, { tone: 'ink', kicker: 'Now playing — ' + d.name, h: d.phonesH, aria: d.name + ' previews' }) : ''}
+${vids.length ? `
 <section class="s-play L-strip tone-white" aria-labelledby="pf-h">
   <div class="wrap strip-head">
     <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
@@ -37,6 +38,7 @@ ${d.category ? `
   <div class="hstrip vgrid" id="svc-grid" tabindex="0" aria-label="${esc(d.name)} portfolio, scrolls sideways">${vids.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this filter yet.</p></div>
 </section>` : ''}
 ${d.intro ? `<section class="s-intro L-asym tone-paper"><div class="wrap asym-grid"><div class="asym-big"><span class="asym-num" aria-hidden="true">${NUM[key]}</span></div><div>${label(d.intro.k)}<h2 class="h2 reveal">${d.intro.h}</h2><p class="lead reveal">${d.intro.p}</p></div></div></section>` : ''}
+${d.bleed ? bleedVideo(ctx, d.bleed) : ''}
 ${d.split ? `<section class="s-split L-cols tone-paper"><div class="wrap split2">${d.split.map((c, i) => `<div class="col-card col-${i} reveal"><span class="mono col-k">${i ? 'B' : 'A'}</span><h3 class="h3">${esc(c.h)}</h3><ul class="ticks">${c.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
 <section class="s-caps L-sticky tone-${T.caps}" aria-labelledby="cap-h">
   <div class="wrap sticky-grid">

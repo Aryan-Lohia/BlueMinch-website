@@ -2,7 +2,7 @@
 // everything else is built from the PRD tagline repository + figures + the client's previous site (inferred spec).
 const servicePage = require('../partials/service');
 const { chip, label, btn, esc, art, pageHero, ctaBand } = require('../lib');
-const { SVC_ART } = require('./00-home');
+const { SVC_ART, btArt } = require('./00-home');
 const nav = require('../partials/nav');
 
 const sample = (ctx) => ({ q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Send us your brief</a> and we’ll agree what the sample covers.` });
@@ -11,6 +11,8 @@ const pricing = { q: 'How does pricing work?', a: 'We quote per brief, based on 
 const pages = [
   servicePage({
     name: 'AI Video Ads', path: 'solutions/ai-video-ads/', category: 'AI Ads', subFilters: true,
+    phones: ['sri-mandir-krishna', 'learnup-ugc', 'seekho-avatar', 'superup', 'speakx-news'], phonesH: 'Scroll-stopping. <em class="serif">At volume.</em>',
+    bleed: { src: 'assets/media/v/sri-mandir-avatar-band.mp4', srcSm: 'assets/media/v/sri-mandir-avatar-band-sm.mp4', poster: 'assets/media/v/sri-mandir-avatar-1280.webp', open: 'sri-mandir-avatar', kicker: 'Avatar Ads / 16:9', line: 'Vertical for the feed.<br>Widescreen when you need it.', aria: 'Widescreen avatar ad' },
     spec: 'prd-partial',
     title: 'AI Video Ads — High-volume AI ad production',
     description: 'High-volume AI video ad production for brands that need continuous creative output, fast turnaround and scalable execution. Send the script — we build production-ready creatives at speed.',
@@ -34,7 +36,8 @@ const pages = [
     cta: 'Give us a script. Start the clock.'
   }),
   servicePage({
-    name: 'AI MicroDrama', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama', spec: 'inferred',
+    name: 'AI MicroDrama', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama',
+    phones: ['bullet-talking-head', 'kuku-commando', 'bullet-review', 'kuku-nonlinear', 'bullet-live'], phonesH: 'Series, <em class="serif">not scenes.</em>', spec: 'inferred',
     title: 'AI MicroDrama — Episodic AI series production',
     description: 'AI MicroDrama production at breakneck speed: entire episodic series with consistent characters and worlds, from your script.',
     hero: `Fiction. ${chip('chip-clapper', { eager: true })} Without limits.`,
@@ -75,7 +78,8 @@ const pages = [
     cta: 'Go win bigger clients.'
   }),
   servicePage({
-    name: 'UGC Content', alt: true, path: 'solutions/ugc-content/', category: 'UGC', spec: 'inferred',
+    name: 'UGC Content', alt: true, path: 'solutions/ugc-content/', category: 'UGC', alsoSub: ['AI UGC'],
+    phones: ['buddy-1', 'master-ugc', 'master-ai-ugc', 'speakx-ugc', 'buddy-2'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
     title: 'UGC Content — Real and AI creators at scale',
     description: 'UGC video production at scale with real creators and AI creators — content that looks organic and is built to scale, in ten languages.',
     hero: `Looks organic. ${chip('chip-clapper', { eager: true })} Built to scale.`,
@@ -138,7 +142,7 @@ pages.push({
   description: 'Blue Minch solutions: AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing.',
   body(ctx) {
     return `${pageHero(ctx, { kicker: 'Solutions', title: `Pick your ${chip('svc-ai-ads', { eager: true })} firepower.`, sub: 'Six production solutions. One army behind all of them.', reel: false, heroArt: 'band-production' })}
-<section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}"><span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span><span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol></div></section>
+<section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}">${btArt(ctx, i)}<span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol></div></section>
 ${ctaBand(ctx, 'Not sure which one? Give us a brief.', { tone: 'ink', kicker: 'Your move', sub: 'We’ll tell you which mix of solutions fits your volume.' })}`;
   }
 });

@@ -24,7 +24,7 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | R4 | Not an agency / influencer-first | ✅ Done | `nav.js`; `00-home.js` S04 `svc-minor` | Influencer is visually de-emphasised. |
 | R5 | Brand personality | ✅ Done | `main.css`; copy throughout | Confident, punchy copy in a minimal, sophisticated frame. Secondary orange accent pending approval. |
 | R6 | Not a generic cards-and-form site | ✅ Done | `main.css` (every section has its own layout) | Rules-and-type editorial layouts, no card grids. |
-| R7 | Three impressions: volume, speed, infrastructure | 🟨 Done-needs-content | Home S03/S06/S07 | Full proof needs the real showreel, work and photos. |
+| R7 | Three impressions: volume, speed, infrastructure | ✅ Done (Phase 4) | Home S03/S06/S07 | Client showreel cut, 20 real portfolio pieces and Academy photos now live. Floor/team photos still to come. |
 | R8 | Audience fit (24–32 marketers, founders, agencies) | ✅ Done | Copy, enquiry form fields | Enquiry form asks for role, volume, timeline and languages. |
 | R9 | Address the 8 audience problems | 🔷 Inferred | Home S06 + FAQ; service pages | Covered across sections (volume, deadlines, variations, multilingual, flexible capacity, AI). No dedicated problem section, because the PRD specifies none on the homepage. |
 | R10 | Understood in <10 s; guided journey | ✅ Done | Home S01→S14 order follows PRD §3.3 | Brands → work → capabilities → infrastructure → services → sample → brief. |
@@ -37,20 +37,20 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | R17 | Verify 7 figures; no unqualified guarantees | ⏳ Pending client | `site.json` (`verified:false` ×7 + batch size) | Rendered with † and the PRD question in a page-bottom note; `hideUnverified` switch available. "Brief today. Launch tomorrow." removed. |
 | R18 | 10 languages, typographic, with caveat | ✅ Done | Home S11 `.langs` | Latin names plus native-script names, no flags, PRD caveat underneath. |
 | R19 | 17 named clients | ✅ Done | `site.json › clients`; Home S02 | All 17 appear. |
-| R20 | Official monochrome logos, aspect-safe, grid/marquee | 🟨 Done-needs-content | `lib.js › clientWall`; `.logo img` | Slots render monochrome logos with `object-fit:contain`; typeset fallback until files arrive. Controlled marquee that pauses on hover and stops under reduced motion. |
+| R20 | Official logos, aspect-safe, grid/marquee | 🟨 13 of 20 logos live | `lib.js › clientWall`; `.logo-img` | Real logos (colour) for 13 brands, typeset names for the 7 without files. Marquee pauses on hover and stops under reduced motion. |
 | R21 | Permission to display clients | ⏳ Pending client | `clients[].permission`, `showPendingClients` | All marked `pending`; on-page note. Flip the flag to hide unapproved names. |
 | R22 | 15-page sitemap | ✅ Done | `src/pages/*` | All 15. Also added: `/solutions/` hub, `/enquire/` (dedicated form) and `404.html`. |
 | R23 | Desktop nav + secondary nav | ✅ Done | `layout.js › header` | Logo, Solutions mega-dropdown (flagships larger), Our Work, About, Infrastructure, black pill CTA. The utility bar holds Academy, Careers and Contact. |
 | R24 | Full-screen mobile menu; CTA reachable | ✅ Done | `layout.js › #mmenu`; `.sticky-cta` | Full-screen overlay, Escape closes. A sticky bottom CTA appears after the hero. |
 | R25 | 3-column footer content | ✅ Done | `layout.js › footer` | Brand, Solutions (6) and Company (8). The old site's unapproved "Built for the world" is removed. |
 | R26 | Footer socials, email, location, copyright, legal | 🟨 Done-needs-content | `layout.js › footer`; `site.json › contact/social` | Labelled *pending* placeholders. Nothing invented. |
-| R27 | Hero exact copy, CTAs, showreel / dark "Showreel pending" | 🟨 Done-needs-content | `00-home.js` S01; `lib.js › showreel` | Exact PRD headline and supporting copy. Full-bleed dark reel band with play icon and "Showreel pending". |
+| R27 | Hero exact copy, CTAs, showreel | ✅ Done (Phase 4) | `00-home.js` S01 + band; `lib.js › showreel` | Hero chips play client loops; full-bleed band plays a 12s three-panel cut of client work, tap for full screen. Replace with an edited master reel when supplied. |
 | R28 | Clients heading + exact supporting copy | ✅ Done | Home S02 | Verbatim. |
 | R29 | 6 numbers, large type, no stat cards | ✅ Done | Home S03 `.num-row` | Exactly the six PRD figures in huge Anton rows between rules. 3 of them carry †. |
 | R30 | 6 services: name, description, preview, link; flagship emphasis | 🟨 Done-needs-content | Home S04 `.svc-list` | Flagship rows are larger and Influencer smaller. The preview chip becomes video when supplied. |
-| R31 | Real work on the homepage (critical): click-to-play, muted previews, full screen, labels, link | 🟨 Done-needs-content | Home S05; `lib.js › videoTile`; `main.js` lazy video + modal | Player, filters, labels and link are all wired and tested. Waiting on the videos themselves. |
+| R31 | Real work on the homepage (critical): click-to-play, muted previews, full screen, labels, link | ✅ Done (Phase 4) | Home S05; `lib.js › videoTile`; `main.js` | 6 featured client pieces: 6s muted preview (hover on desktop, in view on touch), tap for the full piece with sound. |
 | R32 | "Your deadline is our warm-up": 6 messages + structural reason | ✅ Done | Home S06 | All 6 messages plus a paragraph tying speed to 150+ staff, workstations, residential ecosystem, academy and AI. |
-| R33 | Meet the Army: real photos only | 🟨 Done-needs-content | Home S07; `lib.js › photo` | 6 labelled photo slots (team, floor, editors, PMs, workstations, collaboration). No stock imagery. |
+| R33 | Meet the Army: real photos only | 🟨 Academy photos live | Home S07; `lib.js › photo/pic` | Real Blue Minch Academy photos (captioned as such). Team/floor/PM photos still needed. |
 | R34 | Academy: free, 100+, 20–40 (verify), overview, CTA | ✅ Done | Home S08 | 20–40 carries †. CTA → `/academy/`. |
 | R35 | Residential: icons + type, no photos | ✅ Done | Home S09 | Exact PRD copy and 4 line icons. |
 | R36 | 4-step visual timeline | ✅ Done | Home S10; `lib.js › timeline` | Horizontal rule timeline on desktop, vertical on mobile. |
@@ -60,7 +60,7 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | R40 | Final CTA: both buttons → dedicated enquiry form | ✅ Done | `lib.js › ctaBand`; `/enquire/` | "Get a Free Sample" → `/enquire/`; "Discuss Your Requirements" → `/enquire/?type=brief` (preselects brief mode). |
 | R41 | AI Video Ads positioning | ✅ Done | `10-solutions.js` | — |
 | R42 | AI Ads hero exact copy; "Explore Our Work" | ✅ Done | `10-solutions.js` AI Video Ads | Verbatim. The CTA deep-links to `/work/?cat=AI Ads`. |
-| R43 | AI Ads portfolio "Yes, that's AI. Look again." + 6 filters | 🟨 Done-needs-content | `10-solutions.js`; `service.js` | All 6 filters work (tested). Video-first. |
+| R43 | AI Ads portfolio "Yes, that's AI. Look again." + filters | 🟨 3 of 6 sub-types have work | `10-solutions.js`; `service.js` | 11 AI ad pieces; filters show the types that have work (Ad films, AI UGC, Avatar Ads). Product, Performance, Storytelling, Multilingual return when examples arrive. |
 | R44 | 7 capabilities + script-first note | ✅ Done | `10-solutions.js` | The exact 7 and the note. |
 | R45 | Remainder of AI Ads spec (missing from PDF) | 🔷 Inferred | `service.js` sections 4–8 | Proof numbers, "Everyone has AI…" statement, process, FAQ, CTA, all from the §4.3 taglines. |
 | R46 | AI MicroDrama page | 🔷 Inferred | `10-solutions.js` | §4.3 lines and the 3 MicroDrama figures (2 with †). |
@@ -75,7 +75,7 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | R55 | Careers | 🔷 Inferred | `20-company.js › careers` | 8 role areas, empty-vacancies state from `site.json`, its own application form (portfolio + CV links). |
 | R56 | Contact / dedicated enquiry form | ✅ Done | `30-contact-legal.js › enquire, contact`; `forms.js` | `/enquire/` is the PRD's dedicated form (sample/brief toggle, services, volume, timeline, languages, assets link). `/contact/` has a general form and pending contact details. |
 | R57 | Privacy Policy + Terms | ⏳ Pending client | `30-contact-legal.js › legal` | Structured drafts with a table of contents. Final text needs legal review. |
-| R58 | Video over stills | 🟨 Done-needs-content | Everywhere | Every work slot is a video tile. |
+| R58 | Video over stills | ✅ Done (Phase 4) | Everywhere | Work tiles, phone-frame rows, bento tiles, hero chips and bands all play client footage. |
 | R59 | Honest labelled placeholders; nothing invented | ✅ Done | `lib.js` pending states | See "Unsourced claims" below. |
 | R60 | Responsive, mobile-first | ✅ Done | `main.css`; `tests/check.js` | No horizontal overflow at 360/390/1440 on all 18 pages (tested). |
 | R61 | SEO / performance / a11y / analytics / backend | ✅ Done | `layout.js › head`; `build.js` | Analytics deliberately not added (client decision, see PENDING). |
@@ -143,3 +143,20 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 | Float and parallax motion | Done | Subtle, and off under `prefers-reduced-motion` |
 | Real team, floor and office photography | Pending client | The abstract cube "army" art stands in. No stock or generated people are used |
 | Orange accent #FF4A1C | Pending approval | Used on the solid orange sections, numerals and badges |
+
+
+## Phase 4 — client media (28 Nov 2026)
+
+Source: the client's Google Drive folder (Portfolio - Videos, Brand Logo, Blue Minch Academy; Office was empty). Full catalogue and placement reasons: `docs/MEDIA.md`.
+
+| Area | Status | Where |
+|---|---|---|
+| Showreel | ✅ 12s three-panel cut of client work (muted loop, full screen on tap) | Home band, Work band, inner-page reel bands |
+| Portfolio | ✅ 20 pieces (AI Ads 11, MicroDrama 5, UGC 4), full piece with sound + 6s preview + poster | Home S05, Work mosaic, AI Ads / MicroDrama / UGC strips |
+| Phone-frame rows | ✅ AI Ads, MicroDrama, UGC pages | `lib.js › phoneRow` |
+| Widescreen band | ✅ Sri Mandir avatar ad (16:9) | AI Video Ads page |
+| Bento tiles | ✅ AI Ads, MicroDrama, UGC tiles play client loops; other three keep illustrations | Home S04, /solutions/ |
+| Client logos | 🟨 13 logos live, 7 typeset names | Home S02 |
+| Photos | 🟨 6 Academy photos | Academy hero/strip/details, home collage + Academy split, About, Infrastructure strip, Careers |
+| Contrast | ✅ White text, rules, icons and outline buttons on every blue/orange section; deeper fills (#0F74D4, #D9360A) pass AA 4.5:1 with white | `main.css` Phase 4 block |
+| Still pending | Podcasts, Video Editing / White-label and Influencer work; production floor/team photos; 7 logos | `PENDING-FROM-CLIENT.md` |

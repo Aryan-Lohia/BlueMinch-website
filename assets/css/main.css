@@ -715,3 +715,108 @@ main>section{border-top:0}
 .sticky-col .h2{font-size:clamp(2.6rem,5.6vw,5.4rem)}
 .lead .serif,p .serif{font-size:1.22em;line-height:1}
 @media (min-width:960px){.strip-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip-head .filters{justify-content:flex-end}.strip-head .h2{max-width:14ch}}
+
+/* ================= Phase 4: client media + contrast ================= */
+/* Contrast: blue and orange section backgrounds carry white text, icons, rules and outline buttons.
+   Section fills use deeper shades of the brand pair so white body text passes WCAG AA (≥4.5:1):
+   #0F74D4 on white 4.70:1, #D9360A on white 4.68:1. Bright #1384E7 / #FF4A1C stay for accents. */
+:root{--blue-deep:#0F74D4;--pop-deep:#D9360A}
+.tone-blue,.tone-pop{--ink:#FFFFFF;--ink-2:#FFFFFF;--muted:rgba(255,255,255,.88);--rule:rgba(255,255,255,.4);--blue-ink:#FFFFFF;color:#fff}
+.tone-blue{background:var(--blue-deep);--soft:#0B5FB0}
+.tone-pop{background:var(--pop-deep);--soft:#B52C07}
+.tone-blue a:not(.btn),.tone-pop a:not(.btn){color:#fff}
+.tone-blue .label .rec,.tone-pop .label .rec{background:#fff}
+.tone-blue .btn-primary,.tone-pop .btn-primary,.tone-blue .btn-dark,.tone-pop .btn-dark{background:#fff;color:#0A0A0A;border-color:#fff}
+.tone-blue .btn-primary:hover,.tone-pop .btn-primary:hover,.tone-blue .btn-dark:hover,.tone-pop .btn-dark:hover{background:transparent;color:#fff;border-color:#fff}
+.tone-blue .btn-ghost,.tone-pop .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.tone-blue .btn-ghost:hover,.tone-pop .btn-ghost:hover{background:#fff;color:#0A0A0A}
+.tone-blue .icons svg,.tone-pop .icons svg,.tone-blue .langs li.alt .ln{color:#fff}
+.tone-blue .tl-dot,.tone-pop .tl-dot{background:#fff}
+.tone-blue :focus-visible,.tone-pop :focus-visible{outline-color:#fff}
+.tone-blue .asym-num,.tone-pop .asym-num,.tone-blue .fig,.tone-pop .fig,.tone-blue .unit,.tone-pop .unit{color:#fff}
+.s-cta.tone-blue .cta-note,.s-cta.tone-pop .cta-note{color:rgba(255,255,255,.88)}
+.bt-5 a{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff} .bt-5 .bt-d,.bt-5 .bt-n,.bt-5 .bt-go,.bt-5 .bt-name{color:#fff}
+.bt-6 a{background:var(--pop-deep);border-color:var(--pop-deep);color:#fff} .bt-6 .bt-d,.bt-6 .bt-n,.bt-6 .bt-go,.bt-6 .bt-name{color:#fff}
+
+/* Video loops: poster image under a lazy muted loop that fades in once it is actually playing */
+video[data-lazy]{opacity:0;transition:opacity .45s var(--ease)}
+video[data-lazy].is-on{opacity:1}
+video.band-video[poster]{opacity:1}
+.band-media .band-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-frame video[poster]{opacity:1}
+
+/* Hero video chips */
+.chip-media{position:relative;background:#111}
+.chip-media img,.chip-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Work tiles */
+.vt-frame .vt-poster{transition:transform .8s var(--ease)}
+button.vt-frame:hover .vt-poster{transform:scale(1.04)}
+.vt-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));pointer-events:none}
+.vt-frame .play-ico{z-index:2;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.vt-sound{position:absolute;left:.75rem;bottom:.7rem;z-index:2;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(4px);transition:.3s var(--ease)}
+button.vt-frame:hover .vt-sound,button.vt-frame:focus-visible .vt-sound{opacity:1;transform:none}
+.vt-frame:has(video.is-on) .play-ico{opacity:0;transform:scale(.8)}
+.vt-vert .vt-frame{aspect-ratio:9/16!important}
+.vt-land .vt-frame{aspect-ratio:16/9!important}
+@media (hover:none){.vt-sound{opacity:1;transform:none}}
+/* Work page mosaic: dense grid with varied spans */
+.vgrid-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .8rem;grid-auto-flow:dense}
+.vgrid-work .vt-land{grid-column:1/-1}
+@media (min-width:720px){.vgrid-work{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1rem}.vgrid-work .vt-land{grid-column:span 2}}
+@media (min-width:1200px){.vgrid-work{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .vgrid-work .mz-0:not(.vt-land),.vgrid-work .mz-4:not(.vt-land){grid-row:span 1}
+  .vgrid-work .vt-land{grid-column:span 3}}
+
+/* Phone-frame row */
+.L-phones{overflow:hidden}
+.phones-head{display:grid;gap:.4rem;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.phones-head .h2{margin:0}
+.phones{display:flex;gap:clamp(.9rem,2vw,1.8rem);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:1rem var(--pad) 1.5rem;scrollbar-width:none;align-items:flex-end}
+.phones::-webkit-scrollbar{display:none}
+@media (min-width:1100px){.phones{justify-content:center;overflow:visible}}
+.phone{flex:none;width:clamp(170px,19vw,250px);scroll-snap-align:center;border:0;padding:0;background:none;color:inherit;cursor:pointer;display:grid;gap:.8rem;text-align:left}
+.phone-screen{position:relative;display:block;aspect-ratio:9/19.5;border-radius:2rem;overflow:hidden;background:#111;border:7px solid #1d1d1d;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 60px -30px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
+.phone-screen::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:14px;margin-left:-17%;border-radius:999px;background:#0b0b0b;z-index:3}
+.phone-screen img,.phone-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone:hover .phone-screen,.phone:focus-visible .phone-screen{transform:translateY(-8px) rotate(-1deg)}
+.ph-1 .phone-screen{transform:translateY(-1.5rem)} .ph-3 .phone-screen{transform:translateY(-1.5rem)}
+.ph-2{width:clamp(190px,22vw,290px)}
+.phone-cap{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.phones-hint{color:var(--muted);font-size:.7rem;margin-top:0}
+@media (prefers-reduced-motion:reduce){.phone:hover .phone-screen{transform:none}}
+
+/* Client media in collages, splits and hero */
+.ph picture,.ph img{display:block;width:100%}
+.ph img{aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.collage .ph img{aspect-ratio:4/3;border:6px solid var(--bg);box-shadow:0 30px 50px -30px rgba(10,10,10,.45)}
+.collage .cl-c img{aspect-ratio:3/4}
+.split-photo picture,.split-photo img{display:block;width:100%}
+.split-photo img{aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -30px rgba(10,10,10,.35)}
+/* BTS photo strip */
+.bts{display:flex;gap:clamp(.6rem,1.2vw,1.1rem);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 1rem;scrollbar-width:thin;align-items:flex-start}
+.bts-i{margin:0;flex:none;scroll-snap-align:start;width:clamp(220px,24vw,360px)}
+.bts-i img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.bts-0{width:clamp(300px,40vw,620px)} .bts-0 img{aspect-ratio:4/3}
+.bts-2{margin-top:clamp(1.5rem,4vw,3.5rem)} .bts-4{margin-top:clamp(.8rem,2vw,2rem)}
+.bts-i figcaption{padding-top:.5rem;color:var(--muted);font-size:.66rem}
+
+/* Logos: real client logos in colour, wordmarks for the rest */
+.logo-img img{height:clamp(30px,3.4vw,42px);max-width:170px;filter:none;opacity:1;border-radius:4px}
+
+/* Bands with video + play button */
+.band-play{justify-self:start;color:#fff;border-color:rgba(255,255,255,.7);margin-top:.4rem}
+.band-play:hover{background:#fff;color:#0A0A0A}
+.s-band-reel{min-height:clamp(420px,56.25vw,860px)}
+
+/* Bento tiles with video */
+.bt-vid{position:relative;background:#111}
+.bt-vid img,.bt-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+/* Modal: portrait reels keep their shape */
+.vmodal-stage.is-portrait video{width:auto;height:min(82vh,1280px);max-width:100%;aspect-ratio:9/16}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;max-width:100%}
+.band-video-wrap .band-media::after,.s-band-reel .band-media::after{background:linear-gradient(180deg,rgba(5,5,5,.15) 0%,rgba(5,5,5,.35) 40%,rgba(5,5,5,.86) 100%)}
+.logo-img img{height:clamp(34px,3.6vw,46px)}

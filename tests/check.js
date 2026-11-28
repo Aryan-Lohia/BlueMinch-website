@@ -58,7 +58,9 @@ async function settle(page) {
   // walk the page so lazy illustrations load, then wait for every image
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.8)) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
-    await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+    // images in sideways strips never enter the viewport, so load them eagerly; cap the wait so a stalled request can't hang QA
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+    await Promise.race([Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })))), new Promise((r) => setTimeout(r, 8000))]);
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(1300); // let any running count-up finish, then pin final values for stable screenshots
@@ -83,7 +85,7 @@ async function settle(page) {
       await settle(page);
       const ov = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, iw = window.innerWidth;
-        const offenders = sw > iw ? [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.marquee,.army-strip,.hstrip,.mmenu,.vmodal,.sticky-cta,.skip'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className) : [];
+        const offenders = sw > iw ? [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > iw + 1 && !e.closest('.marquee,.army-strip,.hstrip,.phones,.bts,.mmenu,.vmodal,.sticky-cta,.skip'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className) : [];
         return { sw, iw, offenders };
       });
       row.overflow[vp] = ov.sw > ov.iw ? ov : 'ok';
@@ -164,7 +166,7 @@ async function settle(page) {
     assert(await page.isVisible('.filters-sub'), 'sub filters hidden');
     await page.click('.filters-sub button[data-filter="Avatar Ads"]');
     const subs = await page.$$eval('#work-grid .vt:not([hidden])', (els) => els.map((e) => e.dataset.sub));
-    assert(subs.length === 1 && subs[0] === 'Avatar Ads', 'got ' + subs.join(','));
+    assert(subs.length > 0 && subs.every((x) => x === 'Avatar Ads'), 'got ' + subs.join(','));
   });
   await page.goto(BASE + 'work/?cat=MicroDrama', { waitUntil: 'networkidle' });
   await it('Work ?cat= deep link preselects filter', async () => {
@@ -172,9 +174,19 @@ async function settle(page) {
     assert(cats.length && cats.every((c) => c === 'MicroDrama'), 'got ' + cats.join(','));
   });
   await page.goto(BASE + 'solutions/ai-video-ads/', { waitUntil: 'networkidle' });
-  await it('AI Video Ads page has the six portfolio filters', async () => {
+  await it('AI Video Ads page has a filter for every AI ad type that has work (plus All)', async () => {
     const f = await page.$$eval('#svc-grid', () => [...document.querySelectorAll('[data-filters="#svc-grid"] button')].map((b) => b.textContent.trim()));
-    assert(f.length === 7, 'got ' + f.join('|'));
+    const expected = ['All', ...site.aiAdFilters];
+    assert(f.join('|') === expected.join('|'), 'got ' + f.join('|'));
+    const subs = new Set(site.videos.filter((v) => v.category === 'AI Ads' && v.src).map((v) => v.sub));
+    assert(site.aiAdFilters.every((x) => subs.has(x)), 'a filter has no work behind it');
+  });
+  await it('Client media: every referenced video, poster and photo file exists and stays under 50 MB', async () => {
+    const files = [site.showreel.src, site.showreel.srcSm, site.showreel.poster, ...site.videos.flatMap((v) => [v.src, v.loop, v.poster, v.posterLg]),
+      ...Object.entries(site.photos).filter(([k]) => !k.startsWith('_')).flatMap(([, p]) => [480, 960, 1600].flatMap((w) => [`${p.src}-${w}.avif`, `${p.src}-${w}.webp`]).concat(`${p.src}-960.jpg`)),
+      ...site.clients.filter((c) => c.logo).map((c) => c.logo)];
+    const missing = files.filter((f) => !fs.existsSync(f)); assert(!missing.length, 'missing ' + missing.join(', '));
+    const big = files.filter((f) => fs.statSync(f).size > 50 * 1024 * 1024); assert(!big.length, 'too big ' + big.join(', '));
   });
   await it('Video tile opens the modal player (lazy src), full-screen control, Escape closes', async () => {
     // No real videos are supplied yet, so inject a playable tile into the served HTML before main.js binds.
@@ -248,6 +260,13 @@ async function settle(page) {
     const op = await rp.$eval('.s-numbers .reveal', (e) => getComputedStyle(e).opacity);
     const anim = await rp.$eval('.marquee-track', (e) => getComputedStyle(e).animationName);
     assert(op === '1' && anim === 'none', `opacity ${op}, animation ${anim}`);
+  });
+  await it('prefers-reduced-motion: no video autoplays (posters only)', async () => {
+    await rp.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    await rp.waitForTimeout(500);
+    const loaded = await rp.$$eval('video[data-lazy]', (vs) => vs.filter((v) => v.getAttribute('src') || !v.paused).length);
+    const total = await rp.$$eval('video[data-lazy]', (vs) => vs.length);
+    assert(total > 0 && loaded === 0, `${loaded} of ${total} loops loaded`);
   });
   await rctx.close();
   await browser.close(); server.close();

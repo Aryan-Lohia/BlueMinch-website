@@ -1,8 +1,8 @@
 # QA report
 
-Generated 2026-11-28T04:37:56.844Z by `npm test` (Playwright 1.65.1).
+Generated 2026-11-28T14:16:29.947Z by `npm test` (Playwright 1.65.1).
 
-**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 25 interaction checks.
+**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 27 interaction checks.
 
 | Page | HTTP | h1 | JSON-LD | Overflow 1440 / 390 / 360 | Errors |
 |---|---|---|---|---|---|
@@ -34,7 +34,8 @@ Generated 2026-11-28T04:37:56.844Z by `npm test` (Playwright 1.65.1).
 | Work filter shows only the chosen category | pass |
 | Work AI-ads sub-filter narrows to one type | pass |
 | Work ?cat= deep link preselects filter | pass |
-| AI Video Ads page has the six portfolio filters | pass |
+| AI Video Ads page has a filter for every AI ad type that has work (plus All) | pass |
+| Client media: every referenced video, poster and photo file exists and stays under 50 MB | pass |
 | Video tile opens the modal player (lazy src), full-screen control, Escape closes | pass |
 | [enquiry] empty submit is blocked with inline errors | pass |
 | [enquiry] invalid email is rejected | pass |
@@ -54,6 +55,7 @@ Generated 2026-11-28T04:37:56.844Z by `npm test` (Playwright 1.65.1).
 | [careers] valid submit posts JSON to a configured endpoint | pass |
 | Enquiry ?type=brief preselects brief and reveals the assets field | pass |
 | prefers-reduced-motion: content visible without animation | pass |
+| prefers-reduced-motion: no video autoplays (posters only) | pass |
 
 ## Broken links
 

@@ -229,27 +229,27 @@
   "clients": [
     {
       "name": "AstroTalk",
-      "logo": "",
+      "logo": "assets/media/logos/astrotalk.webp",
       "permission": "pending"
     },
     {
       "name": "PocketFM",
-      "logo": "",
+      "logo": "assets/media/logos/pocketfm.webp",
       "permission": "pending"
     },
     {
       "name": "UpGrad",
-      "logo": "",
+      "logo": "assets/media/logos/upgrad.webp",
       "permission": "pending"
     },
     {
       "name": "HitWicket",
-      "logo": "",
+      "logo": "assets/media/logos/hitwicket.webp",
       "permission": "pending"
     },
     {
       "name": "UniCard",
-      "logo": "",
+      "logo": "assets/media/logos/unicard.webp",
       "permission": "pending"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "name": "Kuku",
-      "logo": "",
+      "logo": "assets/media/logos/kuku.webp",
       "permission": "pending"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "name": "Orcafy",
-      "logo": "",
+      "logo": "assets/media/logos/orcafy.webp",
       "permission": "pending"
     },
     {
@@ -289,7 +289,7 @@
     },
     {
       "name": "Frnd",
-      "logo": "",
+      "logo": "assets/media/logos/frnd.webp",
       "permission": "pending"
     },
     {
@@ -299,201 +299,370 @@
     },
     {
       "name": "SpeakX",
-      "logo": "",
+      "logo": "assets/media/logos/speakx.webp",
       "permission": "pending"
     },
     {
       "name": "SuperNova",
-      "logo": "",
+      "logo": "assets/media/logos/supernova.webp",
       "permission": "pending"
     },
     {
       "name": "MySivi",
       "logo": "",
       "permission": "pending"
+    },
+    {
+      "name": "Seekho",
+      "logo": "assets/media/logos/seekho.webp",
+      "permission": "pending"
+    },
+    {
+      "name": "Stan Shop",
+      "logo": "assets/media/logos/stan-shop.webp",
+      "permission": "pending"
+    },
+    {
+      "name": "tfd",
+      "logo": "assets/media/logos/tfd.webp",
+      "permission": "pending"
     }
   ],
   "showreel": {
-    "src": "",
-    "poster": "",
+    "src": "assets/media/v/showreel.mp4",
+    "poster": "assets/media/v/showreel-1280.webp",
+    "posterSm": "assets/media/v/showreel-640.webp",
     "type": "file",
-    "title": "Blue Minch showreel"
+    "title": "Blue Minch showreel",
+    "srcSm": "assets/media/v/showreel-sm.mp4"
   },
   "videoCategories": [
     "AI Ads",
     "MicroDrama",
-    "UGC",
-    "Video Editing",
-    "Podcasts"
+    "UGC"
   ],
   "aiAdFilters": [
+    "Ad films",
     "AI UGC",
-    "Avatar Ads",
-    "Product Ads",
-    "Performance Creatives",
-    "Storytelling",
-    "Multilingual Ads"
+    "Avatar Ads"
   ],
-  "_videosNote": "Each video: category (one of videoCategories), optional sub (one of aiAdFilters for AI Ads), src (mp4/webm path or embed URL), type 'file' | 'embed', poster, title, featured (shown on homepage). Empty src = 'Video pending' tile.",
+  "_videosNote": "Client portfolio from the Drive folder (see /workspace notes in docs/MEDIA.md). src = full reel with sound; loop = 6s muted preview; poster = webp frame. excerpt=true when the reel is a cut-down of a longer piece.",
   "videos": [
     {
-      "id": "ai-ugc-01",
-      "title": "AI UGC ad",
+      "id": "sri-mandir-krishna",
+      "title": "Sri Mandir — AI ad",
+      "category": "AI Ads",
+      "sub": "Ad films",
+      "src": "assets/media/v/sri-mandir-krishna.mp4",
+      "loop": "assets/media/v/sri-mandir-krishna-loop.mp4",
+      "poster": "assets/media/v/sri-mandir-krishna-360.webp",
+      "posterLg": "assets/media/v/sri-mandir-krishna-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": true
+    },
+    {
+      "id": "sri-mandir-annadaan",
+      "title": "Sri Mandir — AI story ad",
+      "category": "AI Ads",
+      "sub": "Ad films",
+      "src": "assets/media/v/sri-mandir-annadaan.mp4",
+      "loop": "assets/media/v/sri-mandir-annadaan-loop.mp4",
+      "poster": "assets/media/v/sri-mandir-annadaan-360.webp",
+      "posterLg": "assets/media/v/sri-mandir-annadaan-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false
+    },
+    {
+      "id": "superup",
+      "title": "superUp — AI ad",
+      "category": "AI Ads",
+      "sub": "Ad films",
+      "src": "assets/media/v/superup.mp4",
+      "loop": "assets/media/v/superup-loop.mp4",
+      "poster": "assets/media/v/superup-360.webp",
+      "posterLg": "assets/media/v/superup-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false
+    },
+    {
+      "id": "3d-story",
+      "title": "3D animated story ad",
+      "category": "AI Ads",
+      "sub": "Ad films",
+      "src": "assets/media/v/3d-story.mp4",
+      "loop": "assets/media/v/3d-story-loop.mp4",
+      "poster": "assets/media/v/3d-story-360.webp",
+      "posterLg": "assets/media/v/3d-story-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false
+    },
+    {
+      "id": "learnup-ugc",
+      "title": "LearnUp — AI UGC ad",
       "category": "AI Ads",
       "sub": "AI UGC",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/learnup-ugc.mp4",
+      "loop": "assets/media/v/learnup-ugc-loop.mp4",
+      "poster": "assets/media/v/learnup-ugc-360.webp",
+      "posterLg": "assets/media/v/learnup-ugc-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": true
     },
     {
-      "id": "ai-avatar-01",
-      "title": "AI avatar ad",
+      "id": "master-ai-ugc",
+      "title": "Master — AI UGC ad",
+      "category": "AI Ads",
+      "sub": "AI UGC",
+      "src": "assets/media/v/master-ai-ugc.mp4",
+      "loop": "assets/media/v/master-ai-ugc-loop.mp4",
+      "poster": "assets/media/v/master-ai-ugc-360.webp",
+      "posterLg": "assets/media/v/master-ai-ugc-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false
+    },
+    {
+      "id": "speakx-news",
+      "title": "SpeakX — AI news-format ad",
+      "category": "AI Ads",
+      "sub": "AI UGC",
+      "src": "assets/media/v/speakx-news.mp4",
+      "loop": "assets/media/v/speakx-news-loop.mp4",
+      "poster": "assets/media/v/speakx-news-360.webp",
+      "posterLg": "assets/media/v/speakx-news-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false
+    },
+    {
+      "id": "avatar-travel",
+      "title": "Avatar ad — travel",
       "category": "AI Ads",
       "sub": "Avatar Ads",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/avatar-travel.mp4",
+      "loop": "assets/media/v/avatar-travel-loop.mp4",
+      "poster": "assets/media/v/avatar-travel-360.webp",
+      "posterLg": "assets/media/v/avatar-travel-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": false
     },
     {
-      "id": "ai-product-01",
-      "title": "AI product ad",
+      "id": "seekho-avatar",
+      "title": "Seekho — avatar explainer",
       "category": "AI Ads",
-      "sub": "Product Ads",
-      "src": "",
-      "poster": "",
+      "sub": "Avatar Ads",
+      "src": "assets/media/v/seekho-avatar.mp4",
+      "loop": "assets/media/v/seekho-avatar-loop.mp4",
+      "poster": "assets/media/v/seekho-avatar-360.webp",
+      "posterLg": "assets/media/v/seekho-avatar-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": true,
       "featured": true
     },
     {
-      "id": "ai-perf-01",
-      "title": "Performance creative",
+      "id": "sri-mandir-avatar",
+      "title": "Sri Mandir — avatar ad",
       "category": "AI Ads",
-      "sub": "Performance Creatives",
-      "src": "",
-      "poster": "",
+      "sub": "Avatar Ads",
+      "src": "assets/media/v/sri-mandir-avatar.mp4",
+      "loop": "assets/media/v/sri-mandir-avatar-loop.mp4",
+      "poster": "assets/media/v/sri-mandir-avatar-640.webp",
+      "posterLg": "assets/media/v/sri-mandir-avatar-1280.webp",
+      "orient": "landscape",
       "type": "file",
+      "excerpt": false,
       "featured": false
     },
     {
-      "id": "ai-story-01",
-      "title": "AI storytelling ad",
+      "id": "avatar-story",
+      "title": "Avatar story ad",
       "category": "AI Ads",
-      "sub": "Storytelling",
-      "src": "",
-      "poster": "",
+      "sub": "Avatar Ads",
+      "src": "assets/media/v/avatar-story.mp4",
+      "loop": "assets/media/v/avatar-story-loop.mp4",
+      "poster": "assets/media/v/avatar-story-360.webp",
+      "posterLg": "assets/media/v/avatar-story-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": true,
       "featured": false
     },
     {
-      "id": "ai-multi-01",
-      "title": "Multilingual ad set",
-      "category": "AI Ads",
-      "sub": "Multilingual Ads",
-      "src": "",
-      "poster": "",
-      "type": "file",
-      "featured": false
-    },
-    {
-      "id": "drama-01",
-      "title": "MicroDrama episode",
+      "id": "bullet-talking-head",
+      "title": "Bullet — AI talking-head promo",
       "category": "MicroDrama",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/bullet-talking-head.mp4",
+      "loop": "assets/media/v/bullet-talking-head-loop.mp4",
+      "poster": "assets/media/v/bullet-talking-head-360.webp",
+      "posterLg": "assets/media/v/bullet-talking-head-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": true
     },
     {
-      "id": "drama-02",
-      "title": "MicroDrama trailer",
+      "id": "bullet-review",
+      "title": "Bullet — review-format promo",
       "category": "MicroDrama",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/bullet-review.mp4",
+      "loop": "assets/media/v/bullet-review-loop.mp4",
+      "poster": "assets/media/v/bullet-review-360.webp",
+      "posterLg": "assets/media/v/bullet-review-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": false
     },
     {
-      "id": "ugc-01",
-      "title": "Creator UGC",
+      "id": "bullet-live",
+      "title": "Bullet — social-live format",
+      "category": "MicroDrama",
+      "src": "assets/media/v/bullet-live.mp4",
+      "loop": "assets/media/v/bullet-live-loop.mp4",
+      "poster": "assets/media/v/bullet-live-360.webp",
+      "posterLg": "assets/media/v/bullet-live-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false
+    },
+    {
+      "id": "kuku-commando",
+      "title": "Kuku TV — MicroDrama",
+      "category": "MicroDrama",
+      "src": "assets/media/v/kuku-commando.mp4",
+      "loop": "assets/media/v/kuku-commando-loop.mp4",
+      "poster": "assets/media/v/kuku-commando-360.webp",
+      "posterLg": "assets/media/v/kuku-commando-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false
+    },
+    {
+      "id": "kuku-nonlinear",
+      "title": "Kuku TV — non-linear cut",
+      "category": "MicroDrama",
+      "src": "assets/media/v/kuku-nonlinear.mp4",
+      "loop": "assets/media/v/kuku-nonlinear-loop.mp4",
+      "poster": "assets/media/v/kuku-nonlinear-360.webp",
+      "posterLg": "assets/media/v/kuku-nonlinear-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false
+    },
+    {
+      "id": "buddy-1",
+      "title": "Buddy — creator UGC",
       "category": "UGC",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/buddy-1.mp4",
+      "loop": "assets/media/v/buddy-1-loop.mp4",
+      "poster": "assets/media/v/buddy-1-360.webp",
+      "posterLg": "assets/media/v/buddy-1-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": true
     },
     {
-      "id": "ugc-02",
-      "title": "AI UGC variation set",
+      "id": "buddy-2",
+      "title": "Buddy — creator UGC",
       "category": "UGC",
-      "src": "",
-      "poster": "",
+      "src": "assets/media/v/buddy-2.mp4",
+      "loop": "assets/media/v/buddy-2-loop.mp4",
+      "poster": "assets/media/v/buddy-2-360.webp",
+      "posterLg": "assets/media/v/buddy-2-720.webp",
+      "orient": "portrait",
       "type": "file",
+      "excerpt": false,
       "featured": false
     },
     {
-      "id": "edit-01",
-      "title": "Edited brand film",
-      "category": "Video Editing",
-      "src": "",
-      "poster": "",
+      "id": "master-ugc",
+      "title": "Master — creator UGC",
+      "category": "UGC",
+      "src": "assets/media/v/master-ugc.mp4",
+      "loop": "assets/media/v/master-ugc-loop.mp4",
+      "poster": "assets/media/v/master-ugc-360.webp",
+      "posterLg": "assets/media/v/master-ugc-720.webp",
+      "orient": "portrait",
       "type": "file",
-      "featured": true
-    },
-    {
-      "id": "edit-02",
-      "title": "White-label edit",
-      "category": "Video Editing",
-      "src": "",
-      "poster": "",
-      "type": "file",
+      "excerpt": false,
       "featured": false
     },
     {
-      "id": "pod-01",
-      "title": "Podcast episode cut",
-      "category": "Podcasts",
-      "src": "",
-      "poster": "",
+      "id": "speakx-ugc",
+      "title": "SpeakX — creator UGC",
+      "category": "UGC",
+      "src": "assets/media/v/speakx-ugc.mp4",
+      "loop": "assets/media/v/speakx-ugc-loop.mp4",
+      "poster": "assets/media/v/speakx-ugc-360.webp",
+      "posterLg": "assets/media/v/speakx-ugc-720.webp",
+      "orient": "portrait",
       "type": "file",
-      "featured": true
-    },
-    {
-      "id": "pod-02",
-      "title": "Podcast short-form clip",
-      "category": "Podcasts",
-      "src": "",
-      "poster": "",
-      "type": "file",
+      "excerpt": false,
       "featured": false
     }
   ],
   "photos": {
-    "_note": "Real photography only (PRD §9 S07). Empty src = labelled 'Photo pending' frame.",
-    "team": {
-      "src": "",
-      "alt": "The Blue Minch team"
+    "_note": "Client photos from the Drive folder 'Blue Minch Academy'. Each key has avif/webp at 480/960/1600 and a 960 jpg fallback.",
+    "academy-door": {
+      "src": "assets/media/p/academy-door",
+      "w": 3000,
+      "h": 4000,
+      "alt": "Blue Minch Academy sign on a navy door",
+      "cap": "Blue Minch Academy"
     },
-    "floor": {
-      "src": "",
-      "alt": "The Blue Minch production floor"
+    "academy-editor": {
+      "src": "assets/media/p/academy-editor",
+      "w": 3000,
+      "h": 4000,
+      "alt": "An editor working on a timeline at Blue Minch Academy",
+      "cap": "Blue Minch Academy"
     },
-    "editors": {
-      "src": "",
-      "alt": "Editors at work"
+    "academy-pair": {
+      "src": "assets/media/p/academy-pair",
+      "w": 3000,
+      "h": 4000,
+      "alt": "Two trainees reviewing footage at Blue Minch Academy",
+      "cap": "Blue Minch Academy"
     },
-    "managers": {
-      "src": "",
-      "alt": "Production managers"
+    "academy-laptop": {
+      "src": "assets/media/p/academy-laptop",
+      "w": 3000,
+      "h": 4000,
+      "alt": "A trainee editing on a laptop at Blue Minch Academy",
+      "cap": "Blue Minch Academy"
     },
-    "workstations": {
-      "src": "",
-      "alt": "Production workstations"
+    "academy-room": {
+      "src": "assets/media/p/academy-room",
+      "w": 4000,
+      "h": 3000,
+      "alt": "Trainees at editing workstations in a Blue Minch Academy room",
+      "cap": "Blue Minch Academy"
     },
-    "collab": {
-      "src": "",
-      "alt": "Team collaboration"
+    "academy-row": {
+      "src": "assets/media/p/academy-row",
+      "w": 3000,
+      "h": 4000,
+      "alt": "Trainees editing at a row of workstations at Blue Minch Academy",
+      "cap": "Blue Minch Academy"
     }
   },
   "closingLine": {
