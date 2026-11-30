@@ -1,8 +1,8 @@
 # QA report
 
-Generated 2026-11-28T14:16:29.947Z by `npm test` (Playwright 1.65.1).
+Generated 2026-11-30T04:14:02.259Z by `npm test` (Playwright 1.65.1).
 
-**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 27 interaction checks.
+**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 22 internal links, 33 interaction checks.
 
 | Page | HTTP | h1 | JSON-LD | Overflow 1440 / 390 / 360 | Errors |
 |---|---|---|---|---|---|
@@ -54,6 +54,12 @@ Generated 2026-11-28T14:16:29.947Z by `npm test` (Playwright 1.65.1).
 | [careers] valid submit with no endpoint shows "not connected" and sends nothing | pass |
 | [careers] valid submit posts JSON to a configured endpoint | pass |
 | Enquiry ?type=brief preselects brief and reveals the assets field | pass |
+| video pop-up: opens in page with controls and sound path, no link to the mp4 | pass |
+| video pop-up: browser Back closes it and stays on the page | pass |
+| video pop-up: X closes it, and the next Back goes to the previous page (not the video, not out of the site) | pass |
+| video pop-up: Escape and backdrop close it without leaving the page | pass |
+| video pop-up: opening twice then Back twice never leaves the site | pass |
+| video pop-up: first page in a fresh tab, Back does not exit | pass |
 | prefers-reduced-motion: content visible without animation | pass |
 | prefers-reduced-motion: no video autoplays (posters only) | pass |
 

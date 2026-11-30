@@ -25,7 +25,7 @@ component (rules, buttons, filters, forms, figures) adapts with no per-component
 | Layout | What it is |
 |---|---|
 | `L-hero` | Full-width giant headline with inline image chips, a ruled top line and a foot with lead and CTAs |
-| `L-hero-split` | Headline left, large floating 3D illustration right |
+| `L-hero-split` | Headline left, vertical clip or photo right |
 | `L-bleed` | Full-bleed image band (subtle parallax) or the showreel-pending frame on its projector image |
 | `L-marquee` | Centred small heading and a two-row logo marquee |
 | `L-statsimg` | Huge numerals (white, blue, orange) over a dimmed dark image |
@@ -35,15 +35,15 @@ component (rules, buttons, filters, forms, figures) adapts with no per-component
 | `L-strip` | Horizontal scroll-snap strip of mixed-ratio video tiles, with heading and filters side by side |
 | `L-grid` | Uniform filterable grid (Work page only) |
 | `L-sticky` | Sticky title column left, long numbered list scrolling right |
-| `L-collage` | Offset overlapping illustration and photo-pending frames, with a serif-italic quote |
+| `L-collage` | Offset overlapping Academy photos, with a serif-italic quote |
 | `L-split` | 50/50 image and text. `.rev` flips the sides |
-| `L-asym` | One-third oversized number (or illustration) and two-thirds content |
+| `L-asym` | One-third oversized number  and two-thirds content |
 | `L-cols` | Two contrasting cards (light and black) |
-| `L-timeline` | Wide illustration over a numbered horizontal timeline |
+| `L-timeline` | A numbered horizontal timeline |
 | `L-statement` | A giant single statement with a serif-italic accent |
 | `L-quote` / `L-manifesto` | Centred quote; the manifesto staggers left, centre and right |
 | `L-tiles` | Mixed-colour tiles (careers teams) |
-| `L-faq` | Accordion with a sticky side illustration |
+| `L-faq` | Accordion  |
 | `L-form` | Form and aside |
 | `L-doc` | Legal TOC and body |
 | `L-cta` | Footer CTA with giant type and a floating art badge |
@@ -68,14 +68,14 @@ Read each line in order. Format: layout / tone.
 
 \* Podcast has no visible figures, so its numbers section is skipped. The sticky list (ink) is then followed by the quote (white).
 
-Each service page has its own hero illustration and CTA badge. The two colour variants alternate, so pages that sit next to each other
+Each service page has its own hero clip. The two colour variants alternate, so pages that sit next to each other
 in the nav don't look identical.
 
 ## Imagery rules
-- Few but large: one hero illustration, one full-bleed band and a handful of section images per page.
-- Headline chips are 400×190 crops (`{key}-chip.webp`) set at cap height (`.chip-img`). They are decorative (`alt=""`, `aria-hidden`).
-- Content images have descriptive alt text that starts with "Illustration:". Decorative repeats use `alt=""`.
-- Never imply client work, real people or the real office. Bands carry a mono "Original illustration — not client work" note.
+- Few but large: one hero clip, one full-bleed band and a handful of section images per page.
+- Headline chips are 420×200 face-centred crops of real footage or photos (`assets/media/c/`) set at cap height (`.chip-media`). They are decorative (`alt=""`, `aria-hidden`).
+- Content photos carry descriptive alt text; clips are decorative loops (aria-hidden) with the pop-up button labelled by title.
+- Captions stay factual ("Brand — format"); Academy photos are captioned as the Academy, never as the main office.
   Pending media (showreel, videos, photos) is always labelled "pending".
 - Motion: `.float` is a 7 s ±10 px bob, and `.parallax` is a ≤8 % translate on scroll. Both are off under `prefers-reduced-motion`.
 - Loading: hero art and chips are eager (`fetchpriority="high"` on hero art). Everything else uses `loading="lazy"` and `decoding="async"`,

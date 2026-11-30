@@ -1,6 +1,6 @@
 // Our Work, About, Infrastructure, Academy, Careers — spec missing from the truncated PRD; built from PRD positioning,
 // §5 figure mappings and the client's previous site (inferred spec, needs PRD confirmation).
-const { esc, label, btn, videoTile, photo, pic, photoStrip, bleedVideo, phoneRow, timeline, ctaBand, pageHero, chip, art } = require('../lib');
+const { esc, label, btn, videoTile, photo, pic, photoStrip, bleedVideo, phoneRow, timeline, ctaBand, pageHero, chip, heroVideo } = require('../lib');
 const forms = require('../partials/forms');
 const { ICONS } = require('./00-home');
 
@@ -11,7 +11,7 @@ const academySplit = (ctx, k, h, p, tone, rev = false, ph = 'academy-door') => `
   <div class="ac-body">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="lead">${p}</p>${btn(ctx.url('academy/'), 'Blue Minch Academy', tone === 'paper' || tone === 'white' ? 'ghost' : 'dark')}</div></div></section>`;
 const collage = (ctx, k, h, q, keys, tone) => `<section class="s-army L-collage tone-${tone}"><div class="wrap collage-grid">
   <div class="collage-text">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="quote-serif reveal">${q}</p></div>
-  <div class="collage"><div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>${photo(ctx, keys[0], 'cl cl-b')}${photo(ctx, keys[1], 'cl cl-c')}</div></div></section>`;
+  <div class="collage">${photo(ctx, keys[0], 'cl cl-a')}${photo(ctx, keys[1], 'cl cl-b')}${photo(ctx, keys[2], 'cl cl-c')}</div></div></section>`;
 
 const work = {
   path: 'work/', title: 'Our Work — Less talk. More play.', navTitle: 'Our Work', spec: 'inferred',
@@ -19,7 +19,7 @@ const work = {
   body(ctx) {
     const s = ctx.site;
     return `<section class="s-hero s-hero-inner L-hero tone-paper" aria-labelledby="h1"><div class="wrap">${label('Our work')}
-<h1 id="h1" class="display split">Less talk. ${chip('chip-clapper', { eager: true })} More play.</h1>
+<h1 id="h1" class="display split">Less talk. ${chip('bullet-review', { eager: true })} More play.</h1>
 <p class="lead reveal">No lengthy presentations. Just the work.</p></div></section>
 ${bleedVideo(ctx, { src: s.showreel.src, srcSm: s.showreel.srcSm, poster: s.showreel.poster, cls: 'band-short', kicker: 'Showreel', line: 'Ads. AI. UGC.<br>MicroDrama.', aria: 'Showreel', play: s.showreel, cta: 'Play the reel' })}
 <section class="s-play s-work L-grid tone-white" aria-label="Portfolio"><div class="wrap">
@@ -31,7 +31,7 @@ ${bleedVideo(ctx, { src: s.showreel.src, srcSm: s.showreel.srcSm, poster: s.show
   </div>
   <div class="vgrid vgrid-work" id="work-grid">${s.videos.map((v, i) => videoTile(ctx, v, 'mz-' + (i % 7))).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
 </div></section>
-${ctaBand(ctx, 'Like what you see? Give us a brief.', { tone: 'pop', art: 'chip-lens' })}`;
+${ctaBand(ctx, 'Like what you see? Give us a brief.', { tone: 'pop' })}`;
   }
 };
 
@@ -40,20 +40,20 @@ const about = {
   description: 'Founded in 2020, Blue Minch grew from an unconventional origin into a 150+ member, AI-enabled video production company. Speed is our obsession. Scale is our strength.',
   body(ctx) {
     const s = ctx.site;
-    return `${pageHero(ctx, { kicker: 'About us', title: `Unconventional origins. ${chip('chip-lens', { eager: true })} Unlimited ambition.`, sub: `Not Mumbai. Not Bangalore. Not Delhi. Born in ${esc(s.brand.founded)} in the Chicken’s Neck of India. Geography should never define ambition.`, ctas: false, reel: false, heroArt: 'origin' })}
+    return `${pageHero(ctx, { kicker: 'About us', title: `Unconventional origins. ${chip('academy-room', { eager: true })} Unlimited ambition.`, sub: `Not Mumbai. Not Bangalore. Not Delhi. Born in ${esc(s.brand.founded)} in the Chicken’s Neck of India. Geography should never define ambition.`, ctas: false, reel: false, heroPhoto: 'academy-room' })}
 <section class="s-statement L-manifesto tone-ink"><div class="wrap">
   <ul class="credo">${['Speed is our obsession.', 'Scale is our strength.', 'Execution is our <em class="serif">identity.</em>'].map((t) => `<li class="statement reveal">${t}</li>`).join('')}</ul>
 </div></section>
 <section class="s-intro L-split tone-white"><div class="wrap split-5050">
   <div>${label('01 — What we are')}<h2 class="h2 reveal">A production company. Not an agency.</h2>
   <p class="lead reveal">Blue Minch is an AI-enabled, high-volume video production company built for unbelievable turnaround times and precise execution at scale. Clients send scripts, storyboards and references — we turn them into finished deliverables, quickly and consistently.</p></div>
-  <div class="split-media">${art(ctx, 'svc-whitelabel')}</div></div></section>
+  <div class="split-media">${heroVideo(ctx, 'speakx-news')}</div></div></section>
 <section class="s-numbers L-numerals tone-blue"><div class="wrap">${label('02 — Built for scale')}<h2 class="h2 reveal">Ambition needs infrastructure.</h2>
   <div class="numbers numbers-row">${['founded', 'professionals', 'workstations', 'space'].map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div>
   <p>${btn(ctx.url('infrastructure/'), 'See the infrastructure', 'dark')}</p></div></section>
-${collage(ctx, '03 — The people', 'The army behind the art.', '“150+ creative minds. One mission. <em class="serif">Relentless execution.”</em>', ['academy-row', 'academy-editor'], 'paper')}
+${collage(ctx, '03 — The people', 'The army behind the art.', '“150+ creative minds. One mission. <em class="serif">Relentless execution.”</em>', ['academy-pair', 'academy-row', 'academy-editor'], 'paper')}
 ${academySplit(ctx, '04 — Talent', 'We don’t just hire talent. We build it.', 'Blue Minch Academy trains aspiring video editors through free practical training.', 'pop', true, 'academy-door')}
-${ctaBand(ctx, 'Let’s build something ridiculous.', { tone: 'ink', art: 'chip-lens' })}`;
+${ctaBand(ctx, 'Let’s build something ridiculous.', { tone: 'ink' })}`;
   }
 };
 
@@ -62,12 +62,9 @@ const infrastructure = {
   description: 'Verify the scale: 150+ full-time professionals, 100+ workstations, 6,000 sq. ft. of production space, a residential editor ecosystem and an academy talent pipeline.',
   body(ctx) {
     return `<section class="s-hero s-hero-inner L-hero tone-paper" aria-labelledby="h1"><div class="wrap">${label('Infrastructure')}
-<h1 id="h1" class="display split">This isn’t an office. ${chip('infra-floor', { eager: true })} It’s a production engine.</h1>
+<h1 id="h1" class="display split">This isn’t an office. ${chip('academy-pair', { eager: true })} It’s a production engine.</h1>
 <p class="lead reveal">Built for volume. Engineered for speed. Here’s what’s behind the turnaround.</p></div></section>
-<section class="s-band L-bleed tone-image" aria-label="Production floor illustration">
-  <div class="band-media">${art(ctx, 'infra-floor', { eager: true, sizes: '100vw', cls: 'parallax' })}</div>
-  <div class="wrap band-cap"><p class="band-line">${ctx.figText('workstations')} workstations.<br>One floor.</p></div>
-</section>
+${bleedVideo(ctx, { src: ctx.site.showreel.src, srcSm: ctx.site.showreel.srcSm, poster: ctx.site.showreel.poster, cls: 'band-short', line: `${ctx.figText('workstations')} workstations.<br>One floor.`, aria: 'Showreel', play: ctx.site.showreel, cta: 'Play the reel' })}
 <section class="s-numbers L-specs tone-white"><div class="wrap">${label('01 — The spec sheet')}<h2 class="h2 reveal">The numbers go hard.</h2>
   <div class="numbers spec-list">${['professionals', 'workstations', 'space', 'residential', 'aiMinutes', 'aiScale', 'expansion'].map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>
 <section class="s-army L-strip tone-paper"><div class="wrap strip-head"><div>${label('02 — Inside')}<h2 class="h2 reveal">Where editors are made.</h2></div><p class="lead reveal">In-house production control: our workstations, our people, our process — photographed at Blue Minch Academy.</p></div>
@@ -79,13 +76,13 @@ const infrastructure = {
     <li class="reveal"><span class="mono">03</span><h3>Built to grow before you ask</h3><p>Scalable AI capacity of ${ctx.fig('aiScale')} and workforce expansion in ${ctx.fig('expansion')}.</p></li>
   </ul></div></section>
 <section class="s-resi L-split tone-white"><div class="wrap split-5050 rev">
-  <div class="split-media float">${art(ctx, 'residential')}</div>
+  <div class="split-media split-photo">${pic(ctx, 'academy-laptop', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
   <div>${label('04 — Residential ecosystem')}<h2 class="h2 reveal">Talent lives here. Literally.</h2>
   <p class="lead reveal">Our residential editor ecosystem — ${ctx.fig('residential')} residential editors — helps us build, onboard and coordinate production talent at scale.</p>
   <ul class="icons">${[['home', 'Accommodation for editors'], ['build', 'Build talent'], ['onboard', 'Onboard faster'], ['coord', 'Coordinate at scale']].map(([k, t]) => `<li class="reveal">${ICONS[k]}<span>${t}</span></li>`).join('')}</ul></div></div></section>
 <section class="s-academy L-statement tone-pop"><div class="wrap">${label('05 — Pipeline')}<h2 class="statement reveal">Our next army is <em class="serif">already in training.</em></h2>
   <p class="lead reveal">Blue Minch Academy builds a continuous talent pipeline — ${ctx.fig('studentsTrained')} students trained so far.</p>${btn(ctx.url('academy/'), 'Blue Minch Academy', 'dark')}</div></section>
-${ctaBand(ctx, 'Come see what scale looks like.', { tone: 'ink', art: 'infra-floor' })}`;
+${ctaBand(ctx, 'Come see what scale looks like.', { tone: 'ink' })}`;
   }
 };
 
@@ -93,7 +90,7 @@ const academy = {
   path: 'academy/', title: 'Blue Minch Academy — Free practical video editing training', navTitle: 'Blue Minch Academy', spec: 'inferred',
   description: 'Blue Minch Academy trains aspiring video editors through free, practical training — a continuous talent pipeline for the production industry. Apply now.',
   body(ctx) {
-    return `${pageHero(ctx, { kicker: 'Blue Minch Academy', title: `Don’t just learn. ${chip('chip-clapper', { eager: true })} Become production-ready.`, sub: 'Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.', ctas: false, reel: false, heroPhoto: 'academy-door', extra: `<div class="btns reveal">${btn('#apply', 'Apply now')}</div>` })}
+    return `${pageHero(ctx, { kicker: 'Blue Minch Academy', title: `Don’t just learn. ${chip('academy-editor', { eager: true })} Become production-ready.`, sub: 'Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.', ctas: false, reel: false, heroPhoto: 'academy-door', extra: `<div class="btns reveal">${btn('#apply', 'Apply now')}</div>` })}
 <section class="s-numbers L-numerals tone-pop"><div class="wrap">${label('01 — At a glance')}<h2 class="h2 reveal">Zero fees. Serious commitment.</h2>
   <div class="numbers numbers-row"><div class="stat num-row reveal"><span class="fig"><span class="fig-v">Free</span></span><span class="stat-l">practical training</span></div>${ctx.stat('studentsTrained', 'num-row reveal')}${ctx.stat('batchSize', 'num-row reveal')}</div></div></section>
 <section class="s-caps L-sticky tone-white"><div class="wrap sticky-grid"><div class="sticky-col">${label('02 — Training')}<h2 class="h2 reveal">Learn by doing.</h2><p class="reveal">Practical, production-oriented training — built around how a real production floor works.</p></div>
@@ -115,12 +112,12 @@ const careers = {
   body(ctx) {
     const v = ctx.site.careers.vacancies;
     const areas = ['Video editing', 'AI video production', 'Motion graphics', 'Creative and scripting', 'Production management', 'Business development', 'Operations', 'Internships'];
-    return `${pageHero(ctx, { kicker: 'Careers', title: `Good at what you do? ${chip('chip-lens', { eager: true })} Let’s make you ridiculously good.`, sub: 'Join the Blue Minch army. A place for ambition, creativity and execution.', ctas: false, reel: false, heroArt: 'careers', extra: `<div class="btns reveal">${btn('#apply', 'Apply now')}</div>` })}
+    return `${pageHero(ctx, { kicker: 'Careers', title: `Good at what you do? ${chip('academy-laptop', { eager: true })} Let’s make you ridiculously good.`, sub: 'Join the Blue Minch army. A place for ambition, creativity and execution.', ctas: false, reel: false, heroPhoto: 'academy-pair', extra: `<div class="btns reveal">${btn('#apply', 'Apply now')}</div>` })}
 <section class="s-caps L-tiles tone-ink"><div class="wrap">${label('01 — Teams')}<h2 class="h2 reveal">Pick your battlefield.</h2>
   <ol class="tiles">${areas.map((a, i) => `<li class="tile tile-${i % 4} reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span><h3>${a}</h3></li>`).join('')}</ol></div></section>
 <section class="s-intro L-statement tone-white"><div class="wrap">${label('02 — Open roles')}<h2 class="statement reveal">Open roles.</h2>
   ${v.length ? `<ul class="roles">${v.map((r) => `<li><b>${esc(r.title)}</b> <span class="mono">${esc(r.location || '')}</span></li>`).join('')}</ul>` : `<p class="lead reveal">No vacancies are listed right now. Send us your portfolio anyway — <em class="serif">we’re always building the army.</em></p>`}</div></section>
-${collage(ctx, '03 — Culture', 'Find your people.', 'Serious about work. <em class="serif">Obsessed with growth.</em>', ['academy-laptop', 'academy-pair'], 'paper')}
+${collage(ctx, '03 — Culture', 'Find your people.', 'Serious about work. <em class="serif">Obsessed with growth.</em>', ['academy-row', 'academy-editor', 'academy-door'], 'paper')}
 ${academySplit(ctx, '04 — New to editing?', 'Starting from scratch? Start here.', 'Blue Minch Academy offers free practical video editing training.', 'blue', false, 'academy-room')}
 <section class="s-form L-form tone-white" id="apply" aria-labelledby="apply-h"><div class="wrap form-grid"><div>${label('05 — Apply')}<h2 id="apply-h" class="h2 reveal">Show us what you’ve got.</h2></div>${forms.careers()}</div></section>`;
   }

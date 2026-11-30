@@ -132,7 +132,7 @@ All rows R1–R72 (72): Done: **47** · Done-needs-content: **9** · Inferred: *
 ## Phase 3: visuals and section variety
 | Item | Status | Notes |
 |---|---|---|
-| Original illustration set (21 images, WebP, responsive, lazy, alt) | Done | `assets/img/illustrations/` and CREDITS.md. Illustrative only, never presented as client work, team or office |
+| Original illustration set | Removed | All 21 generated illustrations were deleted; pages use client footage and Academy photos (docs/MEDIA.md). |
 | Image chips in headlines (hero and every inner page) | Done | Glossy camera and clapperboard renders at cap height, as in the reference |
 | Full-bleed image band under the hero | Done | Home, Work and Infrastructure. The showreel-pending frame sits on a projector image |
 | Per-service hero art (6) | Done | Also used in the home and hub bento and as service CTA badges |
@@ -155,7 +155,7 @@ Source: the client's Google Drive folder (Portfolio - Videos, Brand Logo, Blue M
 | Portfolio | ✅ 20 pieces (AI Ads 11, MicroDrama 5, UGC 4), full piece with sound + 6s preview + poster | Home S05, Work mosaic, AI Ads / MicroDrama / UGC strips |
 | Phone-frame rows | ✅ AI Ads, MicroDrama, UGC pages | `lib.js › phoneRow` |
 | Widescreen band | ✅ Sri Mandir avatar ad (16:9) | AI Video Ads page |
-| Bento tiles | ✅ AI Ads, MicroDrama, UGC tiles play client loops; other three keep illustrations | Home S04, /solutions/ |
+| Bento tiles | ✅ All six tiles play a real clip framed on its face | Home S04, /solutions/ |
 | Client logos | 🟨 13 logos live, 7 typeset names | Home S02 |
 | Photos | 🟨 6 Academy photos | Academy hero/strip/details, home collage + Academy split, About, Infrastructure strip, Careers |
 | Contrast | ✅ White text, rules, icons and outline buttons on every blue/orange section; deeper fills (#0F74D4, #D9360A) pass AA 4.5:1 with white | `main.css` Phase 4 block |

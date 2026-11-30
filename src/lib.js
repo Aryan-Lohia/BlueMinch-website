@@ -27,8 +27,7 @@ function makeCtx(site, page, root) {
     ctx.faqs.push(...items);
     return `<section class="s-faq L-faq tone-${o.tone || 'paper'}" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
-    <div class="faq-head reveal">${label(kicker)}<h2 id="faq-h" class="h2">${esc(title)}</h2>
-      <div class="faq-art float">${art(ctx, o.art || 'faq', { sizes: '(min-width:960px) 28vw, 70vw' })}</div></div>
+    <div class="faq-head reveal">${label(kicker)}<h2 id="faq-h" class="h2">${esc(title)}</h2></div>
     <div class="faq-list reveal">${items.map((q, i) => `
       <details class="faq-item"${i === 0 ? ' open' : ''}><summary><span class="mono faq-n">${String(i + 1).padStart(2, '0')}</span><span class="faq-q">${esc(q.q)}</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>${q.a}</p></div></details>`).join('')}
     </div>
@@ -53,6 +52,7 @@ function pic(ctx, key, o = {}) {
   return `<picture class="${o.pcls || ''}"><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img class="${o.cls || ''}" src="${ctx.url(p.src)}-960.jpg" width="${p.w}" height="${p.h}" alt="${o.alt === '' ? '' : esc(p.alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 }
 
+const fp = (v) => `object-position:${v.fx == null ? 50 : v.fx}% ${v.fy == null ? 38 : v.fy}%`;
 const vById = (ctx, id) => { const v = ctx.site.videos.find((x) => x.id === id); if (!v) throw new Error('Unknown video ' + id); return v; };
 
 // Work tile: poster + 6s muted preview (hover-play on desktop, in-view play on touch); click opens the full reel with sound.
@@ -63,16 +63,23 @@ function videoTile(ctx, v, cls = '') {
   const land = v.orient === 'landscape';
   return `<figure class="vt ${land ? 'vt-land' : 'vt-vert'} ${cls}" ${data}>
   <button class="vt-frame" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg || v.poster))}" data-orient="${land ? 'landscape' : 'portrait'}" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
-    <img class="vt-poster" src="${ctx.url(v.poster)}" srcset="${ctx.url(v.poster)} ${land ? 640 : 360}w, ${ctx.url(v.posterLg)} ${land ? 1280 : 720}w" sizes="(min-width:960px) 22vw, 60vw" alt="" loading="lazy" decoding="async">
-    <video muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" data-hover aria-hidden="true"></video>
+    <img class="vt-poster" style="${fp(v)}" src="${ctx.url(v.poster)}" srcset="${ctx.url(v.poster)} ${land ? 640 : 360}w, ${ctx.url(v.posterLg)} ${land ? 1280 : 720}w" sizes="(min-width:960px) 22vw, 60vw" alt="" loading="lazy" decoding="async">
+    <video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" data-hover aria-hidden="true"></video>
     ${playIcon}<span class="vt-sound mono" aria-hidden="true">▶ Watch with sound</span></button>
   <figcaption>${tag}<span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
+}
+
+// Hero media: a vertical clip (loop in place, tap = pop-up with sound), framed on the face.
+function heroVideo(ctx, id) {
+  const v = vById(ctx, id);
+  return `<div class="hero-art hero-vid"><button class="hv" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="portrait" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
+  <img style="${fp(v)}" src="${ctx.url(v.posterLg)}" alt="" width="720" height="1280" fetchpriority="high" decoding="async"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.hero || v.loop))}" aria-hidden="true"></video>${playIcon}<span class="hv-cap mono">${esc(v.title)}</span></button></div>`;
 }
 
 // Phone-frame mockup with an autoplaying muted loop; tap opens the full reel.
 function phone(ctx, v, cls = '') {
   return `<button class="phone ${cls}" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="portrait" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
-  <span class="phone-screen"><img src="${ctx.url(v.poster)}" alt="" loading="lazy" decoding="async" width="360" height="640"><video muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" aria-hidden="true"></video></span>
+  <span class="phone-screen"><img style="${fp(v)}" src="${ctx.url(v.poster)}" alt="" loading="lazy" decoding="async" width="360" height="640"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" aria-hidden="true"></video></span>
   <span class="phone-cap mono">${esc(v.title)}</span></button>`;
 }
 function phoneRow(ctx, ids, o = {}) {
@@ -137,7 +144,7 @@ function ctaBand(ctx, line, opts = {}) {
   <div class="wrap">
     ${label(opts.kicker || 'Your move')}
     <h2 id="cta-h" class="mega">${esc(line)}</h2>
-    ${opts.sub ? `<p class="lead">${esc(opts.sub)}</p>` : ''}${opts.art ? `<div class="cta-art float">${art(ctx, opts.art, { alt: '', sizes: '(min-width:960px) 30vw, 60vw' })}</div>` : ''}
+    ${opts.sub ? `<p class="lead">${esc(opts.sub)}</p>` : ''}
     <div class="btns">${btn(ctx.url('enquire/'), opts.primary || 'Get a Free Sample', 'primary')}${btn(ctx.url('enquire/?type=brief'), opts.secondary || 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>
     ${opts.note ? `<p class="cta-note mono">${esc(opts.note)}</p>` : ''}
   </div></section>`;
@@ -148,57 +155,31 @@ const waLink = (ctx) => {
   return w && w.number ? `https://wa.me/${w.number}?text=${encodeURIComponent(w.message || '')}` : '';
 };
 
-const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroArt, heroPhoto, extra = '' }) => `
+const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroVideoId, heroPhoto, extra = '' }) => `
 <section class="s-hero s-hero-inner L-hero-split tone-paper" aria-labelledby="h1">
   <div class="wrap hero-split"><div>
     ${label(kicker)}
     <h1 id="h1" class="h1 split">${title}</h1>
     ${sub ? `<p class="lead reveal">${sub}</p>` : ''}
     ${ctas ? `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(exploreHref || ctx.url('work/'), explore, 'ghost')}</div>` : ''}${extra}
-  </div>${heroPhoto ? `<div class="hero-art hero-photo">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroArt ? `<div class="hero-art float">${art(ctx, heroArt, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : ''}</div>
+  </div>${heroPhoto ? `<div class="hero-art hero-photo">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroVideoId ? heroVideo(ctx, heroVideoId) : ''}</div>
 </section>
 ${reel === 'phones' ? '' : reel ? `<section class="s-reel L-bleed tone-image" aria-label="Showreel"><div class="wrap-wide">${showreel(ctx, reelTitle)}</div></section>` : ''}`;
 
-// ---------- Original illustration set (assets/img/illustrations, see CREDITS.md) ----------
-const MAN = require('../assets/img/illustrations/manifest.json');
-const ART_ALT = {
-  'chip-lens': 'Illustration: glossy blue and orange 3D camera',
-  'chip-clapper': 'Illustration: glossy striped 3D clapperboard',
-  'band-production': 'Illustration: a cascade of glowing film frames in orange and blue light',
-  'svc-ai-ads': 'Illustration: a glossy blue play-button chip with neural filaments',
-  'svc-microdrama': 'Illustration: an orange film reel unspooling into a spiral',
-  'svc-whitelabel': 'Illustration: a stack of blank video frames with an unbranded tag',
-  'svc-ugc': 'Illustration: a vertical phone frame with a glossy play button and hearts',
-  'svc-podcast': 'Illustration: a studio microphone emitting a glossy waveform',
-  'svc-influencer': 'Illustration: a cluster of glossy blue, orange and black chat bubbles',
-  'infra-floor': 'Illustration: a stylised isometric production floor of glowing workstations (not a photo of the Blue Minch office)',
-  academy: 'Illustration: a graduation cap resting on an editing timeline',
-  timeline: 'Illustration: a glossy editing timeline with an orange playhead',
-  careers: 'Illustration: an orange arrow climbing a staircase of blocks',
-  contact: 'Illustration: a paper plane, envelope and speech bubble',
-  '404': 'Illustration: a film strip snapped in two',
-  origin: 'Illustration: two landmasses joined by a narrow glowing neck of land',
-  faq: 'Illustration: a glossy blue question mark beside a speech bubble',
-  'reel-bg': 'Illustration: an empty cinema screen lit by a projector beam',
-  'stats-skyline': 'Illustration: a skyline of glowing progress bars',
-  army: 'Illustration: a formation of glossy cubes led by one orange cube',
-  residential: 'Illustration: a small blue house with a glowing monitor in the window'
+// Inline headline chip: a face-centred crop of real footage or a photo (content/site.json chips). Unknown ids render nothing.
+const CHIPS = require('../content/site.json').chips || {};
+const chip = (id, o = {}) => {
+  const c = CHIPS[id]; if (!c) return '';
+  const vid = c.loop ? `<video muted loop playsinline preload="none" data-lazy="{{root}}${esc(c.loop)}" aria-hidden="true"></video>` : '';
+  return `<span class="chip-in chip-media" aria-hidden="true"><img src="{{root}}${esc(c.poster)}" alt="" width="420" height="200"${o.eager ? '' : ' loading="lazy"'} decoding="async">${vid}</span>`;
 };
-// Responsive <img>. o: { sizes, cls, eager, alt (''=decorative), float }
-function art(ctx, key, o = {}) {
-  const m = MAN[key]; if (!m) throw new Error('Unknown art ' + key);
-  const set = m.sizes.map((w) => `${ctx.asset(`img/illustrations/${key}-${w}.webp`)} ${w}w`).join(', ');
-  const def = m.sizes.includes(960) ? 960 : m.sizes[m.sizes.length - 1];
-  const alt = o.alt === '' ? '' : (o.alt || ART_ALT[key] || '');
-  return `<img class="art ${o.cls || ''}" src="${ctx.asset(`img/illustrations/${key}-${def}.webp`)}" srcset="${set}" sizes="${o.sizes || '(min-width: 960px) 50vw, 100vw'}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+
+// Full-bleed photo band with an overlay line.
+function bleedPhoto(ctx, key, o = {}) {
+  return `<section class="s-band L-bleed tone-image band-photo-wrap${o.cls ? ' ' + o.cls : ''}" aria-label="${esc(o.aria || 'Photo')}">
+  <div class="band-media">${pic(ctx, key, { sizes: '100vw', pcls: 'band-pic', alt: '' })}</div>
+  <div class="wrap band-cap">${o.kicker ? `<p class="band-kicker mono">${esc(o.kicker)}</p>` : ''}<p class="band-line">${o.line}</p></div>
+</section>`;
 }
 
-// Inline headline chip. With an art key it shows that illustration (decorative); otherwise a solid colour pill.
-const chip = (kind = 'reel', o = {}) => {
-  if (o.video) return `<span class="chip-in chip-media" aria-hidden="true"><img src="{{root}}${esc(o.video.poster)}" alt="" width="360" height="640"${o.eager ? '' : ' loading="lazy"'} decoding="async"><video muted loop playsinline preload="none" data-lazy="{{root}}${esc(o.video.loop)}"></video></span>`;
-  if (MAN[kind]) return `<span class="chip-in chip-img" aria-hidden="true"><img src="{{root}}assets/img/illustrations/${kind}-chip.webp" alt="" width="400" height="190"${o.eager ? '' : ' loading="lazy"'} decoding="async"></span>`;
-  const inner = kind === 'reel' ? `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>` : (o.text ? `<span>${esc(o.text)}</span>` : '');
-  return `<span class="chip-in chip-${kind}" aria-hidden="true">${inner}</span>`;
-};
-
-module.exports = { chip, art, ART_ALT, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
+module.exports = { bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };

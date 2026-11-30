@@ -4,24 +4,37 @@ Rule: every placement matches the asset's own category; brand names only where t
 
 | Placement | Asset(s) | Why |
 |---|---|---|
-| Home hero headline chips | sri-mandir-krishna loop, bullet-talking-head loop | Two of the most striking clips (AI ad, MicroDrama) turn "We make videos" into literal video. |
-| Home full-bleed band ("Ridiculous bandwidth") | showreel.mp4 (12s 3-panel cut: 12 clips across AI ads, AI UGC, avatar, MicroDrama, UGC) | The PRD showreel slot; no edited master reel was supplied, so the band shows real output side by side. Tap = full screen. |
+| Home hero headline chips | speakx-news (AI news-format ad), master-ugc (creator UGC): dedicated 2.1:1 face-centred crops in `assets/media/c/` | Real footage inside the headline; the crop is centred on the face so a small pill never shows half a face. |
+| Home full-bleed band ("Ridiculous bandwidth") | showreel.mp4 (12s 3-panel cut) | Phones show the whole 16:9 frame with the caption below; wider screens overlay the caption. |
 | Home S02 clients | 13 logos from Brand Logo + 7 typeset names | Real client logos where supplied. |
-| Home S04 bento | AI Video Ads tile → sri-mandir-krishna; AI MicroDrama → kuku-commando; UGC → buddy-1. Others keep illustrations. | Tile shows that service's own work; no podcast/white-label/influencer footage exists. |
-| Home S05 "Less talk. More play." | 6 featured: Sri Mandir AI ad, LearnUp AI UGC, Seekho avatar, Bullet talking head, Buddy UGC… | Cross-section of the three categories that have work. Filters show only those categories. |
-| Home S07 Meet the army | academy-room, academy-pair (+ cube illustration) | Real people at Blue Minch workstations; captioned "Blue Minch Academy". |
+| Home S04 bento (all six tiles) | AI Ads → sri-mandir-krishna; MicroDrama → kuku-commando; White-label → sri-mandir-annadaan; UGC → buddy-1; Podcast → hook-podcast-style; Influencer → master-ugc-2 | Every tile plays a real clip, framed on its face by the clip's focal point. No illustrations. |
+| Home S05 "Less talk. More play." | 6 featured clips | Cross-section of the three categories that have work. |
+| Home S07 Meet the army | academy-room, academy-editor, academy-pair | Real people at Blue Minch Academy workstations. The old cube illustration is gone. |
 | Home S08 Academy (orange) | academy-door | The Academy sign is the most literal fit. |
-| Work page band + mosaic | showreel; all 20 pieces, landscape piece spans wide | Full portfolio with category + sub-type filters. |
-| AI Video Ads | phone row: Sri Mandir, LearnUp, Seekho, superUp, SpeakX news; strip: 11 AI ad pieces with Ad films / AI UGC / Avatar Ads filters; widescreen band: Sri Mandir avatar 16:9 | Only AI-ad-folder footage. |
-| AI MicroDrama | phone row + strip: Bullet ×3, Kuku TV ×2 | MicroDrama folder only. |
-| UGC Content | phone row: Buddy ×2, Master, SpeakX, Master AI UGC; strip: 4 UGC + 3 AI UGC | "Real humans and virtual humans" — UGC plus AI UGC. |
-| White-label / Podcast / Influencer | showreel band; illustrations kept | No matching footage was supplied (folders empty). |
-| Infrastructure "02 — Inside" strip | 6 Academy photos | Real workstations and people; captioned honestly. The floor illustration band stays (Office folder empty). |
-| About | collage: academy-row, academy-editor; Academy split: academy-door | People + Academy. |
-| Academy page | hero: academy-door; new "Inside the Academy" strip: room, pair, row, laptop; details split: academy-editor | Every Academy photo on the page it was shot for. |
-| Careers | collage: academy-laptop, academy-pair; Academy split (blue): academy-room | "Find your people" / "Start here". |
+| Work page | chip: bullet-review; showreel band; all 24 pieces | Full portfolio with category and sub-type filters. |
+| AI Video Ads | hero clip avatar-travel; phones: Sri Mandir, LearnUp, Seekho, superUp, SpeakX news, Master 3D ad; strip; widescreen band | Only AI-ad footage. |
+| AI MicroDrama | hero clip kuku-nonlinear; phones: Bullet ×3, Kuku TV | MicroDrama footage only. |
+| White-label | hero clip superUp; phones: Sri Mandir story ad, Master 3D ads, LearnUp, Master AI UGC | Finished films from the AI ads folder; there is no folder of white-label work, so these are examples of finished output. |
+| UGC Content | hero clip master-ugc; phones: Buddy ×2, Master AI UGC, SpeakX, Master UGC; strip | UGC and AI UGC. |
+| Podcast Editing | hero clip hook-podcast-style (podcast-style AI UGC hook); phones: Seekho, Bullet, avatar, SpeakX | The Podcasts folder is empty; these are the closest talking-head formats and are titled as such. |
+| Influencer Marketing | hero clip buddy-2; phones: Master, SpeakX, Master UGC, Buddy | Creator-led UGC; the Influencer folder is empty. |
+| Infrastructure | chip academy-pair; showreel band; "Inside" strip of 6 Academy photos; residential split academy-laptop | Real workstations and people, captioned honestly. The Office folder is still empty, so there is no photo of the main floor. |
+| About | hero photo academy-room; split clip speakx-news (a finished deliverable); collage academy-pair, academy-row, academy-editor; Academy split academy-door | People, Academy and finished work. |
+| Academy | chip academy-editor; hero academy-door; "Inside the Academy" strip; details split academy-editor | Every Academy photo on the page it was shot for. |
+| Careers | chip academy-laptop; hero academy-pair; collage academy-row, academy-editor, academy-door; Academy split academy-room | "Find your people" / "Start here". |
+| Enquire / Contact / 404 | hero clips learnup-ugc / bullet-live / bullet-talking-head; chips kuku-nonlinear, speakx-ugc, bullet-review | Real footage in place of the old graphics. |
 
-Skipped: Master_Video 1 (duplicate style), hook 1 (podcast look could mislead), master.mp4 + UGC Master Video 2 (duplicate brand/end card), Bullet IVT + Narration (6-7 min, covered by shorter cuts), Kuku Narration + IVT (sensitive on-screen text), Hitwicket Superstars screenshot (better logo available), unlabelled app-icon screenshot (unknown brand).
+Illustrations: all 21 AI-generated orange/blue illustrations were removed from the pages and deleted from the repo; nothing on a public page is a generated graphic any more.
+
+## Video pop-up
+
+Every clip opens in an in-page pop-up (`#vmodal`) with sound and controls, never as a link to the mp4. Opening pushes a history entry; browser or Android Back closes the pop-up and stays on the page. Closing with X, Escape or the backdrop goes back one entry, so a later Back goes to the previous page and never re-opens the video or leaves the site. Loops stay muted; only the pop-up plays sound. `tests/check.js` covers open → Back, open → X → Back, Escape, backdrop, and a fresh-tab first page.
+
+## Framing
+
+Each portrait clip carries a focal point (`fx`, `fy`, in %) in `content/site.json`, found by face detection on the frame used for the poster, and applied as `object-position` with `object-fit: cover` on every poster and loop. Posters and the 6s loops start at the best face moment of the clip. Headline chips use their own crops in `assets/media/c/` (420×200, centred on the face).
+
+Skipped: Bullet IVT + Narration (6-7 min, covered by shorter cuts), Kuku Narration + IVT (sensitive on-screen text), Hitwicket Superstars screenshot (better logo available), unlabelled app-icon screenshot (unknown brand).
 
 ## Encoding
 

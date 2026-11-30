@@ -142,25 +142,41 @@
     }, { rootMargin: '120px', threshold: 0.25 });
     lazy.forEach(function (v) { vio.observe(v); });
   }
-  var modal = $('#vmodal'), stage = modal && $('[data-vstage]', modal), lastFocus = null;
-  var closeModal = function () { if (!modal || modal.hidden) return; stage.innerHTML = ''; modal.hidden = true; d.body.classList.remove('menu-open'); if (d.fullscreenElement) d.exitFullscreen(); lastFocus && lastFocus.focus(); };
+  // Video pop-up. Opens in-page (never navigates to the file). A history entry is pushed on open so the browser or
+  // Android Back button closes the pop-up and stays on the page; closing with X/Esc/backdrop pops that entry again.
+  var modal = $('#vmodal'), stage = modal && $('[data-vstage]', modal), lastFocus = null, pushed = false;
+  var teardown = function () {
+    if (!modal || modal.hidden) return;
+    var v = $('video', stage); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    stage.innerHTML = ''; modal.hidden = true; d.body.classList.remove('menu-open');
+    if (d.fullscreenElement && d.exitFullscreen) d.exitFullscreen();
+    if (lastFocus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  var requestClose = function () {
+    if (!modal || modal.hidden) return;
+    if (pushed && history.state && history.state.bmVideo) { pushed = false; history.back(); } // popstate does the teardown
+    else teardown();
+  };
+  window.addEventListener('popstate', function () { pushed = false; teardown(); });
   $$('[data-video]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!modal) return; lastFocus = b;
+    b.addEventListener('click', function (e) {
+      if (!modal) return; e.preventDefault(); lastFocus = b;
       var src = b.getAttribute('data-video'), type = b.getAttribute('data-type');
       $('[data-vtitle]', modal).textContent = b.getAttribute('data-title') || '';
       stage.innerHTML = type === 'embed'
         ? '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + (b.getAttribute('data-title') || 'Video') + '"></iframe>'
         : '<video src="' + src + '" controls autoplay playsinline' + (b.getAttribute('data-poster') ? ' poster="' + b.getAttribute('data-poster') + '"' : '') + '></video>';
       stage.className = 'vmodal-stage' + (b.getAttribute('data-orient') === 'portrait' ? ' is-portrait' : '');
-      modal.hidden = false; d.body.classList.add('menu-open'); $('[data-vclose]', modal).focus();
+      modal.hidden = false; d.body.classList.add('menu-open'); $('[data-vclose]', modal).focus({ preventScroll: true });
+      if (!pushed) { try { history.pushState({ bmVideo: 1 }, '', location.href); pushed = true; } catch (err) { pushed = false; } }
+      var v = $('video', stage); if (v) { var p = v.play(); p && p.catch(function () {}); }
     });
   });
   if (modal) {
-    $('[data-vclose]', modal).addEventListener('click', closeModal);
+    $('[data-vclose]', modal).addEventListener('click', requestClose);
     $('[data-vfs]', modal).addEventListener('click', function () { var el = $('video,iframe', stage) || stage; (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    modal.addEventListener('click', function (e) { if (e.target === modal || e.target === stage) closeModal(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') requestClose(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target === stage) requestClose(); });
   }
 
   /* ---------- Forms: validation + Formspree-style submit ---------- */

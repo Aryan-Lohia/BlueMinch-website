@@ -2,7 +2,7 @@
 // Order: hero split + art → showreel band → portfolio strip → intro asym → split columns → capabilities sticky list →
 // proof numerals → manifesto statement → illustrated timeline → FAQ with side art → giant-type CTA.
 // `d.alt` swaps the colour pair (caps/proof/CTA) so neighbouring service pages don't look identical either.
-const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, art, phoneRow, bleedVideo } = require('../lib');
+const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, phoneRow, bleedVideo } = require('../lib');
 const ART = {
   'solutions/ai-video-ads/': 'svc-ai-ads', 'solutions/ai-microdrama/': 'svc-microdrama', 'solutions/white-label-video-production/': 'svc-whitelabel',
   'solutions/ugc-content/': 'svc-ugc', 'solutions/podcast-editing/': 'svc-podcast', 'solutions/influencer-marketing/': 'svc-influencer'
@@ -27,8 +27,8 @@ module.exports = function servicePage(d) {
       const filters = d.subFilters ? s.aiAdFilters : null;
       const hasStats = d.stats && d.stats.some((id) => ctx.shown(id));
       return `
-${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroArt: key, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: 'Showreel', reel: d.phones ? 'phones' : true })}
-${d.phones ? phoneRow(ctx, d.phones, { tone: 'ink', kicker: 'Now playing — ' + d.name, h: d.phonesH, aria: d.name + ' previews' }) : ''}
+${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroVideoId: d.heroVideoId, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: 'Showreel', reel: d.phones ? 'phones' : true })}
+${d.phones ? phoneRow(ctx, d.phones, { tone: !vids.length && T.caps === 'ink' ? 'blue' : 'ink', kicker: 'Now playing — ' + d.name, h: d.phonesH, aria: d.name + ' previews' }) : ''}
 ${vids.length ? `
 <section class="s-play L-strip tone-white" aria-labelledby="pf-h">
   <div class="wrap strip-head">
@@ -47,14 +47,14 @@ ${d.split ? `<section class="s-split L-cols tone-paper"><div class="wrap split2"
   </div>
 </section>
 ${hasStats ? (T.proof === 'ink'
-  ? `<section class="s-proof L-statsimg tone-ink" aria-label="${esc(d.name)} in numbers"><div class="statsimg-bg">${art(ctx, 'stats-skyline', { alt: '', sizes: '100vw' })}</div><div class="wrap"><div class="numbers numbers-huge">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`
+  ? `<section class="s-proof L-statsimg tone-ink" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-huge">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`
   : `<section class="s-proof L-numerals tone-pop" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-row">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`) : ''}
 <section class="s-statement L-quote tone-white"><div class="wrap quote-wrap"><p class="statement reveal">${d.statement}</p>${d.statementSub ? `<p class="lead reveal">${d.statementSub}</p>` : ''}</div></section>
 <section class="s-flow L-timeline tone-paper" aria-labelledby="pr-h">
-  <div class="wrap"><div class="split-head">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div><div class="tl-art">${art(ctx, 'timeline', { sizes: '(min-width:1200px) 1200px, 100vw' })}</div>${timeline(d.process)}</div>
+  <div class="wrap"><div class="split-head">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div>${timeline(d.process)}</div>
 </section>
 ${ctx.faq(d.faq(ctx), undefined, undefined, { tone: 'white' })}
-${ctaBand(ctx, d.cta, { tone: T.cta, art: key, kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}
+${ctaBand(ctx, d.cta, { tone: T.cta, kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}
 `;
     }
   };

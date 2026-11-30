@@ -360,7 +360,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": true
+      "featured": true,
+      "fx": 54,
+      "fy": 27
     },
     {
       "id": "sri-mandir-annadaan",
@@ -374,7 +376,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 53,
+      "fy": 35
     },
     {
       "id": "superup",
@@ -388,11 +392,14 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 55,
+      "fy": 16,
+      "hero": "assets/media/v/superup-hero.mp4"
     },
     {
       "id": "3d-story",
-      "title": "3D animated story ad",
+      "title": "Master — 3D animated story ad",
       "category": "AI Ads",
       "sub": "Ad films",
       "src": "assets/media/v/3d-story.mp4",
@@ -402,7 +409,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": false
+      "featured": false,
+      "fx": 53,
+      "fy": 14
     },
     {
       "id": "learnup-ugc",
@@ -416,7 +425,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": true
+      "featured": true,
+      "fx": 54,
+      "fy": 35,
+      "hero": "assets/media/v/learnup-ugc-hero.mp4"
     },
     {
       "id": "master-ai-ugc",
@@ -430,7 +442,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 50,
+      "fy": 42
     },
     {
       "id": "speakx-news",
@@ -444,7 +458,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 52,
+      "fy": 38,
+      "hero": "assets/media/v/speakx-news-hero.mp4"
     },
     {
       "id": "avatar-travel",
@@ -458,7 +475,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 59,
+      "fy": 25,
+      "hero": "assets/media/v/avatar-travel-hero.mp4"
     },
     {
       "id": "seekho-avatar",
@@ -472,7 +492,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": true
+      "featured": true,
+      "fx": 57,
+      "fy": 38
     },
     {
       "id": "sri-mandir-avatar",
@@ -486,7 +508,9 @@
       "orient": "landscape",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 55,
+      "fy": 38
     },
     {
       "id": "avatar-story",
@@ -500,7 +524,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": false
+      "featured": false,
+      "fx": 53,
+      "fy": 32
     },
     {
       "id": "bullet-talking-head",
@@ -513,7 +539,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": true
+      "featured": true,
+      "fx": 52,
+      "fy": 64,
+      "hero": "assets/media/v/bullet-talking-head-hero.mp4"
     },
     {
       "id": "bullet-review",
@@ -526,7 +555,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 42,
+      "fy": 31
     },
     {
       "id": "bullet-live",
@@ -539,7 +570,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": false
+      "featured": false,
+      "fx": 52,
+      "fy": 31,
+      "hero": "assets/media/v/bullet-live-hero.mp4"
     },
     {
       "id": "kuku-commando",
@@ -552,7 +586,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": false
+      "featured": false,
+      "fx": 38,
+      "fy": 29
     },
     {
       "id": "kuku-nonlinear",
@@ -565,7 +601,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": true,
-      "featured": false
+      "featured": false,
+      "fx": 57,
+      "fy": 40,
+      "hero": "assets/media/v/kuku-nonlinear-hero.mp4"
     },
     {
       "id": "buddy-1",
@@ -578,7 +617,9 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": true
+      "featured": true,
+      "fx": 46,
+      "fy": 37
     },
     {
       "id": "buddy-2",
@@ -591,7 +632,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 34,
+      "fy": 57,
+      "hero": "assets/media/v/buddy-2-hero.mp4"
     },
     {
       "id": "master-ugc",
@@ -604,7 +648,10 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 50,
+      "fy": 31,
+      "hero": "assets/media/v/master-ugc-hero.mp4"
     },
     {
       "id": "speakx-ugc",
@@ -617,7 +664,73 @@
       "orient": "portrait",
       "type": "file",
       "excerpt": false,
-      "featured": false
+      "featured": false,
+      "fx": 52,
+      "fy": 52
+    },
+    {
+      "id": "3d-ad-kitchen",
+      "title": "Master — 3D animated ad",
+      "category": "AI Ads",
+      "sub": "Ad films",
+      "src": "assets/media/v/3d-ad-kitchen.mp4",
+      "loop": "assets/media/v/3d-ad-kitchen-loop.mp4",
+      "poster": "assets/media/v/3d-ad-kitchen-360.webp",
+      "posterLg": "assets/media/v/3d-ad-kitchen-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false,
+      "fx": 48,
+      "fy": 56
+    },
+    {
+      "id": "master-ai-ugc-2",
+      "title": "Master — AI UGC ad",
+      "category": "AI Ads",
+      "sub": "AI UGC",
+      "src": "assets/media/v/master-ai-ugc-2.mp4",
+      "loop": "assets/media/v/master-ai-ugc-2-loop.mp4",
+      "poster": "assets/media/v/master-ai-ugc-2-360.webp",
+      "posterLg": "assets/media/v/master-ai-ugc-2-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false,
+      "fx": 51,
+      "fy": 28
+    },
+    {
+      "id": "hook-podcast-style",
+      "title": "Podcast-style AI UGC hook",
+      "category": "AI Ads",
+      "sub": "AI UGC",
+      "src": "assets/media/v/hook-podcast-style.mp4",
+      "loop": "assets/media/v/hook-podcast-style-loop.mp4",
+      "poster": "assets/media/v/hook-podcast-style-360.webp",
+      "posterLg": "assets/media/v/hook-podcast-style-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": true,
+      "featured": false,
+      "fx": 54,
+      "fy": 33,
+      "hero": "assets/media/v/hook-podcast-style-hero.mp4"
+    },
+    {
+      "id": "master-ugc-2",
+      "title": "Master — creator UGC",
+      "category": "UGC",
+      "src": "assets/media/v/master-ugc-2.mp4",
+      "loop": "assets/media/v/master-ugc-2-loop.mp4",
+      "poster": "assets/media/v/master-ugc-2-360.webp",
+      "posterLg": "assets/media/v/master-ugc-2-720.webp",
+      "orient": "portrait",
+      "type": "file",
+      "excerpt": false,
+      "featured": false,
+      "fx": 51,
+      "fy": 30
     }
   ],
   "photos": {
@@ -671,5 +784,73 @@
   },
   "careers": {
     "vacancies": []
+  },
+  "chips": {
+    "academy-door": {
+      "poster": "assets/media/c/academy-door.webp"
+    },
+    "academy-editor": {
+      "poster": "assets/media/c/academy-editor.webp"
+    },
+    "academy-laptop": {
+      "poster": "assets/media/c/academy-laptop.webp"
+    },
+    "academy-pair": {
+      "poster": "assets/media/c/academy-pair.webp"
+    },
+    "academy-room": {
+      "poster": "assets/media/c/academy-room.webp"
+    },
+    "academy-row": {
+      "poster": "assets/media/c/academy-row.webp"
+    },
+    "avatar-travel": {
+      "poster": "assets/media/c/avatar-travel.webp",
+      "loop": "assets/media/c/avatar-travel.mp4"
+    },
+    "buddy-1": {
+      "poster": "assets/media/c/buddy-1.webp",
+      "loop": "assets/media/c/buddy-1.mp4"
+    },
+    "bullet-review": {
+      "poster": "assets/media/c/bullet-review.webp",
+      "loop": "assets/media/c/bullet-review.mp4"
+    },
+    "bullet-talking-head": {
+      "poster": "assets/media/c/bullet-talking-head.webp",
+      "loop": "assets/media/c/bullet-talking-head.mp4"
+    },
+    "kuku-commando": {
+      "poster": "assets/media/c/kuku-commando.webp",
+      "loop": "assets/media/c/kuku-commando.mp4"
+    },
+    "kuku-nonlinear": {
+      "poster": "assets/media/c/kuku-nonlinear.webp",
+      "loop": "assets/media/c/kuku-nonlinear.mp4"
+    },
+    "learnup-ugc": {
+      "poster": "assets/media/c/learnup-ugc.webp",
+      "loop": "assets/media/c/learnup-ugc.mp4"
+    },
+    "master-ai-ugc": {
+      "poster": "assets/media/c/master-ai-ugc.webp",
+      "loop": "assets/media/c/master-ai-ugc.mp4"
+    },
+    "master-ugc": {
+      "poster": "assets/media/c/master-ugc.webp",
+      "loop": "assets/media/c/master-ugc.mp4"
+    },
+    "speakx-news": {
+      "poster": "assets/media/c/speakx-news.webp",
+      "loop": "assets/media/c/speakx-news.mp4"
+    },
+    "speakx-ugc": {
+      "poster": "assets/media/c/speakx-ugc.webp",
+      "loop": "assets/media/c/speakx-ugc.mp4"
+    },
+    "sri-mandir-annadaan": {
+      "poster": "assets/media/c/sri-mandir-annadaan.webp",
+      "loop": "assets/media/c/sri-mandir-annadaan.mp4"
+    }
   }
 }

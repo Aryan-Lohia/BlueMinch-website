@@ -254,6 +254,51 @@ async function settle(page) {
   });
   await ctx.close();
 
+  // Video pop-up and the Back button: opening a video must never take Back out of the page or the site.
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const mp = await mctx.newPage();
+  const openFirst = async () => { await mp.evaluate(() => document.querySelector('.vt-frame, .phone, .hv, .reel-frame').scrollIntoView({ block: 'center' })); await mp.click('[data-video]:visible'); await mp.waitForSelector('#vmodal:not([hidden])'); };
+  const hidden = () => mp.$eval('#vmodal', (m) => m.hidden);
+  await mp.goto(BASE + 'about/', { waitUntil: 'domcontentloaded' });
+  await mp.goto(BASE + 'work/', { waitUntil: 'domcontentloaded' });
+  await it('video pop-up: opens in page with controls and sound path, no link to the mp4', async () => {
+    assert((await mp.$$('a[href$=".mp4"]')).length === 0, 'anchor links to an mp4');
+    await openFirst();
+    const info = await mp.$eval('#vmodal video', (v) => ({ controls: v.controls, muted: v.muted, src: v.currentSrc || v.src }));
+    assert(info.controls && !info.muted && /\.mp4/.test(info.src), JSON.stringify(info));
+    assert(/\/work\/$/.test(mp.url()), mp.url());
+  });
+  await it('video pop-up: browser Back closes it and stays on the page', async () => {
+    await mp.goBack(); await mp.waitForTimeout(300);
+    assert(await hidden(), 'modal still open'); assert(/\/work\/$/.test(mp.url()), 'left the page: ' + mp.url());
+    assert(await mp.$eval('#vmodal [data-vstage]', (e) => e.children.length === 0), 'video not torn down');
+  });
+  await it('video pop-up: X closes it, and the next Back goes to the previous page (not the video, not out of the site)', async () => {
+    await openFirst(); await mp.click('[data-vclose]'); await mp.waitForTimeout(300);
+    assert(await hidden(), 'modal still open after X'); assert(/\/work\/$/.test(mp.url()), mp.url());
+    await mp.goBack(); await mp.waitForTimeout(500);
+    assert(/\/about\/$/.test(mp.url()), 'Back after X went to ' + mp.url()); assert(await hidden(), 'modal re-opened');
+    await mp.goForward(); await mp.waitForTimeout(300);
+  });
+  await it('video pop-up: Escape and backdrop close it without leaving the page', async () => {
+    await openFirst(); await mp.keyboard.press('Escape'); await mp.waitForTimeout(300);
+    assert(await hidden(), 'Escape did not close'); assert(/\/work\/$/.test(mp.url()), mp.url());
+    await openFirst(); await mp.evaluate(() => document.querySelector('#vmodal').click()); await mp.waitForTimeout(300);
+    assert(await hidden(), 'backdrop did not close');
+  });
+  await it('video pop-up: opening twice then Back twice never leaves the site', async () => {
+    await openFirst(); await mp.goBack(); await mp.waitForTimeout(200); await openFirst(); await mp.goBack(); await mp.waitForTimeout(300);
+    assert(await hidden() && /\/work\/$/.test(mp.url()), mp.url());
+  });
+  await it('video pop-up: first page in a fresh tab, Back does not exit', async () => {
+    const fp = await mctx.newPage(); await fp.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await fp.evaluate(() => document.querySelector('.reel-frame, .band-play, [data-video]').scrollIntoView({ block: 'center' }));
+    await fp.click('[data-video]:visible'); await fp.waitForSelector('#vmodal:not([hidden])');
+    await fp.goBack().catch(() => {}); await fp.waitForTimeout(400);
+    assert(/BlueMinch-website\/$/.test(fp.url()), fp.url()); assert(await fp.$eval('#vmodal', (m) => m.hidden), 'still open'); await fp.close();
+  });
+  await mctx.close();
+
   const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await rctx.newPage(); await rp.goto(BASE, { waitUntil: 'networkidle' });
   await it('prefers-reduced-motion: content visible without animation', async () => {

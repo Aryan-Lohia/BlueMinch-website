@@ -1,8 +1,8 @@
 // Six Solutions pages (PRD §8.1, §4.3, §5, §10). AI Video Ads hero/portfolio/capabilities follow PRD §10 exactly;
 // everything else is built from the PRD tagline repository + figures + the client's previous site (inferred spec).
 const servicePage = require('../partials/service');
-const { chip, label, btn, esc, art, pageHero, ctaBand } = require('../lib');
-const { SVC_ART, btArt } = require('./00-home');
+const { chip, label, btn, esc, pageHero, ctaBand } = require('../lib');
+const { btArt } = require('./00-home');
 const nav = require('../partials/nav');
 
 const sample = (ctx) => ({ q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Send us your brief</a> and we’ll agree what the sample covers.` });
@@ -10,13 +10,13 @@ const pricing = { q: 'How does pricing work?', a: 'We quote per brief, based on 
 
 const pages = [
   servicePage({
-    name: 'AI Video Ads', path: 'solutions/ai-video-ads/', category: 'AI Ads', subFilters: true,
-    phones: ['sri-mandir-krishna', 'learnup-ugc', 'seekho-avatar', 'superup', 'speakx-news'], phonesH: 'Scroll-stopping. <em class="serif">At volume.</em>',
+    name: 'AI Video Ads', heroVideoId: 'avatar-travel', path: 'solutions/ai-video-ads/', category: 'AI Ads', subFilters: true,
+    phones: ['sri-mandir-krishna', 'learnup-ugc', 'seekho-avatar', 'superup', 'speakx-news', '3d-ad-kitchen'], phonesH: 'Scroll-stopping. <em class="serif">At volume.</em>',
     bleed: { src: 'assets/media/v/sri-mandir-avatar-band.mp4', srcSm: 'assets/media/v/sri-mandir-avatar-band-sm.mp4', poster: 'assets/media/v/sri-mandir-avatar-1280.webp', open: 'sri-mandir-avatar', kicker: 'Avatar Ads / 16:9', line: 'Vertical for the feed.<br>Widescreen when you need it.', aria: 'Widescreen avatar ad' },
     spec: 'prd-partial',
     title: 'AI Video Ads — High-volume AI ad production',
     description: 'High-volume AI video ad production for brands that need continuous creative output, fast turnaround and scalable execution. Send the script — we build production-ready creatives at speed.',
-    hero: `Make more ads. ${chip('chip-lens', { eager: true })} Find more winners.`,
+    hero: `Make more ads. ${chip('sri-mandir-annadaan', { eager: true })} Find more winners.`,
     sub: '“High-volume AI video ad production built for brands that never stop testing. Send us your scripts, references and requirements. We’ll turn them into production-ready creatives at speed.”',
     explore: 'Explore Our Work',
     portfolioH: 'Yes, that’s AI. Look again.',
@@ -24,7 +24,7 @@ const pages = [
     caps: ['AI UGC', 'AI Avatar Ads', 'Product Demonstrations', 'AI Storytelling', 'Multiple Creative Variations', 'Multilingual Video Ads', 'Editing and Final Delivery'],
     capsNote: 'We prefer client-provided scripts and storyboards. We can support additional creative requirements — but what we sell is execution.',
     stats: ['adTat', 'aiMinutes', 'languages'],
-    statement: `Everyone has AI. ${chip('pop')} Not everyone has an army.`,
+    statement: `Everyone has AI. ${chip('master-ugc')} Not everyone has an army.`,
     statementSub: 'More creatives. Less waiting. AI is the tool — execution is the advantage.',
     processH: 'Give us a script. Start the clock.',
     process: [{ t: 'Send your script', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Unleash the army', d: 'The right team on your volume.' }, { t: 'Perfect every frame', d: 'Human quality checks on every creative.' }, { t: 'Delivered ready to launch', d: 'In the formats and languages you need.' }],
@@ -36,17 +36,17 @@ const pages = [
     cta: 'Give us a script. Start the clock.'
   }),
   servicePage({
-    name: 'AI MicroDrama', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama',
-    phones: ['bullet-talking-head', 'kuku-commando', 'bullet-review', 'kuku-nonlinear', 'bullet-live'], phonesH: 'Series, <em class="serif">not scenes.</em>', spec: 'inferred',
+    name: 'AI MicroDrama', heroVideoId: 'kuku-nonlinear', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama',
+    phones: ['bullet-talking-head', 'kuku-commando', 'bullet-review', 'bullet-live'], phonesH: 'Series, <em class="serif">not scenes.</em>', spec: 'inferred',
     title: 'AI MicroDrama — Episodic AI series production',
     description: 'AI MicroDrama production at breakneck speed: entire episodic series with consistent characters and worlds, from your script.',
-    hero: `Fiction. ${chip('chip-clapper', { eager: true })} Without limits.`,
+    hero: `Fiction. ${chip('kuku-nonlinear', { eager: true })} Without limits.`,
     sub: 'Your script. An entire universe. Binge-worthy content at breakneck speed.',
     portfolioH: 'Anyone can make a scene. We make entire series.',
     capsH: 'More drama. Less production drama.',
     caps: ['Episodic series production', 'Consistent characters and environments', 'Cinematic execution', 'Sound design and finishing', 'Script-to-screen delivery'],
     stats: ['dramaHours', 'dramaTat', 'dramaCapacity'],
-    statement: `Binge-worthy content. ${chip('pop')} Breakneck speed.`,
+    statement: `Binge-worthy content. ${chip('bullet-talking-head')} Breakneck speed.`,
     statementSub: 'Your next cliffhanger starts here.',
     processH: 'Your script. An entire universe.',
     process: [{ t: 'The blueprint', d: 'Script, characters, episode plan.' }, { t: 'World building', d: 'Characters and environments locked for consistency.' }, { t: 'Lights. AI. Action.', d: 'Episodes produced in sequence.' }, { t: 'The finishing touch', d: 'Edit, sound and quality checks.' }, { t: 'Ready for the binge', d: 'Delivered to your platform specs.' }],
@@ -57,16 +57,17 @@ const pages = [
     cta: 'Give us a story. We’ll give it a world.'
   }),
   servicePage({
-    name: 'White-Label Video Production', path: 'solutions/white-label-video-production/', category: 'Video Editing', spec: 'inferred',
+    name: 'White-Label Video Production', heroVideoId: 'superup',
+    phones: ['sri-mandir-annadaan', '3d-ad-kitchen', '3d-story', 'learnup-ugc', 'master-ai-ugc-2'], phonesH: 'Finished films. <em class="serif">Ready for your label.</em>', path: 'solutions/white-label-video-production/', spec: 'inferred',
     title: 'White-Label Video Production for agencies',
     description: 'White-label video production for creative agencies: plug in Blue Minch’s production army, deliver under your brand, and scale without growing your payroll.',
-    hero: `Your brand. ${chip('chip-lens', { eager: true })} Our army.`,
+    hero: `Your brand. ${chip('academy-row', { eager: true })} Our army.`,
     sub: 'Take on bigger clients. Accept bigger briefs. Deliver more content. We become the invisible production force behind your agency.',
     portfolioH: 'We make it. You own the spotlight.',
     capsH: 'Say yes to bigger briefs.',
     caps: ['Video editing', 'AI video production', 'Performance creatives', 'Motion graphics', 'Podcasts', 'Multilingual content'],
     stats: ['professionals', 'expansion', 'languages'],
-    statement: `Scale your agency. ${chip('pop')} Not your payroll.`,
+    statement: `Scale your agency. ${chip('academy-pair')} Not your payroll.`,
     statementSub: 'Your clients stay yours. Your success. Our best-kept secret.',
     processH: 'You win the client. We handle the rest.',
     process: [{ t: 'Get aligned', d: 'Your standards, formats and workflow.' }, { t: 'Test our execution', d: 'Start with a free sample.' }, { t: 'Plug in our army', d: 'A team sized to your pipeline.' }, { t: 'Deliver under your brand', d: 'Your name on the work.' }, { t: 'Grow together', d: 'Scale up as you win more.' }],
@@ -78,18 +79,18 @@ const pages = [
     cta: 'Go win bigger clients.'
   }),
   servicePage({
-    name: 'UGC Content', alt: true, path: 'solutions/ugc-content/', category: 'UGC', alsoSub: ['AI UGC'],
-    phones: ['buddy-1', 'master-ugc', 'master-ai-ugc', 'speakx-ugc', 'buddy-2'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
+    name: 'UGC Content', heroVideoId: 'master-ugc', alt: true, path: 'solutions/ugc-content/', category: 'UGC', alsoSub: ['AI UGC'],
+    phones: ['buddy-1', 'master-ai-ugc', 'speakx-ugc', 'buddy-2', 'master-ugc-2'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
     title: 'UGC Content — Real and AI creators at scale',
     description: 'UGC video production at scale with real creators and AI creators — content that looks organic and is built to scale, in ten languages.',
-    hero: `Looks organic. ${chip('chip-clapper', { eager: true })} Built to scale.`,
+    hero: `Looks organic. ${chip('speakx-ugc', { eager: true })} Built to scale.`,
     sub: 'Real creators. AI creators. Content that feels native to the feed.',
     portfolioH: 'Made for the feed. Not the billboard.',
     split: [{ h: 'Real humans', items: ['Real creators on camera', 'Physical products in hand', 'Regional languages'] }, { h: 'Virtual humans', items: ['Custom AI characters', 'Rapid variations', 'Multilingual production'] }],
     capsH: 'More faces. More creative firepower.',
     caps: ['Creator selection', 'High-volume production', 'Creative variations', 'Ten languages', 'Physical and digital products', 'Agreed usage rights'],
     stats: ['ugcCreators', 'ugcCapacity', 'ugcTat'],
-    statement: `Your feed needs feeding. ${chip('pop')} We’ve got the content.`,
+    statement: `Your feed needs feeding. ${chip('buddy-1')} We’ve got the content.`,
     processH: 'Brief to feed. Without the chaos.',
     process: [{ t: 'Drop your brief', d: 'Product, audience, angles.' }, { t: 'Find your faces', d: 'Creators or AI characters.' }, { t: 'Create at scale', d: 'Variations built in.' }, { t: 'Quality check', d: 'Against the agreed brief.' }, { t: 'Ship. Test. Repeat.', d: 'Feed the feed.' }],
     faq: (ctx) => [
@@ -99,16 +100,17 @@ const pages = [
     cta: 'Your feed needs feeding. We’ve got the content.'
   }),
   servicePage({
-    name: 'Podcast Editing', path: 'solutions/podcast-editing/', category: 'Podcasts', spec: 'inferred',
+    name: 'Podcast Editing', heroVideoId: 'hook-podcast-style',
+    phones: ['seekho-avatar', 'bullet-talking-head', 'avatar-travel', 'speakx-news'], phonesH: 'Talking heads, <em class="serif">made watchable.</em>', path: 'solutions/podcast-editing/', spec: 'inferred',
     title: 'Podcast Editing — Episodes and short-form cuts',
     description: 'Podcast post-production: full episodes, multi-camera edits, audio clean-up and short-form clips from every recording.',
-    hero: `You do the talking. ${chip('chip-lens', { eager: true })} We make it worth watching.`,
+    hero: `You do the talking. ${chip('bullet-talking-head', { eager: true })} We make it worth watching.`,
     sub: 'From raw conversations to polished episodes and scroll-stopping short-form content.',
     portfolioH: 'Good conversations. Great execution.',
     capsH: 'One conversation. Endless content.',
     caps: ['Full-length episode editing', 'Multi-camera editing', 'Audio post-production', 'Short-form repurposing', 'Captions and graphics', 'Trailers'],
     stats: [],
-    statement: `Record. ${chip('blue')} Upload. Done.`,
+    statement: `Record. ${chip('academy-laptop')} Upload. Done.`,
     statementSub: 'Consistent schedules, consistent branding, more content from every recording.',
     processH: 'Record. Upload. Done.',
     process: [{ t: 'Send your recording', d: 'Raw audio and video files.' }, { t: 'Establish your style', d: 'Look, sound, captions, cuts.' }, { t: 'We handle post-production', d: 'Episodes and clips.' }, { t: 'Ready to publish', d: 'On your schedule.' }],
@@ -119,16 +121,17 @@ const pages = [
     cta: 'Keep talking. We’ll keep creating.'
   }),
   servicePage({
-    name: 'Influencer Marketing', alt: true, path: 'solutions/influencer-marketing/', spec: 'inferred',
+    name: 'Influencer Marketing', heroVideoId: 'buddy-2',
+    phones: ['master-ugc', 'speakx-ugc', 'master-ugc-2', 'buddy-1'], phonesH: 'Creator-led. <em class="serif">Real faces.</em>', alt: true, path: 'solutions/influencer-marketing/', spec: 'inferred',
     title: 'Influencer Marketing — Relevance over reach',
     description: 'Influencer campaigns built on relevance: creator discovery, outreach, creative alignment and campaign execution across a 100+ influencer network.',
-    hero: `Less celebrity. ${chip('chip-clapper', { eager: true })} More relevance.`,
+    hero: `Less celebrity. ${chip('master-ugc', { eager: true })} More relevance.`,
     sub: 'The right creators. The right audience. The right execution.',
     intro: { k: '01 — Approach', h: 'Smaller followings. Meaningful connections.', p: 'We match brands with creators whose audiences actually fit — relevance over vanity metrics.' },
     capsH: 'You set the goal. We handle the moving parts.',
     caps: ['Creator discovery', 'Outreach', 'Creative alignment', 'Content review', 'Campaign execution', 'Agreed usage rights'],
     stats: ['influencers'],
-    statement: `Find your people. ${chip('blue')} We’ll handle the rest.`,
+    statement: `Find your people. ${chip('speakx-ugc')} We’ll handle the rest.`,
     processH: 'From brief to buzz.',
     process: [{ t: 'Understand your brand', d: 'Goals and audience.' }, { t: 'Find the right creators', d: 'From our network.' }, { t: 'Coordinate the campaign', d: 'Briefs, timelines, reviews.' }, { t: 'Review and go live', d: 'Content checked before posting.' }],
     faq: (ctx) => [{ q: 'How big is your creator network?', a: `Our influencer network is ${ctx.fig('influencers')} creators.` }, sample(ctx), pricing],
@@ -141,7 +144,7 @@ pages.push({
   path: 'solutions/', title: 'Solutions — Six ways to put the army to work', navTitle: 'Solutions', spec: 'added',
   description: 'Blue Minch solutions: AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing.',
   body(ctx) {
-    return `${pageHero(ctx, { kicker: 'Solutions', title: `Pick your ${chip('svc-ai-ads', { eager: true })} firepower.`, sub: 'Six production solutions. One army behind all of them.', reel: false, heroArt: 'band-production' })}
+    return `${pageHero(ctx, { kicker: 'Solutions', title: `Pick your ${chip('kuku-commando', { eager: true })} firepower.`, sub: 'Six production solutions. One army behind all of them.', reel: true })}
 <section class="s-firepower L-bento tone-white" aria-label="All solutions"><div class="wrap"><ol class="bento">${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal"><a href="${ctx.url(n.path)}">${btArt(ctx, i)}<span class="bt-n mono">0${i + 1}</span><span class="bt-name">${esc(n.name)}</span><span class="bt-d">${esc(n.blurb)}</span><span class="bt-go mono">View service →</span></a></li>`).join('')}</ol></div></section>
 ${ctaBand(ctx, 'Not sure which one? Give us a brief.', { tone: 'ink', kicker: 'Your move', sub: 'We’ll tell you which mix of solutions fits your volume.' })}`;
   }

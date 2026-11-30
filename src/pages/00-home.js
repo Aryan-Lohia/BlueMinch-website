@@ -1,6 +1,5 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, art, vById, showreel } = require('../lib');
-const SVC_ART = ['svc-ai-ads', 'svc-microdrama', 'svc-whitelabel', 'svc-ugc', 'svc-podcast', 'svc-influencer'];
+const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel } = require('../lib');
 const nav = require('../partials/nav');
 
 module.exports = {
@@ -27,7 +26,7 @@ module.exports = {
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-top mono reveal"><span>Blue Minch® / Video production</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
-    <h1 id="h1" class="display split">We make ${chip('vid', { eager: true, video: vById(ctx, 'sri-mandir-krishna') })} videos.<br>A lot ${chip('vid', { eager: true, video: vById(ctx, 'bullet-talking-head') })} of them.</h1>
+    <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('master-ugc', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
       <div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('work/'), 'Watch Our Work', 'ghost')}</div>
@@ -53,7 +52,6 @@ module.exports = {
 
 <!-- S03 Production numbers — L-statsimg / black + image -->
 <section class="s-numbers L-statsimg tone-ink" aria-labelledby="num-h">
-  <div class="statsimg-bg">${art(ctx, 'stats-skyline', { alt: '', sizes: '100vw' })}</div>
   <div class="wrap">
     ${label('02 — Capacity')}
     <h2 id="num-h" class="h2 reveal">The numbers go hard.</h2>
@@ -66,7 +64,7 @@ module.exports = {
 <!-- S04 Product overview — L-bento / paper -->
 <section class="s-firepower L-bento tone-paper" aria-labelledby="fp-h">
   <div class="wrap">
-    <div class="split-head">${label('03 — Solutions')}<h2 id="fp-h" class="h2 reveal">Pick your ${chip('svc-ai-ads')} firepower.</h2></div>
+    <div class="split-head">${label('03 — Solutions')}<h2 id="fp-h" class="h2 reveal">Pick your ${chip('kuku-commando')} firepower.</h2></div>
     <ol class="bento">
       ${nav.solutions.map((n, i) => `<li class="bt bt-${i + 1} reveal">
         <a href="${ctx.url(n.path)}">
@@ -110,8 +108,7 @@ module.exports = {
     <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
       <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
     <div class="collage">
-      <div class="cl cl-a">${art(ctx, 'army', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
-      ${photo(ctx, 'academy-room', 'cl cl-b')}${photo(ctx, 'academy-pair', 'cl cl-c')}
+      ${photo(ctx, 'academy-room', 'cl cl-a')}${photo(ctx, 'academy-editor', 'cl cl-b')}${photo(ctx, 'academy-pair', 'cl cl-c')}
     </div>
   </div>
 </section>
@@ -136,7 +133,7 @@ module.exports = {
 <!-- S09 Residential ecosystem — L-asym / white -->
 <section class="s-resi L-asym tone-white" aria-labelledby="resi-h">
   <div class="wrap asym-grid">
-    <div class="asym-big">${ctx.shown('residential') ? `<span class="asym-num">${ctx.fig('residential', { unit: false })}</span><span class="mono asym-cap">${ctx.label('residential')}</span>` : ''}<div class="asym-art">${art(ctx, 'residential', { sizes: '(min-width:960px) 30vw, 80vw' })}</div></div>
+    <div class="asym-big">${ctx.shown('residential') ? `<span class="asym-num">${ctx.fig('residential', { unit: false })}</span><span class="mono asym-cap">${ctx.label('residential')}</span>` : ''}</div>
     <div>
       ${label('08 — Residential ecosystem')}
       <h2 id="resi-h" class="h2 reveal">Talent lives here. Literally.</h2>
@@ -152,7 +149,6 @@ module.exports = {
 <section class="s-flow L-timeline tone-paper" aria-labelledby="flow-h">
   <div class="wrap">
     <div class="split-head">${label('09 — Workflow')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
-    <div class="tl-art">${art(ctx, 'timeline', { sizes: '(min-width:1200px) 1200px, 100vw' })}</div>
     ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.' }])}
   </div>
 </section>
@@ -173,7 +169,6 @@ module.exports = {
     ${label('11 — Origin')}
     <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
     <blockquote class="manifesto reveal"><p>“Founded in ${esc(s.brand.founded)}. <em class="serif">Geography should never define ambition.”</em></p></blockquote>
-    <div class="quote-art">${art(ctx, 'origin', { sizes: '(min-width:960px) 60vw, 100vw' })}</div>
     <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume production company from one of India’s most unconventional addresses — and we’re proud of it.</p>
     ${btn(ctx.url('about/'), 'Our story', 'ghost')}
   </div>
@@ -192,7 +187,7 @@ ${ctx.faq([
 ])}
 
 <!-- S14 Final CTA -->
-${ctaBand(ctx, s.closingLine.text, { tone: 'blue', art: 'chip-clapper', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.' })}
+${ctaBand(ctx, s.closingLine.text, { tone: 'blue', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.' })}
 `;
   }
 };
@@ -205,13 +200,10 @@ const ICONS = {
 };
 const LANGCODE = { Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Hindi: 'hi', Bengali: 'bn', Punjabi: 'pa', Marwari: 'mwr', Nepali: 'ne', English: 'en' };
 module.exports.ICONS = ICONS;
-module.exports.SVC_ART = SVC_ART;
-// Bento tile media: real work loops where the client supplied that category, illustrations elsewhere.
-const BT_VIDEO = { 0: 'sri-mandir-krishna', 1: 'kuku-commando', 3: 'buddy-1' };
+// Bento tile media: a real clip per service, framed on the face (object-position from the clip's focal point).
+const BT_VIDEO = { 0: 'sri-mandir-krishna', 1: 'kuku-commando', 2: 'sri-mandir-annadaan', 3: 'buddy-1', 4: 'hook-podcast-style', 5: 'master-ugc-2' };
 function btArt(ctx, i) {
-  const id = BT_VIDEO[i];
-  if (!id) return `<span class="bt-art">${art(ctx, SVC_ART[i], { alt: '', sizes: i < 2 ? '(min-width:960px) 50vw, 100vw' : '(min-width:960px) 25vw, 100vw' })}</span>`;
-  const v = vById(ctx, id);
-  return `<span class="bt-art bt-vid"><img src="${ctx.url(v.posterLg)}" alt="" loading="lazy" decoding="async" width="720" height="1280"><video muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" aria-hidden="true"></video></span>`;
+  const v = vById(ctx, BT_VIDEO[i]);
+  return `<span class="bt-art bt-vid"><img style="${fp(v)}" src="${ctx.url(v.posterLg)}" alt="" loading="lazy" decoding="async" width="720" height="1280"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" aria-hidden="true"></video></span>`;
 }
 module.exports.btArt = btArt;
