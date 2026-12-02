@@ -4,7 +4,7 @@ const nav = require('./nav');
 // Home-page-only colour themes (see "Home page theme switch" in main.css). Blue stays constant; neutrals and the second accent change.
 const THEMES = [
   { id: 'default', name: 'Default', sw: ['#F1F0EC', '#0A0A0A', '#FF4A1C'] },
-  { id: 'slate', name: 'Slate', sw: ['#EDF0F4', '#0F172A', '#D97706'] },
+  { id: 'blue', name: 'Blue', sw: ['#E3EEFB', '#0B2545', '#8CC2F7'] },
   { id: 'sand', name: 'Sand', sw: ['#F4EFE6', '#1C1917', '#0F9D6B'] },
   { id: 'gold', name: 'Gold', sw: ['#FBF4D6', '#1A1608', '#FFC21A'] }
 ];
@@ -63,7 +63,7 @@ ${meta.noindex ? '' : `<link rel="alternate" hreflang="en-IN" href="${esc(canoni
 <link rel="stylesheet" href="${ctx.asset('css/fonts.css')}">
 <link rel="stylesheet" href="${ctx.asset('css/main.css')}">
 <style>:root{--blue:${s.design.accent};--pop:${s.design.pop}}</style>${meta.path === '' ? `
-<script>try{var t=localStorage.getItem('bm-home-theme');if(/^(slate|sand|gold)$/.test(t))document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>` : ''}
+<script>try{var t=localStorage.getItem('bm-home-theme');if(/^(blue|sand|gold)$/.test(t))document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>` : ''}
 ${ld}
 </head>`;
 }

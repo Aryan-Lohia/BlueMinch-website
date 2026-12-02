@@ -1,6 +1,6 @@
 # QA report
 
-Generated 2026-12-02T15:06:33.509Z by `npm test` (Playwright 1.65.1).
+Generated 2026-12-02T19:27:26.483Z by `npm test` (Playwright 1.65.1).
 
 **Result: PASS** — 19 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 33 interaction checks.
 

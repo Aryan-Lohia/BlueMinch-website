@@ -170,3 +170,25 @@ Skipped as duplicates of clips already on the site: the astrotalk v9 cut, the Ku
 
 Podcast Editing now has `category: 'Podcasts'`, so it shows a portfolio strip. `phone()` and `heroVideo()` in `src/lib.js` follow `orient`; landscape clips render as `.phone-land` / `.hv-land`.
 
+
+## Client logos from official sources (2 Dec 2026)
+
+The home page clients band now shows only the brands in the Drive "Brand Logo" folder (15 logos), using each company's official logo from its own website instead of the Drive app-store screenshots. Brands that are not in that folder were removed. All are transparent WebP (max 150 px tall), in `assets/media/logos/`. The band is taller and the logos larger (`.s-clients` rules at the end of `main.css`).
+
+| Client | Source | Notes |
+|---|---|---|
+| AstroTalk | astrotalk.com header (icon + wordmark) | |
+| Pocket FM | pocketfm.com logo SVG | |
+| upGrad | upgrad.com header logo SVG | |
+| Hitwicket | hitwicket.com logo PNG | |
+| Hitwicket Superstars | Drive `Hitwicket superstars.png` | game icon cropped from the Drive file (circle mask) + name set in Inter |
+| Frnd | frnd.app pink logo SVG | |
+| Kuku | kukufm.com "k." mark SVG | mark only, no wordmark |
+| Orcafy | orcafy.com logo SVG | lime wordmark placed on its brand green |
+| SpeakX English | Drive `Speakx.png` | orange app icon cropped from the Drive file (circle mask) + name set in Inter |
+| Seekho | seekho.in header logo | white wordmark recoloured near-black |
+| Supernova Spoken English | Drive `Supernova.png` | purple star icon redrawn as vector (colour #783991) + name set in Inter |
+| Nubra | nubra.io header (mark + wordmark) | rendered dark; matches the unlabelled logo.png in the Drive folder (Nubra app icon) |
+| Uni, Stan Shop, tfd | kept from the Drive Brand Logo folder (already clean logos) | background made transparent |
+
+Note: the Drive Supernova, SpeakX and Hitwicket Superstars files are the English-learning / game app listings, so those three follow the Drive artwork rather than the parent-company websites. The Drive files are 1080x1350 canvases with a small logo in the middle, so the icons are cropped at native size.

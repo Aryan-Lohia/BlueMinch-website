@@ -290,13 +290,13 @@
       "permission": "pending"
     },
     {
-      "name": "UniCard",
-      "logo": "assets/media/logos/unicard.webp",
+      "name": "Hitwicket Superstars",
+      "logo": "assets/media/logos/hitwicket-superstars.webp",
       "permission": "pending"
     },
     {
-      "name": "The Powerful Human",
-      "logo": "",
+      "name": "UniCard",
+      "logo": "assets/media/logos/unicard.webp",
       "permission": "pending"
     },
     {
@@ -305,38 +305,18 @@
       "permission": "pending"
     },
     {
-      "name": "QuickTV",
-      "logo": "",
-      "permission": "pending"
-    },
-    {
       "name": "Orcafy",
       "logo": "assets/media/logos/orcafy.webp",
       "permission": "pending"
     },
     {
-      "name": "AgencyAtlas",
-      "logo": "",
-      "permission": "pending"
-    },
-    {
-      "name": "FoxandForth",
-      "logo": "",
-      "permission": "pending"
-    },
-    {
       "name": "Nubra",
-      "logo": "",
+      "logo": "assets/media/logos/nubra.webp",
       "permission": "pending"
     },
     {
       "name": "Frnd",
       "logo": "assets/media/logos/frnd.webp",
-      "permission": "pending"
-    },
-    {
-      "name": "Rumik.Ai",
-      "logo": "",
       "permission": "pending"
     },
     {
@@ -347,11 +327,6 @@
     {
       "name": "SuperNova",
       "logo": "assets/media/logos/supernova.webp",
-      "permission": "pending"
-    },
-    {
-      "name": "MySivi",
-      "logo": "",
       "permission": "pending"
     },
     {

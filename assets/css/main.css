@@ -906,23 +906,28 @@ address{font-style:normal}
 .mm-theme-opts button{border:1px solid var(--rule);min-height:44px}
 .mm-theme-opts button[aria-pressed=true]{border-color:var(--ink)}
 
-html[data-theme="slate"]{--bg:#EDF0F4;--paper:#F7F9FB;--ink:#0F172A;--ink-2:#1E293B;--muted:#475569;--soft:#DDE3EA;--rule:rgba(15,23,42,.16);--pop:#D97706;--pop-deep:#B45309;--dark:#0F172A}
+html[data-theme="blue"]{--bg:#E3EEFB;--paper:#F3F8FE;--ink:#0A2540;--ink-2:#1B3A5C;--muted:#46627E;--soft:#CFE2F6;--rule:rgba(10,37,64,.16);--pop:#8CC2F7;--pop-deep:#BCDCFA;--dark:#0B2545}
 html[data-theme="sand"]{--bg:#F4EFE6;--paper:#FBF8F2;--ink:#1C1917;--ink-2:#3A332D;--muted:#5E564E;--soft:#E6DFD2;--rule:rgba(28,25,23,.16);--pop:#0F9D6B;--pop-deep:#0B7A55;--dark:#1C1917}
 html[data-theme="gold"]{--bg:#FBF4D6;--paper:#FFFBEA;--ink:#1A1608;--ink-2:#332C12;--muted:#5C5430;--soft:#F0E7BE;--rule:rgba(26,22,8,.16);--pop:#F2B705;--pop-deep:#FFC21A;--dark:#1A1608}
 /* Gold: yellow is too light for white text, so the yellow Academy block and tile use dark text. */
-html[data-theme="gold"] .tone-pop{--ink:#0A0A0A;--ink-2:#0A0A0A;--muted:#3B2F00;--rule:rgba(10,10,10,.28);--blue-ink:#0A0A0A;color:#0A0A0A}
-html[data-theme="gold"] .tone-pop a:not(.btn){color:#0A0A0A}
-html[data-theme="gold"] .tone-pop .label .rec,html[data-theme="gold"] .tone-pop .tl-dot{background:#0A0A0A}
-html[data-theme="gold"] .tone-pop .btn-primary,html[data-theme="gold"] .tone-pop .btn-dark{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
-html[data-theme="gold"] .tone-pop .btn-primary:hover,html[data-theme="gold"] .tone-pop .btn-dark:hover{background:transparent;color:#0A0A0A;border-color:#0A0A0A}
-html[data-theme="gold"] .tone-pop .btn-ghost{background:transparent;color:#0A0A0A;border-color:#0A0A0A}
-html[data-theme="gold"] .tone-pop .btn-ghost:hover{background:#0A0A0A;color:#fff}
-html[data-theme="gold"] .tone-pop .icons svg,html[data-theme="gold"] .tone-pop .asym-num,html[data-theme="gold"] .tone-pop .fig,html[data-theme="gold"] .tone-pop .unit{color:#0A0A0A}
-html[data-theme="gold"] .tone-pop :focus-visible{outline-color:#0A0A0A}
-html[data-theme="gold"] .bt-6 a,html[data-theme="gold"] .tile-3{color:#0A0A0A}
-html[data-theme="gold"] .bt-6 .bt-d,html[data-theme="gold"] .bt-6 .bt-n,html[data-theme="gold"] .bt-6 .bt-go,html[data-theme="gold"] .bt-6 .bt-name{color:#0A0A0A}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop{--ink:var(--dark);--ink-2:var(--dark);--muted:color-mix(in srgb,var(--dark) 82%,var(--pop-deep));--rule:rgba(10,10,10,.28);--blue-ink:var(--dark);color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop a:not(.btn){color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .label .rec,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .tl-dot{background:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-primary,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-primary:hover,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-dark:hover{background:transparent;color:var(--dark);border-color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-ghost{background:transparent;color:var(--dark);border-color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .btn-ghost:hover{background:var(--dark);color:#fff}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .icons svg,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .asym-num,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .fig,:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop .unit{color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .tone-pop :focus-visible{outline-color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .bt-6 a,:is(html[data-theme="gold"],html[data-theme="blue"]) .tile-3{color:var(--dark)}
+:is(html[data-theme="gold"],html[data-theme="blue"]) .bt-6 .bt-d,:is(html[data-theme="gold"],html[data-theme="blue"]) .bt-6 .bt-n,:is(html[data-theme="gold"],html[data-theme="blue"]) .bt-6 .bt-go,:is(html[data-theme="gold"],html[data-theme="blue"]) .bt-6 .bt-name{color:var(--dark)}
 html[data-theme] .tone-white{background:var(--paper)}
 html[data-theme] .tone-ink,html[data-theme] .bt-2 a,html[data-theme] .col-card.col-1{background:var(--dark)}
 html[data-theme] .bt-2 a{border-color:var(--dark)}
 html[data-theme] .tone-pop{background:var(--pop-deep);--soft:var(--pop)}
 html[data-theme] .statsimg-bg::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 92%,transparent) 15%,color-mix(in srgb,var(--dark) 40%,transparent))}
+/* Home clients band: taller section, larger official logos */
+.L-marquee.s-clients{padding-block:clamp(4rem,8vw,7rem)!important}
+.s-clients .logo{height:clamp(124px,12.5vw,168px);padding:0 clamp(2rem,4.5vw,4rem)}
+.s-clients .logo-img img{height:clamp(56px,5.4vw,76px);max-width:min(380px,70vw);width:auto;object-fit:contain;border-radius:0}
+.s-clients .logo-text span{font-size:clamp(1.2rem,2vw,1.7rem)}

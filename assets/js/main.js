@@ -21,7 +21,7 @@
   /* ---------- Home page theme switch (home only; the choice is remembered) ---------- */
   var themeBtns = $$('[data-theme-set]');
   if (themeBtns.length) {
-    var KEY = 'bm-home-theme', NAMES = { slate: 1, sand: 1, gold: 1 };
+    var KEY = 'bm-home-theme', NAMES = { blue: 1, sand: 1, gold: 1 };
     var cur = html.getAttribute('data-theme');
     var applyTheme = function (t, save) {
       if (NAMES[t]) html.setAttribute('data-theme', t); else { t = 'default'; html.removeAttribute('data-theme'); }
