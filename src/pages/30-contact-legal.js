@@ -1,9 +1,9 @@
-const { esc, label, btn, chip, waLink, pageHero, heroVideo } = require('../lib');
+const { esc, label, btn, chip, waLink, pageHero, heroVideo, addressLine, SILIGURI_PATH } = require('../lib');
 const forms = require('../partials/forms');
 
 const enquire = {
   path: 'enquire/', title: 'Get a Free Sample or Submit a Brief', navTitle: 'Get a Free Sample', spec: 'prd',
-  description: 'Request a free sample or submit a production brief to Blue Minch. Tell us the formats, volume, languages and deadline.',
+  description: 'Request a free sample or submit a brief to Blue Minch, a Siliguri video marketing agency. Tell us the formats, volume, languages and deadline.',
   body(ctx) {
     return `${pageHero(ctx, { kicker: 'Free sample / production brief', title: `Don’t believe us? ${chip('kuku-nonlinear', { eager: true })} Give us a brief.`, sub: 'Send your scripts, references and requirements. We’ll show you what our execution looks like.', ctas: false, reel: false, heroVideoId: 'learnup-ugc' })}
 <section class="s-form L-form tone-white" aria-label="Enquiry form"><div class="wrap form-grid"><div class="form-aside">${label('How it works')}
@@ -12,13 +12,15 @@ const enquire = {
 };
 
 const contact = {
-  path: 'contact/', title: 'Contact Us — Enough scrolling. Let’s make something.', navTitle: 'Contact Us', spec: 'inferred',
-  description: 'Contact Blue Minch about video production, white-label partnerships or anything else. For a free sample, use the enquiry form.',
+  path: 'contact/', title: 'Contact Blue Minch — Video Marketing Agency, Siliguri', navTitle: 'Contact Us', spec: 'inferred',
+  description: 'Contact Blue Minch, a video marketing agency in Siliguri, West Bengal, about AI video ads, UGC, white-label production or a free sample.',
+  jsonld: (ctx, { abs, org }) => [{ '@context': 'https://schema.org', '@type': 'ContactPage', '@id': abs('contact/') + '#page', url: abs('contact/'), name: 'Contact Blue Minch', inLanguage: 'en-IN', about: { '@id': org['@id'] }, isPartOf: { '@id': abs('#website') } }],
   body(ctx) {
     const c = ctx.site.contact; const wa = waLink(ctx);
     return `${pageHero(ctx, { kicker: 'Contact us', title: `Enough scrolling. ${chip('speakx-ugc', { eager: true })} Let’s make something.`, sub: 'A brief. A deadline. A ridiculous production requirement. Whatever you’ve got, we’d love to hear it.', ctas: false, reel: false, heroVideoId: 'bullet-live', extra: `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('enquire/?type=brief'), 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>` })}
 <section class="s-form L-form tone-ink" aria-label="Contact form"><div class="wrap form-grid"><div class="form-aside">${label('Direct')}
-${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, c.address && `<dt class="mono">Office</dt><dd>${esc(c.address)}</dd>`].filter(Boolean).length ? `<dl class="specs">${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, c.address && `<dt class="mono">Office</dt><dd>${esc(c.address)}</dd>`].filter(Boolean).join('')}</dl>` : '<p class="lead">Send a note and we’ll get back to you.</p>'}</div>${forms.contact()}</div></section>`;
+<dl class="specs">${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, `<dt class="mono">Office</dt><dd><address>${esc(addressLine(ctx.site))}</address>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}</dd>`].filter(Boolean).join('')}</dl>
+<p class="small muted">Blue Minch is a video marketing agency in ${esc(ctx.site.location.city)}. <a href="${ctx.url(SILIGURI_PATH)}">About our ${esc(ctx.site.location.city)} agency</a>.</p></div>${forms.contact()}</div></section>`;
   }
 };
 
@@ -41,7 +43,7 @@ const privacy = legal('privacy-policy/', 'Privacy Policy', 'Privacy policy', [
   ['Retention', 'We keep what you send for as long as we need it to respond and to keep a record of the conversation.'],
   ['Your rights', 'To access, correct or delete information you sent us, use the contact form and tell us what you would like us to do.'],
   ['Contact', 'Questions about this policy can be sent through the contact form.']
-], 'How Blue Minch handles information submitted through this website.');
+], 'How Blue Minch handles the information you submit through its website forms, and how to ask us to change or delete it.');
 
 const terms = legal('terms-and-conditions/', 'Terms & Conditions', 'Terms &amp; conditions', [
   ['Website use', 'Use this website to learn about Blue Minch and to send enquiries, briefs and applications. Do not misuse the forms or try to disrupt the site.'],
@@ -51,7 +53,7 @@ const terms = legal('terms-and-conditions/', 'Terms & Conditions', 'Terms &amp; 
   ['Commercial agreements', 'Paid work is governed by a separate agreement or statement of work.'],
   ['Liability', 'This website is for information. Production work is governed by the agreement we make with you.'],
   ['Governing law and jurisdiction', 'These website terms are meant to be read under the laws of India.']
-], 'Terms and conditions for using the Blue Minch website.');
+], 'Terms and conditions for using the Blue Minch website, sending briefs and requesting a free video production sample.');
 
 const notFound = {
   path: '404.html', file: '404.html', title: 'Page not found', navTitle: '404', noindex: true, spec: 'added',

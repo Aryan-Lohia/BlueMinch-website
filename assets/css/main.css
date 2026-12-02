@@ -785,6 +785,12 @@ button.vt-frame:hover .vt-sound,button.vt-frame:focus-visible .vt-sound{opacity:
 .phone-cap{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
 .phones-hint{color:var(--muted);font-size:.7rem;margin-top:0}
 @media (prefers-reduced-motion:reduce){.phone:hover .phone-screen{transform:none}}
+.phone.phone-land{width:clamp(280px,32vw,430px)}
+.phone-land .phone-screen{aspect-ratio:16/9;border-radius:1rem;border-width:5px}
+.phone-land .phone-screen::before{display:none}
+.phone.phone-land{align-self:center}
+.phone.phone-land .phone-screen{transform:none}
+.phone.phone-land:hover .phone-screen,.phone.phone-land:focus-visible .phone-screen{transform:translateY(-6px)}
 
 /* Client media in collages, splits and hero */
 .ph picture,.ph img{display:block;width:100%}
@@ -837,6 +843,8 @@ picture img{display:block;width:100%;height:auto;max-width:100%}
 .hv:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 .split-media .hero-vid{margin-inline:auto}
 @media (min-width:960px){.hero-vid{max-width:420px}.hv{aspect-ratio:9/13}}
+.hero-vid:has(.hv-land){max-width:min(100%,560px)}
+.hv.hv-land{aspect-ratio:16/10}
 /* Photo band */
 .band-photo-wrap .band-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Wide bands (16:9 footage) show whole frame on phones: video on top, caption beneath, nothing cropped */
@@ -858,3 +866,20 @@ picture img{display:block;width:100%;height:auto;max-width:100%}
 .bt .bt-art{aspect-ratio:1/1}
 @media (min-width:640px){.bt .bt-art{aspect-ratio:4/5}}
 .hero-art .art,.cl-a .art{display:none}
+
+/* Local SEO / AEO: answer-first entity block, footer locality, address reset */
+address{font-style:normal}
+.foot-local{margin:.9rem 0 0}
+.foot-local a{text-decoration:underline;text-underline-offset:.2em}
+.ans-grid{display:grid;gap:1.5rem 4rem;align-items:start}
+.ans-lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.4;margin:0 0 1.8rem;max-width:44ch}
+.ans-facts{margin-bottom:1.6rem}
+.ans-facts dd{max-width:52ch}
+.s-answer .btns{margin-top:.4rem}
+@media (min-width:960px){.ans-grid{grid-template-columns:5fr 7fr}.s-answer .h2{max-width:11ch}}
+.sticky-list h3 a{text-decoration:none}
+.sticky-list h3 a:hover{text-decoration:underline;text-underline-offset:.15em}
+
+/* Landscape team photos: keep group shots uncropped */
+.hero-photo.wide img{aspect-ratio:3/2}
+.collage.wide .ph img,.collage.wide .cl-c img{aspect-ratio:3/2}

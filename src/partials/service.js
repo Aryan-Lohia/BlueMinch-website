@@ -18,7 +18,9 @@ module.exports = function servicePage(d) {
     spec: d.spec,
     jsonld: (ctx, { abs, org }) => [{
       '@context': 'https://schema.org', '@type': 'Service', name: d.name, serviceType: d.name,
-      description: d.description, provider: { '@id': org['@id'] }, areaServed: 'IN', url: abs(d.path),
+      description: d.description, provider: { '@id': org['@id'] }, url: abs(d.path),
+      areaServed: [{ '@type': 'City', name: ctx.site.location.city }, { '@type': 'AdministrativeArea', name: ctx.site.location.region }, { '@type': 'Country', name: ctx.site.location.countryName }],
+      isPartOf: { '@id': abs('#website') },
       availableLanguage: ctx.site.languages.map((l) => l.name)
     }],
     body(ctx) {

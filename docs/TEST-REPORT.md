@@ -1,28 +1,29 @@
 # QA report
 
-Generated 2026-11-30T04:14:02.259Z by `npm test` (Playwright 1.65.1).
+Generated 2026-12-02T10:32:44.209Z by `npm test` (Playwright 1.65.1).
 
-**Result: PASS** — 18 pages × 3 viewports (1440 / 390 / 360), 22 internal links, 33 interaction checks.
+**Result: PASS** — 19 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 33 interaction checks.
 
 | Page | HTTP | h1 | JSON-LD | Overflow 1440 / 390 / 360 | Errors |
 |---|---|---|---|---|---|
-| `/` | 200 | 1 | Organization, FAQPage | ok / ok / ok | none |
-| `/solutions/ai-video-ads/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/ai-microdrama/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/white-label-video-production/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/ugc-content/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/podcast-editing/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/influencer-marketing/` | 200 | 1 | Organization, BreadcrumbList, Service, FAQPage | ok / ok / ok | none |
-| `/solutions/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/work/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/about/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/infrastructure/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/academy/` | 200 | 1 | Organization, BreadcrumbList, FAQPage | ok / ok / ok | none |
-| `/careers/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/enquire/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/contact/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/privacy-policy/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
-| `/terms-and-conditions/` | 200 | 1 | Organization, BreadcrumbList | ok / ok / ok | none |
+| `/` | 200 | 1 | LocalBusiness, WebSite, WebPage, FAQPage | ok / ok / ok | none |
+| `/solutions/ai-video-ads/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/ai-microdrama/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/white-label-video-production/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/ugc-content/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/podcast-editing/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/influencer-marketing/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, Service, FAQPage | ok / ok / ok | none |
+| `/solutions/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, ItemList | ok / ok / ok | none |
+| `/video-marketing-agency-siliguri/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, FAQPage | ok / ok / ok | none |
+| `/work/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
+| `/about/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, AboutPage | ok / ok / ok | none |
+| `/infrastructure/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
+| `/academy/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage, FAQPage | ok / ok / ok | none |
+| `/careers/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
+| `/enquire/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
+| `/contact/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, ContactPage | ok / ok / ok | none |
+| `/privacy-policy/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
+| `/terms-and-conditions/` | 200 | 1 | LocalBusiness, WebSite, BreadcrumbList, WebPage | ok / ok / ok | none |
 | `/404.html` | 200 | 1 |  | ok / ok / ok | none |
 
 ## Interactions & forms

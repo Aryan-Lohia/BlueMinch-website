@@ -10,6 +10,7 @@ It is a static site (HTML, CSS and vanilla JS) built by a small Node script with
 | What's built vs. pending | [`docs/IMPLEMENTATION-MAP.md`](docs/IMPLEMENTATION-MAP.md) |
 | What we need from the client | [`docs/PENDING-FROM-CLIENT.md`](docs/PENDING-FROM-CLIENT.md) |
 | QA results | [`docs/TEST-REPORT.md`](docs/TEST-REPORT.md) |
+| SEO / AEO (Siliguri local ranking) | [`docs/SEO-AEO.md`](docs/SEO-AEO.md): research, what changed, off-site checklist. `npm run seo` checks it. |
 | Screenshots | [`docs/screenshots/before/`](docs/screenshots/before) (client's previous site) · [`docs/screenshots/after/`](docs/screenshots/after) (this site, 1440 + 390) |
 
 ## Pages

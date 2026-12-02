@@ -45,6 +45,16 @@ Everything below is clearly labelled as *pending* on the live site until it is s
   - Approval of the type system (Anton / Inter / JetBrains Mono).
   - Approval of the secondary accent: **Hot Signal Orange `#FF4A1C`**, which is not in the supplied brand files.
 
+## Local SEO / AEO inputs (see `docs/SEO-AEO.md`)
+
+- [ ] Exact registered address and PIN code, phone, email → `location.streetAddress`, `location.postalCode`, `contact.phone`, `contact.email`. Must match the Google Business Profile exactly.
+- [ ] Google Business Profile: verified? Which primary category? Coordinates from the pin → `location.geo`; opening hours → `location.hours`.
+- [ ] Social profile URLs (these become `sameAs`) → `social[].url`.
+- [ ] Which facts are right: this site says founded 2020; the current blueminch.com says "since 2019". Pick one and use it everywhere.
+- [ ] Does Blue Minch also sell SEO, social media management, paid ads or websites? If yes, we add real service pages; if no, the site stays "video marketing".
+- [ ] Approve the inferred SEO copy: About headline "An agency that actually makes the work", the "…Agency in Siliguri" titles, and the "Briefs we're built for" list on the Siliguri page.
+- [ ] Production domain decision (replace, subdomain, or new) and how the old blueminch.com URLs will be 301-redirected.
+
 ## Other decisions
 
 - [ ] WhatsApp number for CTAs (`whatsapp.number`); hidden until given.

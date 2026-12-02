@@ -9,8 +9,8 @@ Rule: every placement matches the asset's own category; brand names only where t
 | Home S02 clients | 13 logos from Brand Logo + 7 typeset names | Real client logos where supplied. |
 | Home S04 bento (all six tiles) | AI Ads → sri-mandir-krishna; MicroDrama → kuku-commando; White-label → sri-mandir-annadaan; UGC → buddy-1; Podcast → hook-podcast-style; Influencer → master-ugc-2 | Every tile plays a real clip, framed on its face by the clip's focal point. No illustrations. |
 | Home S05 "Less talk. More play." | 6 featured clips | Cross-section of the three categories that have work. |
-| Home S07 Meet the army | academy-room, academy-editor, academy-pair | Real people at Blue Minch Academy workstations. The old cube illustration is gone. |
-| Home S08 Academy (orange) | academy-door | The Academy sign is the most literal fit. |
+| Home S07 Meet the army | team-office, team-party, team-lounge | Team portrait in the office plus two celebration shots (Blue Minch Office folder). |
+| Home S08 Academy (orange) | academy-door | Trainees watching a class session. |
 | Work page | chip: bullet-review; showreel band; all 24 pieces | Full portfolio with category and sub-type filters. |
 | AI Video Ads | hero clip avatar-travel; phones: Sri Mandir, LearnUp, Seekho, superUp, SpeakX news, Master 3D ad; strip; widescreen band | Only AI-ad footage. |
 | AI MicroDrama | hero clip kuku-nonlinear; phones: Bullet ×3, Kuku TV | MicroDrama footage only. |
@@ -18,8 +18,8 @@ Rule: every placement matches the asset's own category; brand names only where t
 | UGC Content | hero clip master-ugc; phones: Buddy ×2, Master AI UGC, SpeakX, Master UGC; strip | UGC and AI UGC. |
 | Podcast Editing | hero clip hook-podcast-style (podcast-style AI UGC hook); phones: Seekho, Bullet, avatar, SpeakX | The Podcasts folder is empty; these are the closest talking-head formats and are titled as such. |
 | Influencer Marketing | hero clip buddy-2; phones: Master, SpeakX, Master UGC, Buddy | Creator-led UGC; the Influencer folder is empty. |
-| Infrastructure | chip academy-pair; showreel band; "Inside" strip of 6 Academy photos; residential split academy-laptop | Real workstations and people, captioned honestly. The Office folder is still empty, so there is no photo of the main floor. |
-| About | hero photo academy-room; split clip speakx-news (a finished deliverable); collage academy-pair, academy-row, academy-editor; Academy split academy-door | People, Academy and finished work. |
+| Infrastructure | chip academy-pair; showreel band; "Inside" strip of 6 Academy photos; residential split academy-laptop | Real workstations and people, captioned honestly. The Office folder holds team photos only, so there is still no photo of the main floor. |
+| About | chip team-office; hero photo team-lawn (wide); split clip speakx-news (a finished deliverable); collage team-night, team-cabins, team-office (wide); Academy split academy-door | Real team photos, then the Academy and finished work. |
 | Academy | chip academy-editor; hero academy-door; "Inside the Academy" strip; details split academy-editor | Every Academy photo on the page it was shot for. |
 | Careers | chip academy-laptop; hero academy-pair; collage academy-row, academy-editor, academy-door; Academy split academy-room | "Find your people" / "Start here". |
 | Enquire / Contact / 404 | hero clips learnup-ugc / bullet-live / bullet-talking-head; chips kuku-nonlinear, speakx-ugc, bullet-review | Real footage in place of the old graphics. |
@@ -41,14 +41,14 @@ Skipped: Bullet IVT + Narration (6-7 min, covered by shorter cuts), Kuku Narrati
 - Full pieces: H.264 High, 720×1280 (1280×720 landscape), CRF 32, maxrate 950k, AAC 80k stereo, +faststart. Pieces over ~45s are cut to 40s with a fade and labelled Excerpt.
 - Previews: 6s, 360×640, 24fps, no audio, ~130–470 KB. Posters: WebP at 360/720 (640/1280 landscape).
 - Showreel: 1280×720 three-panel cut, 12s, no audio. Widescreen band: 10s 1280×720 loop, no audio.
-- Photos: AVIF + WebP at 480/960/1600 and a 960 JPEG fallback. Logos: WebP, 92–120 px tall, white background.
+- Photos: AVIF + WebP at 480/960/1600 and a 960 JPEG fallback. Logos: WebP, up to 140 px tall, white background.
 - Playback: muted loops load only near the viewport, play while visible (tiles: on hover with a mouse), pause off-screen; reduced motion shows posters only. Tap opens the full piece with sound in the modal.
 
 # Source catalogue
 
 Source: https://drive.google.com/drive/folders/1p-grSw34VGCIyVmEeUGBUpWF8z33veTs (downloaded 28 Nov 2026). Originals: `/workspace/bloominch/drive-media/originals/` (not committed).
 
-Folders: Blue Minch Academy (6 photos), Blue Minch Office (empty), Brand Logo (15 images), Portfolio - Videos (27 videos in AI ADS, AI UGC, Avatar Ads, MicroDrama, UGC; Multilingual Ads, Performance Creatives, Podcasts, Product Ads, Storytelling and Video Editing subfolders were empty).
+Folders: Blue Minch Academy (6 photos), Blue Minch Office (10 images, 7 unique), Brand Logo (15 images), Portfolio - Videos (27 videos in AI ADS, AI UGC, Avatar Ads, MicroDrama, UGC; Multilingual Ads, Performance Creatives, Podcasts, Product Ads, Storytelling and Video Editing subfolders were empty).
 
 ## Videos (27)
 
@@ -82,33 +82,91 @@ Folders: Blue Minch Academy (6 photos), Blue Minch Office (empty), Brand Logo (1
 | UGC/Master Video 2.mp4 | 21 MB | 1080x1920 | 33s | Master app creator UGC: woman on AI tools, same end card | SKIPPED — same brand/end card as Master Video 1 |
 | UGC/SpeakX Video 1.mp4 | 64 MB | 1080x1920 | 54s | SpeakX creator UGC: woman talking to camera, SpeakX end card | USED → speakx-ugc |
 
-## Photos (6) — folder "Blue Minch Academy"
+## Photos (13, 10 unique) — folder "Blue Minch Academy" (re-synced 2 Dec 2026)
 
-| File | Size | Res | Shows | Decision |
-|---|---|---|---|---|
-| 20261128_134837.jpg.jpeg | 2.3 MB | 3000×4000 / 4000×3000 | Editor at a monitor with a Premiere-style timeline | USED → academy-editor |
-| 20261128_134855.jpg.jpeg | 2.0 MB | 3000×4000 / 4000×3000 | Two people reviewing footage on monitors | USED → academy-pair |
-| 20261128_134904.jpg.jpeg | 2.0 MB | 3000×4000 / 4000×3000 | Trainee editing on a laptop | USED → academy-laptop |
-| 20261128_134922.jpg.jpeg | 4.8 MB | 3000×4000 / 4000×3000 | Navy door with the "Blue Minch Academy" logo | USED → academy-door |
-| 20261128_165332.jpg.jpeg | 1.8 MB | 3000×4000 / 4000×3000 | Room of trainees at editing workstations (landscape) | USED → academy-room |
-| 20261128_165403.jpg.jpeg | 1.7 MB | 3000×4000 / 4000×3000 | Row of trainees at workstations | USED → academy-row |
-
-## Logos (15) — folder "Brand Logo"
+The folder now holds 5712×4284 PNG stills from a training session (13 files, 10 unique; three are exact duplicates). Six were used; each keeps its original key in `content/site.json → photos`, so the pages did not change. Portrait slots are 3:4 crops of the landscape originals. Outputs: AVIF + WebP at 480/960/1600, a 960 JPEG fallback, and a 420×200 headline-chip poster in `assets/media/c/`.
 
 | File | Shows | Decision |
 |---|---|---|
-| Astrotalk.png | AstroTalk icon + name | USED → AstroTalk |
-| Kuku FM.png | Kuku FM icon + name | USED → Kuku |
-| Screenshot 2026-11-28 151647.png | Pocket FM - India (app-store screenshot) | USED → PocketFM |
-| Screenshot 2026-11-28 151757.png | upGrad (app-store screenshot) | USED → UpGrad |
-| Screenshot 2026-11-28 151855.png | Hitwicket Superstars (app-store screenshot) | SKIPPED — hitwicket.webp is the cleaner logo |
-| Screenshot 2026-11-28 152158.png | SpeakX English | USED → SpeakX |
-| Screenshot 2026-11-28 152309.png | Supernova Spoken English | USED → SuperNova |
-| Screenshot 2026-11-28 152502.png | FRND | USED → Frnd |
-| Screenshot 2026-11-28 152635.png | Unlabelled blue app icon with lightning bolt | SKIPPED — brand not identifiable |
-| Uni-logo.webp | uni wordmark | USED → UniCard |
-| WhatsApp Image 2026-11-28 at 3.38.46 PM.jpeg | "tfd..." wordmark on black | USED → tfd (added) |
-| hitwicket.webp | HITWICKET logo | USED → HitWicket |
-| orcafy_logo.jpeg | Orcafy | USED → Orcafy |
-| seekho-logo.webp | seekho shorts | USED → Seekho (added) |
-| stanshop.webp | STAN SHOP | USED → Stan Shop (added) |
+| IMG_1142.png | Wide view of the class, lesson on the screen | USED → academy-room (landscape) |
+| IMG_1147 (1).png / IMG_1148.png | Trainees watching the class | USED → academy-door (crop of 1147) |
+| IMG_1149.png / IMG_1149 (1).png | Instructor editing on a timeline, trainees behind | USED → academy-editor (left crop) |
+| IMG_1155.png | Instructor at his workstation with trainees (portrait) | USED → academy-pair |
+| IMG_1157.png | Instructor at an editing workstation with trainees | USED → academy-laptop (left crop) |
+| IMG_1154.png | Trainee in the foreground, rows of students behind | USED → academy-row (right crop) |
+| IMG_1140.png / IMG_1140 (1).png, IMG_1145.png, IMG_1151.png / IMG_1151 (1).png | Similar class views | SKIPPED — near-duplicates of the selected frames |
+
+The older Academy set (navy door with the "Blue Minch Academy" sign, workstation close-ups) is no longer on the site. Key names such as `academy-door` are internal only.
+
+## Logos (15) — folder "Brand Logo" (re-synced 2 Dec 2026)
+
+PNG files were downloaded from the Drive folder, trimmed to the artwork, flattened onto white and exported as WebP (max 140 px tall) into `assets/media/logos/`. Most are app-store screenshots (about 144–198 px native), so vector or original-resolution files would look sharper.
+
+| File | Shows | Decision |
+|---|---|---|
+| Astrotalk.png | AstroTalk icon + name | USED → astrotalk.webp |
+| frnd.png | FRND icon + name | USED → frnd.webp |
+| Hitwicket.png | HITWICKET logo | USED → hitwicket.webp |
+| Hitwicket superstars.png | Hitwicket Superstars (app-store screenshot) | SKIPPED — Hitwicket.png is the cleaner logo |
+| Kukufm.png | Kuku FM icon + name | USED → kuku.webp |
+| logo.png | Unlabelled blue app icon with lightning bolt | SKIPPED — brand not identifiable |
+| Orcafy.png | Orcafy | USED → orcafy.webp |
+| Pocket fm.png | Pocket FM - India (app-store screenshot) | USED → pocketfm.webp |
+| Seekho.png | seekho shorts | USED → seekho.webp |
+| Speakx.png | SpeakX English | USED → speakx.webp |
+| Stan shop.png | STAN SHOP | USED → stan-shop.webp |
+| Supernova.png | Supernova Spoken English | USED → supernova.webp |
+| TFD.png | "tfd" wordmark on black | USED → tfd.webp |
+| UNI.png | uni wordmark | USED → unicard.webp |
+| upGrad.png | upGrad (app-store screenshot) | USED → upgrad.webp |
+
+## Team photos (10, 7 unique) - folder "Blue Minch Office" (2 Dec 2026)
+
+Landscape JPGs, 4308x2872 to 6720x4480. Exported as AVIF + WebP at 480/960/1600 plus a 960 JPEG fallback. Landscape slots use the `wide` modifier (3:2 crops) so groups are not cut off.
+
+| File | Shows | Decision |
+|---|---|---|
+| Copy of _DSC8540.JPG (+ "- Copy") | Whole team in navy shirts in the office, logo wall behind | USED -> team-office (Home army, About collage, About headline chip) |
+| Copy of 3.3._DSC5266.bm event images.jpg | Team in navy shirts on a lawn outside a bungalow | USED -> team-lawn (About hero) |
+| Copy of 59.59._DSC5360.bm event images.jpg | Team posing outside wooden cabins | USED -> team-cabins (About collage) |
+| Copy of 190A9875.jpg | Large team group on a lawn at night | USED -> team-night (About collage) |
+| Copy of DSC_0168.JPG | Team around a cake with sparklers | USED -> team-party (Home army) |
+| Copy of DSC_9979.JPG | Team members posing at a lounge with blue balloons | USED -> team-lounge (Home army) |
+| Copy of 147.147._DSC5597.bm event images.jpg, Copy of 190A9531.jpg (pool), Copy of 190A9884.jpg | Dark night group; pool splash; night group | SKIPPED - low light or too informal for the main pages |
+
+## Homepage video swaps (2 Dec 2026)
+
+Four clips were added from Drive and now sit in the homepage "Pick your firepower" bento and "Less talk. More play." strip. The previous clips were not deleted; they remain on /work/ and the service pages. Encoded with libx264: full clip 720p (portrait 720x1280, landscape 1280x720), muted 6 s loop at half size, poster WebP at two sizes.
+
+| New item (`videos[].id`) | Drive file | Used for | Replaces on the homepage |
+|---|---|---|---|
+| astrotalk-ai-ad | astro talk v10.mp4 (44 s, 9:16) | Bento tile 01 (AI Video Ads), featured strip | Sri Mandir - AI ad |
+| podcast-edit-excerpt | Chad podcast changes.mp4 (26 min, 16:9) | Bento tile 05 (Podcast Editing) | Podcast-style AI UGC hook |
+| mystical-boy | 01 Mystical Boy (31 s, 16:9) | Bento tile 02 (AI MicroDrama), featured strip | Kuku TV MicroDrama tile, Bullet talking-head tile |
+| voxy-avatar-ad | 6.mp4 (35 s, 9:16) | Featured strip | Seekho - avatar explainer |
+
+Notes:
+- The podcast is a 26-minute, 2 GB file. Only a 15 s excerpt (17-32 s, captioned highlight cut) is on the site; it is flagged as an excerpt. The first 17 s of the source were skipped on purpose (cigarette and cannabis imagery). The bento loop uses a plain talking section so portrait cropping never cuts off captions.
+- New category "Podcasts" was added to `videoCategories`. The homepage filter chips now list only categories that have a featured clip.
+- Mystical Boy is landscape, so it shows as a wide tile in the strip and is cropped on the face in the bento.
+
+## Service page videos (2 Dec 2026)
+
+New clips from the AI ADS, MicroDrama, UGC and Podcasts Drive folders were added to `videos[]` (all `featured:false`, so the homepage is unchanged) and put first in their categories. Old clips remain on /work/ and in the portfolio strips. Encoded as above (libx264, loop 6 s, WebP posters). 360p sources (Sampurna teaser and clue reel) are kept at native size and use the 360 poster for both sizes.
+
+| id | Source | Page | Notes |
+|---|---|---|---|
+| dashverse-ai-ad | Dashverse (31 s) | AI Video Ads | cut at 29.7 s (before the trailing black frame) |
+| frnd-ai-ugc | frnds (29 s) | AI Video Ads | sub-filter AI UGC |
+| master-3d-mascot | master 5 (37 s) | AI Video Ads | |
+| kuku-chadravhan | Chadravhan (57 s) | AI MicroDrama | also the page hero (`hero` loop) |
+| princess-ebony | Ebony (33 s, 16:9) | AI MicroDrama | landscape, strip only |
+| beast-tamer | tamer (58 s, 1:1) | AI MicroDrama | padded to 9:16 with a blurred background |
+| sampurna-store-opening | samp2 (31 s) | UGC | also the page hero |
+| sampurna-store-teaser, sampurna-location-clue | samp1, samp3 | UGC | 360p Instagram downloads |
+| podcast-jishan, podcast-jamie, podcast-stefanie, podcast-john, podcast-dusted | long podcast files | Podcast Editing | 25-46 s excerpts of highlight intros, flagged `excerpt:true`; podcast-jishan is the hero |
+
+Skipped as duplicates of clips already on the site: the astrotalk v9 cut, the Kuku FM precap (same as Chadravhan), LearnUp v2 and the John re-edit. The AI Video Ads hero (`avatar-travel`) was left unchanged on request.
+
+Podcast Editing now has `category: 'Podcasts'`, so it shows a portfolio strip. `phone()` and `heroVideo()` in `src/lib.js` follow `orient`; landscape clips render as `.phone-land` / `.hv-land`.
+

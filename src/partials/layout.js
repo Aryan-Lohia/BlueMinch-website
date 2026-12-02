@@ -1,4 +1,4 @@
-const { esc, btn, waLink } = require('../lib');
+const { esc, btn, waLink, addressLine, SILIGURI_PATH } = require('../lib');
 const nav = require('./nav');
 
 function head(ctx, meta) {
@@ -17,7 +17,12 @@ function head(ctx, meta) {
 <link rel="canonical" href="${esc(canonical)}">
 <meta name="theme-color" content="${s.site.themeColor}">
 <meta name="color-scheme" content="light">
-${meta.noindex ? '<meta name="robots" content="noindex">' : ''}
+${meta.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
+${meta.noindex ? '' : `<link rel="alternate" hreflang="en-IN" href="${esc(canonical)}">
+<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">
+<meta name="author" content="${esc(s.brand.shortName)}">
+<meta name="geo.region" content="${esc(s.location.regionCode)}">
+<meta name="geo.placename" content="${esc(s.location.city)}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(s.brand.name)}">
 <meta property="og:locale" content="${s.site.locale}">
@@ -26,10 +31,11 @@ ${meta.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(og)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="${esc(s.brand.name)} — AI video marketing agency in ${esc(s.location.city)}, ${esc(s.location.region)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${esc(og)}">
+<meta name="twitter:image:alt" content="${esc(s.brand.name)} — AI video marketing agency in ${esc(s.location.city)}, ${esc(s.location.region)}">
 <link rel="icon" href="${ctx.asset('img/favicon.ico')}" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${ctx.asset('img/favicon-32.png')}">
 <link rel="apple-touch-icon" href="${ctx.asset('img/apple-touch-icon.png')}">
@@ -86,7 +92,8 @@ function footer(ctx) {
   const wa = waLink(ctx);
   const contactRows = [
     s.contact.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(s.contact.email)}">${esc(s.contact.email)}</a></dd>`,
-    s.contact.address && `<dt class="mono">Office</dt><dd>${esc(s.contact.address)}</dd>`,
+    s.contact.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(s.contact.phone)}">${esc(s.contact.phone)}</a></dd>`,
+    `<dt class="mono">Office</dt><dd><address>${esc(addressLine(s))}</address></dd>`,
     wa && `<dt class="mono">WhatsApp</dt><dd><a href="${wa}" target="_blank" rel="noopener">Message us</a></dd>`
   ].filter(Boolean).join('');
   return `<footer class="site-footer">
@@ -97,6 +104,7 @@ function footer(ctx) {
         <img src="${ctx.asset('img/logo-color.png')}" alt="${esc(s.brand.name)}" width="202" height="59" loading="lazy">
         <p class="foot-tag">${esc(s.brand.tagline)}</p>
         <p class="muted">${esc(s.brand.origin)}</p>
+        <p class="foot-local"><a href="${ctx.url(SILIGURI_PATH)}">Video marketing agency in ${esc(s.location.city)}</a></p>
         ${contactRows ? `<dl class="foot-contact">${contactRows}</dl>` : ''}
         ${socials.length ? `<ul class="socials">${socials.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}
       </div>

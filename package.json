@@ -7,7 +7,8 @@
     "build": "node build.js",
     "serve": "node scripts/serve.js",
     "dev": "node build.js && node scripts/serve.js",
-    "test": "node build.js && node tests/check.js",
+    "test": "node build.js && node scripts/seo-check.js && node tests/check.js",
+    "seo": "node build.js && node scripts/seo-check.js",
     "screenshots": "node build.js && node tests/check.js --screenshots",
     "og": "node scripts/og-image.js"
   },

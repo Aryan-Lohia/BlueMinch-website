@@ -1,12 +1,12 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel } = require('../lib');
+const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel, answerBlock, SILIGURI_PATH } = require('../lib');
 const nav = require('../partials/nav');
 
 module.exports = {
   path: '',
-  title: 'Blue Minch® — High-volume, AI-enabled video production. Unbelievable TAT.',
+  title: 'Blue Minch® — AI Video Marketing Agency in Siliguri',
   navTitle: 'Home',
-  description: 'Blue Minch is a high-volume, AI-enabled video production company: AI video ads, AI MicroDrama, white-label production, UGC, podcast editing and influencer marketing, delivered at unbelievable turnaround times.',
+  description: 'Siliguri-based AI video marketing agency. AI video ads, UGC, influencer marketing, MicroDrama, podcast editing and white-label production at unbelievable turnaround.',
   bodyClass: 'home',
   body(ctx) {
     const s = ctx.site;
@@ -25,7 +25,7 @@ module.exports = {
 <!-- S01 Hero — L-hero / paper -->
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
-    <div class="hero-top mono reveal"><span>Blue Minch® / Video production</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
+    <div class="hero-top mono reveal"><span>Blue Minch® / Video marketing agency, ${esc(s.location.city)}</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
     <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('master-ugc', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
@@ -40,6 +40,9 @@ module.exports = {
   <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p>
     <button class="btn btn-ghost band-play" type="button" data-video="${ctx.url(s.showreel.src)}" data-poster="${ctx.url(s.showreel.poster)}" data-orient="landscape" data-type="file" data-title="${esc(s.showreel.title)}"><span>Play the reel</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button></div>
 </section>
+
+<!-- Answer-first entity block (AEO / local SEO) — L-answer / paper -->
+${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue Minch?', cta: `<div class="btns">${btn(ctx.url(SILIGURI_PATH), `Agency in ${esc(s.location.city)}`, 'ghost')}${btn(ctx.url('solutions/'), 'See all solutions', 'ghost')}</div>` })}
 
 <!-- S02 Client logos — L-marquee / white -->
 <section class="s-clients L-marquee tone-white" aria-labelledby="clients-h">
@@ -83,7 +86,7 @@ module.exports = {
   <div class="wrap strip-head">
     <div>${label('04 — The work')}<h2 id="play-h" class="h2 reveal">Less talk. More play.</h2></div>
     <div class="filters" role="group" aria-label="Filter work" data-filters="#home-grid">
-      <button type="button" aria-pressed="true" data-filter="all">All</button>${s.videoCategories.map((c) => `<button type="button" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
+      <button type="button" aria-pressed="true" data-filter="all">All</button>${s.videoCategories.filter((c) => featured.some((v) => v.category === c)).map((c) => `<button type="button" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
     </div>
   </div>
   <div class="hstrip vgrid" id="home-grid" tabindex="0" aria-label="Featured work, scrolls sideways">${featured.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
@@ -107,8 +110,8 @@ module.exports = {
   <div class="wrap collage-grid">
     <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
       <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
-    <div class="collage">
-      ${photo(ctx, 'academy-room', 'cl cl-a')}${photo(ctx, 'academy-editor', 'cl cl-b')}${photo(ctx, 'academy-pair', 'cl cl-c')}
+    <div class="collage wide">
+      ${photo(ctx, 'team-office', 'cl cl-a')}${photo(ctx, 'team-party', 'cl cl-b')}${photo(ctx, 'team-lounge', 'cl cl-c')}
     </div>
   </div>
 </section>
@@ -169,13 +172,15 @@ module.exports = {
     ${label('11 — Origin')}
     <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
     <blockquote class="manifesto reveal"><p>“Founded in ${esc(s.brand.founded)}. <em class="serif">Geography should never define ambition.”</em></p></blockquote>
-    <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume production company from one of India’s most unconventional addresses — and we’re proud of it.</p>
-    ${btn(ctx.url('about/'), 'Our story', 'ghost')}
+    <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume video production company in Siliguri, West Bengal — one of India’s most unconventional addresses — and we’re proud of it.</p>
+    <div class="btns">${btn(ctx.url('about/'), 'Our story', 'ghost')}${btn(ctx.url(SILIGURI_PATH), 'Our Siliguri agency', 'ghost')}</div>
   </div>
 </section>
 
 <!-- S13 FAQs -->
 ${ctx.faq([
+  { q: 'Is Blue Minch a video marketing agency in Siliguri?', a: `Yes. Blue Minch is based in ${esc(s.location.city)}, ${esc(s.location.region)}, and was founded in ${esc(s.brand.founded)}. We are an AI-enabled video marketing and production agency, making AI video ads, UGC, influencer campaigns, MicroDrama and podcast edits for brands in Siliguri, North Bengal and across India. <a href="${ctx.url(SILIGURI_PATH)}">More about our Siliguri agency</a>.` },
+  { q: 'Can businesses in Siliguri and North Bengal work with you?', a: `Yes. Share your brief through the <a href="${ctx.url('enquire/')}">enquiry form</a> and we’ll agree a free sample first. We produce in Bengali, Hindi and Nepali as well as English, so local campaigns don’t need a translation step.` },
   { q: 'What can Blue Minch produce?', a: 'AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing — executed in-house by a team of ' + ctx.figText('professionals') + ' full-time professionals.' },
   { q: 'How fast is your turnaround?', a: `Standard AI ads are built for ${ctx.fig('adTat')} delivery, UGC typically takes ${ctx.fig('ugcTat')}, and a standard MicroDrama turnaround is ${ctx.fig('dramaTat')}. Complex briefs, client approvals and creator availability affect timelines, so every schedule is agreed before production starts.` },
   { q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Request a free sample</a> with your brief and we’ll agree what the sample covers.` },
@@ -201,7 +206,7 @@ const ICONS = {
 const LANGCODE = { Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Hindi: 'hi', Bengali: 'bn', Punjabi: 'pa', Marwari: 'mwr', Nepali: 'ne', English: 'en' };
 module.exports.ICONS = ICONS;
 // Bento tile media: a real clip per service, framed on the face (object-position from the clip's focal point).
-const BT_VIDEO = { 0: 'sri-mandir-krishna', 1: 'kuku-commando', 2: 'sri-mandir-annadaan', 3: 'buddy-1', 4: 'hook-podcast-style', 5: 'master-ugc-2' };
+const BT_VIDEO = { 0: 'astrotalk-ai-ad', 1: 'mystical-boy', 2: 'sri-mandir-annadaan', 3: 'buddy-1', 4: 'podcast-edit-excerpt', 5: 'master-ugc-2' };
 function btArt(ctx, i) {
   const v = vById(ctx, BT_VIDEO[i]);
   return `<span class="bt-art bt-vid"><img style="${fp(v)}" src="${ctx.url(v.posterLg)}" alt="" loading="lazy" decoding="async" width="720" height="1280"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" aria-hidden="true"></video></span>`;

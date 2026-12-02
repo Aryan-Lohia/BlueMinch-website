@@ -72,13 +72,13 @@ function videoTile(ctx, v, cls = '') {
 // Hero media: a vertical clip (loop in place, tap = pop-up with sound), framed on the face.
 function heroVideo(ctx, id) {
   const v = vById(ctx, id);
-  return `<div class="hero-art hero-vid"><button class="hv" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="portrait" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
+  return `<div class="hero-art hero-vid"><button class="hv${v.orient === 'landscape' ? ' hv-land' : ''}" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="${v.orient === 'landscape' ? 'landscape' : 'portrait'}" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
   <img style="${fp(v)}" src="${ctx.url(v.posterLg)}" alt="" width="720" height="1280" fetchpriority="high" decoding="async"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.hero || v.loop))}" aria-hidden="true"></video>${playIcon}<span class="hv-cap mono">${esc(v.title)}</span></button></div>`;
 }
 
 // Phone-frame mockup with an autoplaying muted loop; tap opens the full reel.
 function phone(ctx, v, cls = '') {
-  return `<button class="phone ${cls}" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="portrait" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
+  return `<button class="phone${v.orient === 'landscape' ? ' phone-land' : ''} ${cls}" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg))}" data-orient="${v.orient === 'landscape' ? 'landscape' : 'portrait'}" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
   <span class="phone-screen"><img style="${fp(v)}" src="${ctx.url(v.poster)}" alt="" loading="lazy" decoding="async" width="360" height="640"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" aria-hidden="true"></video></span>
   <span class="phone-cap mono">${esc(v.title)}</span></button>`;
 }
@@ -150,19 +150,27 @@ function ctaBand(ctx, line, opts = {}) {
   </div></section>`;
 }
 
+// One formatted address string for the footer, Contact page and JSON-LD. City/region are confirmed; street + postcode appear once supplied.
+const addressLine = (site) => {
+  if (site.contact.address) return site.contact.address;
+  const l = site.location;
+  return [l.streetAddress, l.city, [l.region, l.postalCode].filter(Boolean).join(' '), l.countryName].filter(Boolean).join(', ');
+};
+const SILIGURI_PATH = 'video-marketing-agency-siliguri/';
+
 const waLink = (ctx) => {
   const w = ctx.site.whatsapp;
   return w && w.number ? `https://wa.me/${w.number}?text=${encodeURIComponent(w.message || '')}` : '';
 };
 
-const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroVideoId, heroPhoto, extra = '' }) => `
+const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroVideoId, heroPhoto, heroWide = false, extra = '' }) => `
 <section class="s-hero s-hero-inner L-hero-split tone-paper" aria-labelledby="h1">
   <div class="wrap hero-split"><div>
     ${label(kicker)}
     <h1 id="h1" class="h1 split">${title}</h1>
     ${sub ? `<p class="lead reveal">${sub}</p>` : ''}
     ${ctas ? `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(exploreHref || ctx.url('work/'), explore, 'ghost')}</div>` : ''}${extra}
-  </div>${heroPhoto ? `<div class="hero-art hero-photo">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroVideoId ? heroVideo(ctx, heroVideoId) : ''}</div>
+  </div>${heroPhoto ? `<div class="hero-art hero-photo${heroWide ? ' wide' : ''}">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroVideoId ? heroVideo(ctx, heroVideoId) : ''}</div>
 </section>
 ${reel === 'phones' ? '' : reel ? `<section class="s-reel L-bleed tone-image" aria-label="Showreel"><div class="wrap-wide">${showreel(ctx, reelTitle)}</div></section>` : ''}`;
 
@@ -174,6 +182,30 @@ const chip = (id, o = {}) => {
   return `<span class="chip-in chip-media" aria-hidden="true"><img src="{{root}}${esc(c.poster)}" alt="" width="420" height="200"${o.eager ? '' : ' loading="lazy"'} decoding="async">${vid}</span>`;
 };
 
+// Answer-first entity block (AEO): a self-contained definition plus a fact sheet, built only from verified figures.
+// The same sentence lives in content/site.json (seo.summary) so title, schema, llms.txt and page copy never drift apart.
+function answerBlock(ctx, o = {}) {
+  const s = ctx.site, l = s.location;
+  const rows = [
+    ['Based in', `${l.city}, ${l.region}, ${l.countryName}`],
+    ['Founded', ctx.figText('founded')],
+    ['Team', `${ctx.figText('professionals')} ${ctx.label('professionals')}, ${ctx.figText('workstations')} ${ctx.label('workstations')}`],
+    ['Services', s.seo.knowsAbout.slice(1, 7).join(', ')],
+    ['Languages', `${ctx.figText('languages')} production languages including Bengali, Hindi and Nepali`],
+    ['How to start', 'A free sample, then a quote per brief']
+  ];
+  return `<section class="s-answer L-answer tone-${o.tone || 'paper'}" aria-labelledby="ans-h">
+  <div class="wrap ans-grid">
+    <div>${label(o.kicker || 'The short answer')}<h2 id="ans-h" class="h2 reveal">${o.h || 'What is Blue Minch?'}</h2></div>
+    <div>
+      <p class="ans-lead reveal">${esc(s.seo.summary)}</p>
+      <dl class="specs ans-facts reveal">${rows.map(([k, v]) => `<dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${o.cta || ''}
+    </div>
+  </div>
+</section>`;
+}
+
 // Full-bleed photo band with an overlay line.
 function bleedPhoto(ctx, key, o = {}) {
   return `<section class="s-band L-bleed tone-image band-photo-wrap${o.cls ? ' ' + o.cls : ''}" aria-label="${esc(o.aria || 'Photo')}">
@@ -182,4 +214,4 @@ function bleedPhoto(ctx, key, o = {}) {
 </section>`;
 }
 
-module.exports = { bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
+module.exports = { answerBlock, addressLine, SILIGURI_PATH, bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
