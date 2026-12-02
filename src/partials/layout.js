@@ -1,6 +1,24 @@
 const { esc, btn, waLink, addressLine, SILIGURI_PATH } = require('../lib');
 const nav = require('./nav');
 
+// Home-page-only colour themes (see "Home page theme switch" in main.css). Blue stays constant; neutrals and the second accent change.
+const THEMES = [
+  { id: 'default', name: 'Default', sw: ['#F1F0EC', '#0A0A0A', '#FF4A1C'] },
+  { id: 'slate', name: 'Slate', sw: ['#EDF0F4', '#0F172A', '#D97706'] },
+  { id: 'sand', name: 'Sand', sw: ['#F4EFE6', '#1C1917', '#0F9D6B'] },
+  { id: 'gold', name: 'Gold', sw: ['#FBF4D6', '#1A1608', '#FFC21A'] }
+];
+const swatch = (t) => `<span class="ts-sw" aria-hidden="true" style="--a:${t.sw[0]};--b:${t.sw[1]};--c:${t.sw[2]}"></span>`;
+function themeSwitch() {
+  return `<li class="theme-sw" data-theme-sw>
+    <button class="ts-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ts-menu"><span class="ts-dot" aria-hidden="true"></span>Theme<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <ul class="ts-menu" id="ts-menu" aria-label="Home page theme" hidden>${THEMES.map((t) => `<li><button type="button" data-theme-set="${t.id}" aria-pressed="${t.id === 'default'}">${swatch(t)}<span>${t.name}</span></button></li>`).join('')}</ul>
+  </li>`;
+}
+function themeSwitchMobile() {
+  return `<div class="mm-theme" role="group" aria-label="Home page theme"><p class="label mono">Theme</p><div class="mm-theme-opts">${THEMES.map((t) => `<button type="button" data-theme-set="${t.id}" aria-pressed="${t.id === 'default'}">${swatch(t)}<span>${t.name}</span></button>`).join('')}</div></div>`;
+}
+
 function head(ctx, meta) {
   const s = ctx.site;
   const canonical = s.site.url.replace(/\/$/, '') + '/' + (meta.file === '404.html' ? '' : meta.path);
@@ -44,7 +62,8 @@ ${meta.noindex ? '' : `<link rel="alternate" hreflang="en-IN" href="${esc(canoni
 <link rel="preload" href="${ctx.asset('fonts/Inter-400-800.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${ctx.asset('css/fonts.css')}">
 <link rel="stylesheet" href="${ctx.asset('css/main.css')}">
-<style>:root{--blue:${s.design.accent};--pop:${s.design.pop}}</style>
+<style>:root{--blue:${s.design.accent};--pop:${s.design.pop}}</style>${meta.path === '' ? `
+<script>try{var t=localStorage.getItem('bm-home-theme');if(/^(slate|sand|gold)$/.test(t))document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>` : ''}
 ${ld}
 </head>`;
 }
@@ -56,7 +75,7 @@ function header(ctx, meta) {
   return `<a class="skip" href="#main">Skip to content</a>
 <div class="utility" role="navigation" aria-label="Secondary">
   <div class="wrap utility-in"><span class="mono ut-tc"><span class="rec"></span> ${esc(ctx.site.brand.core)}</span>
-  <ul>${nav.secondary.map((n) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}>${esc(n.name)}</a></li>`).join('')}</ul></div>
+  <ul>${nav.secondary.map((n) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}>${esc(n.name)}</a></li>`).join('')}${meta.path === '' ? themeSwitch() : ''}</ul></div>
 </div>
 <header class="site-header" data-header>
   <div class="wrap hdr">
@@ -77,6 +96,7 @@ function header(ctx, meta) {
     <p class="label mono"><span class="rec"></span>Solutions</p>
     <ul class="mm-sol">${nav.solutions.map((n, i) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}><span class="mono">0${i + 1}</span>${esc(n.short || n.name)}</a></li>`).join('')}</ul>
     <ul class="mm-main">${[...nav.primary, ...nav.secondary].map((n) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}>${esc(n.name)}</a></li>`).join('')}</ul>
+    ${meta.path === '' ? themeSwitchMobile() : ''}
     ${btn(ctx.url('enquire/'), 'Get a Free Sample')}
   </div>
 </div>`;

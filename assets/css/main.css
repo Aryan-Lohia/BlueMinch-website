@@ -883,3 +883,46 @@ address{font-style:normal}
 /* Landscape team photos: keep group shots uncropped */
 .hero-photo.wide img{aspect-ratio:3/2}
 .collage.wide .ph img,.collage.wide .cl-c img{aspect-ratio:3/2}
+
+/* ===== Home page theme switch =====
+   Only the home page renders the switch and sets html[data-theme]; every other page keeps the default palette.
+   Signal Blue is constant in all themes; neutrals and the second accent (--pop) change. */
+.utility .theme-sw{position:relative}
+.ts-btn{display:inline-flex;align-items:center;gap:.5em;background:none;border:1px solid var(--rule);border-radius:999px;padding:.18rem .7rem .18rem .5rem;font-size:.8rem;line-height:1.4;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.ts-btn:hover,.theme-sw.open .ts-btn{color:var(--ink);border-color:var(--ink)}
+.ts-btn svg{width:9px;height:9px;transition:transform .2s}
+.theme-sw.open .ts-btn svg{transform:rotate(180deg)}
+.ts-dot{width:.85em;height:.85em;border-radius:50%;background:conic-gradient(var(--blue) 0 33%,var(--pop) 0 66%,var(--ink) 0)}
+.utility .ts-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:block;min-width:190px;margin:0;padding:.4rem;background:var(--paper);border:1px solid var(--ink);border-radius:10px;box-shadow:0 24px 40px -24px rgba(10,10,10,.45)}
+.utility .ts-menu[hidden]{display:none}
+.utility .ts-menu li{display:block}
+.ts-menu button,.mm-theme-opts button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:.5rem .6rem;font-size:.85rem;color:var(--ink);cursor:pointer}
+.ts-menu button:hover{background:var(--soft)}
+.ts-menu button[aria-pressed=true]{font-weight:700}
+.ts-menu button[aria-pressed=true]::after,.mm-theme-opts button[aria-pressed=true]::after{content:"";margin-left:auto;width:.5em;height:.9em;border:solid var(--blue-ink);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.ts-sw{flex:none;width:46px;height:16px;border-radius:999px;border:1px solid var(--rule);background:linear-gradient(90deg,var(--a) 0 25%,var(--b) 25% 50%,var(--blue) 50% 75%,var(--c) 75%)}
+.mm-theme{margin:0 0 1.5rem}
+.mm-theme-opts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.mm-theme-opts button{border:1px solid var(--rule);min-height:44px}
+.mm-theme-opts button[aria-pressed=true]{border-color:var(--ink)}
+
+html[data-theme="slate"]{--bg:#EDF0F4;--paper:#F7F9FB;--ink:#0F172A;--ink-2:#1E293B;--muted:#475569;--soft:#DDE3EA;--rule:rgba(15,23,42,.16);--pop:#D97706;--pop-deep:#B45309;--dark:#0F172A}
+html[data-theme="sand"]{--bg:#F4EFE6;--paper:#FBF8F2;--ink:#1C1917;--ink-2:#3A332D;--muted:#5E564E;--soft:#E6DFD2;--rule:rgba(28,25,23,.16);--pop:#0F9D6B;--pop-deep:#0B7A55;--dark:#1C1917}
+html[data-theme="gold"]{--bg:#FBF4D6;--paper:#FFFBEA;--ink:#1A1608;--ink-2:#332C12;--muted:#5C5430;--soft:#F0E7BE;--rule:rgba(26,22,8,.16);--pop:#F2B705;--pop-deep:#FFC21A;--dark:#1A1608}
+/* Gold: yellow is too light for white text, so the yellow Academy block and tile use dark text. */
+html[data-theme="gold"] .tone-pop{--ink:#0A0A0A;--ink-2:#0A0A0A;--muted:#3B2F00;--rule:rgba(10,10,10,.28);--blue-ink:#0A0A0A;color:#0A0A0A}
+html[data-theme="gold"] .tone-pop a:not(.btn){color:#0A0A0A}
+html[data-theme="gold"] .tone-pop .label .rec,html[data-theme="gold"] .tone-pop .tl-dot{background:#0A0A0A}
+html[data-theme="gold"] .tone-pop .btn-primary,html[data-theme="gold"] .tone-pop .btn-dark{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+html[data-theme="gold"] .tone-pop .btn-primary:hover,html[data-theme="gold"] .tone-pop .btn-dark:hover{background:transparent;color:#0A0A0A;border-color:#0A0A0A}
+html[data-theme="gold"] .tone-pop .btn-ghost{background:transparent;color:#0A0A0A;border-color:#0A0A0A}
+html[data-theme="gold"] .tone-pop .btn-ghost:hover{background:#0A0A0A;color:#fff}
+html[data-theme="gold"] .tone-pop .icons svg,html[data-theme="gold"] .tone-pop .asym-num,html[data-theme="gold"] .tone-pop .fig,html[data-theme="gold"] .tone-pop .unit{color:#0A0A0A}
+html[data-theme="gold"] .tone-pop :focus-visible{outline-color:#0A0A0A}
+html[data-theme="gold"] .bt-6 a,html[data-theme="gold"] .tile-3{color:#0A0A0A}
+html[data-theme="gold"] .bt-6 .bt-d,html[data-theme="gold"] .bt-6 .bt-n,html[data-theme="gold"] .bt-6 .bt-go,html[data-theme="gold"] .bt-6 .bt-name{color:#0A0A0A}
+html[data-theme] .tone-white{background:var(--paper)}
+html[data-theme] .tone-ink,html[data-theme] .bt-2 a,html[data-theme] .col-card.col-1{background:var(--dark)}
+html[data-theme] .bt-2 a{border-color:var(--dark)}
+html[data-theme] .tone-pop{background:var(--pop-deep);--soft:var(--pop)}
+html[data-theme] .statsimg-bg::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 92%,transparent) 15%,color-mix(in srgb,var(--dark) 40%,transparent))}

@@ -18,6 +18,32 @@
     li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
   });
 
+  /* ---------- Home page theme switch (home only; the choice is remembered) ---------- */
+  var themeBtns = $$('[data-theme-set]');
+  if (themeBtns.length) {
+    var KEY = 'bm-home-theme', NAMES = { slate: 1, sand: 1, gold: 1 };
+    var cur = html.getAttribute('data-theme');
+    var applyTheme = function (t, save) {
+      if (NAMES[t]) html.setAttribute('data-theme', t); else { t = 'default'; html.removeAttribute('data-theme'); }
+      themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
+      if (save) { try { if (t === 'default') localStorage.removeItem(KEY); else localStorage.setItem(KEY, t); } catch (e) {} }
+    };
+    applyTheme(NAMES[cur] ? cur : 'default', false);
+    themeBtns.forEach(function (b) {
+      b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-set'), true); setOpen(false); });
+    });
+    var tsw = $('[data-theme-sw]'), tbtn = tsw && $('.ts-btn', tsw), tmenu = tsw && $('.ts-menu', tsw);
+    var setOpen = function (o) {
+      if (!tsw) return;
+      tmenu.hidden = !o; tbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); tsw.classList.toggle('open', o);
+    };
+    if (tsw) {
+      tbtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(tmenu.hidden); });
+      d.addEventListener('click', function (e) { if (!tsw.contains(e.target)) setOpen(false); });
+      tsw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); tbtn.focus(); } });
+    }
+  }
+
   /* ---------- Full-screen mobile menu ---------- */
   var burger = $('[data-burger]'), menu = $('#mmenu');
   if (burger && menu) {
