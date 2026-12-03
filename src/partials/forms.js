@@ -1,4 +1,4 @@
-// Form partials. Each form posts JSON to the endpoint configured in content/site.json > forms.<id>.endpoint.
+// Form partials. A valid submit opens WhatsApp (content/site.json > forms.whatsapp) with the entered details. An endpoint, when set, also receives a JSON POST.
 const { esc } = require('../lib');
 
 const f = {

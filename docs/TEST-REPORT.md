@@ -1,6 +1,6 @@
 # QA report
 
-Generated 2026-12-02T19:27:26.483Z by `npm test` (Playwright 1.65.1).
+Generated 2026-12-03T05:38:30.577Z by `npm test` (Playwright 1.65.1).
 
 **Result: PASS** — 19 pages × 3 viewports (1440 / 390 / 360), 24 internal links, 33 interaction checks.
 
@@ -40,19 +40,19 @@ Generated 2026-12-02T19:27:26.483Z by `npm test` (Playwright 1.65.1).
 | Video tile opens the modal player (lazy src), full-screen control, Escape closes | pass |
 | [enquiry] empty submit is blocked with inline errors | pass |
 | [enquiry] invalid email is rejected | pass |
-| [enquiry] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [enquiry] valid submit opens WhatsApp with the entered details and sends no POST | pass |
 | [enquiry] valid submit posts JSON to a configured endpoint | pass |
 | [contact] empty submit is blocked with inline errors | pass |
 | [contact] invalid email is rejected | pass |
-| [contact] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [contact] valid submit opens WhatsApp with the entered details and sends no POST | pass |
 | [contact] valid submit posts JSON to a configured endpoint | pass |
 | [academy] empty submit is blocked with inline errors | pass |
 | [academy] invalid email is rejected | pass |
-| [academy] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [academy] valid submit opens WhatsApp with the entered details and sends no POST | pass |
 | [academy] valid submit posts JSON to a configured endpoint | pass |
 | [careers] empty submit is blocked with inline errors | pass |
 | [careers] invalid email is rejected | pass |
-| [careers] valid submit with no endpoint shows "not connected" and sends nothing | pass |
+| [careers] valid submit opens WhatsApp with the entered details and sends no POST | pass |
 | [careers] valid submit posts JSON to a configured endpoint | pass |
 | Enquiry ?type=brief preselects brief and reveals the assets field | pass |
 | video pop-up: opens in page with controls and sound path, no link to the mp4 | pass |

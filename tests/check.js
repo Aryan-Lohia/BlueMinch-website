@@ -231,17 +231,30 @@ async function settle(page) {
         el.value = el.type === 'email' ? 'qa@example.com' : el.type === 'url' ? 'https://example.com/brief' : el.type === 'tel' ? '+00 0000 000000' : el.tagName === 'TEXTAREA' ? 'Automated QA test message — please ignore this submission.' : 'QA Tester';
       });
     }, f);
-    await it(`[${id}] valid submit with no endpoint shows "not connected" and sends nothing`, async () => {
+    await it(`[${id}] valid submit opens WhatsApp with the entered details and sends no POST`, async () => {
       let sent = false; page.on('request', (r) => { if (r.method() === 'POST') sent = true; });
+      await page.evaluate(() => {
+        window.__wa = []; const orig = window.open.bind(window);
+        window.open = (u, target) => { window.__wa.push(String(u)); return orig(u, target); };
+      });
+      const popupP = page.waitForEvent('popup', { timeout: 5000 }).catch(() => null);
       await page.click(`${f} button[type=submit]`);
+      const opened = await page.evaluate(() => (window.__wa && window.__wa[0]) || '');
+      assert(/wa\.me\/916294804277\?text=/.test(opened), opened.slice(0, 180));
+      const text = new URL(opened).searchParams.get('text') || '';
+      assert(/qa@example.com/.test(text), 'email missing: ' + text.slice(0, 240));
+      assert(/QA Tester/.test(text), 'name missing');
       const s = await page.textContent(`${f} .form-status`);
-      assert(/couldn.t send/i.test(s), 'status: ' + s); assert(!sent, 'a POST was sent');
+      assert(/WhatsApp/i.test(s), 'status: ' + s); assert(!sent, 'a POST was sent');
+      const popup = await popupP; if (popup) await popup.close();
     });
     await it(`[${id}] valid submit posts JSON to a configured endpoint`, async () => {
       let body = null;
       await page.route('https://formspree.test/**', (r) => { body = r.request().postDataJSON(); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
       await page.evaluate((fid) => { window.BM.forms[fid].endpoint = 'https://formspree.test/f/qa'; }, id);
+      const popupP = page.waitForEvent('popup');
       await page.click(`${f} button[type=submit]`);
+      await (await popupP).close();
       await page.waitForFunction((sel) => /Received/.test(document.querySelector(sel + ' .form-status').textContent), f);
       assert(body && body._form === id && body.email === 'qa@example.com', 'bad payload');
       rec.payloadKeys = Object.keys(body).length;

@@ -83,8 +83,7 @@ tests/check.js           ← Playwright QA
 - **Photos** (`photos.*`): real Blue Minch photography only. `src` is a base path; the build expects `-480/-960/-1600` `.avif` + `.webp` and a `-960.jpg` fallback (`assets/media/p/`).
 - **Contacts** (`contact`, `social`): empty fields show as *pending* in the footer and on the contact page. Nothing is invented.
 - **WhatsApp** (`whatsapp.number`): empty hides every WhatsApp CTA. Set it (e.g. `91XXXXXXXXXX`) to add the footer link, the contact CTA and a floating button.
-- **Forms** (`forms.<id>.endpoint`): a Formspree-style endpoint (POST JSON, `Accept: application/json`) for `enquiry`, `contact`, `academy` and `careers`.
-  - With no endpoint, a form validates but states that it is not connected and sends nothing.
+- **Forms**: a valid submit opens WhatsApp (`forms.whatsapp`, international number without `+`) with the entered details as the message. `forms.<id>.endpoint`, when set, also receives a JSON POST.
 - **Closing line** (`closingLine`): the homepage's final headline. PRD §4.2 requires reconfirming it before publication.
 - **Design** (`design.accent`, `design.pop`): Signal Blue comes from the logo. Hot Signal Orange is the secondary pop and is **pending approval**.
 

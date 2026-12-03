@@ -94,7 +94,8 @@
     }
   ],
   "forms": {
-    "_note": "Formspree-style endpoints (POST, JSON, Accept: application/json). Empty endpoint = form validates but shows a 'not connected yet' notice and sends nothing.",
+    "_note": "A valid submit opens WhatsApp to `whatsapp` (international, no +) with the entered details as the pre-filled message. If an endpoint is also set, the same details are POSTed as JSON.",
+    "whatsapp": "916294804277",
     "enquiry": {
       "endpoint": ""
     },
