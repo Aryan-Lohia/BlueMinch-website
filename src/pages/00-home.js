@@ -167,7 +167,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 </section>
 
 <!-- S12 Company origin — photo background, text over the bridge -->
-<section class="s-origin origin-photo L-quote" aria-labelledby="or-h">
+<section class="s-origin origin-photo L-quote tone-image" aria-labelledby="or-h">
   <div class="origin-media" aria-hidden="true"><img src="${ctx.url('assets/media/p/origin-bridge.jpg')}" alt="" width="1024" height="682"></div>
   <div class="wrap quote-wrap origin-copy">
     ${label('11 — Origin')}

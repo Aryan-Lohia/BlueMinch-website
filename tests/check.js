@@ -77,10 +77,12 @@ async function settle(page) {
     for (const [vp, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844], ['small', 360, 740]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: vp === 'desktop' ? 1 : 2 });
       const page = await ctx.newPage();
-      page.on('console', (m) => m.type() === 'error' && row.errors.push(`[${vp}] console: ${m.text()}`));
+      const embedHost = (url) => /instagram\.com|cdninstagram\.com|fbcdn\.net|youtube\.com|youtube-nocookie\.com|youtu\.be|ytimg\.com|googlevideo\.com/.test(url || '');
+      page.on('console', (m) => { if (m.type() !== 'error') return; const where = (m.location() && m.location().url) || ''; const text = m.text(); if (embedHost(where) || embedHost(text) || /Permissions policy violation/.test(text)) return; row.errors.push(`[${vp}] console: ${text}`); });
       page.on('pageerror', (e) => row.errors.push(`[${vp}] pageerror: ${e.message}`));
-      page.on('response', (r) => { if (r.status() >= 400 && !(p === '404.html' && r.url().endsWith('404.html'))) row.errors.push(`[${vp}] ${r.status()} ${r.url()}`); });
-      const resp = await page.goto(BASE + p, { waitUntil: 'networkidle' });
+      page.on('response', (r) => { if (r.status() >= 400 && !embedHost(r.url()) && !(p === '404.html' && r.url().endsWith('404.html'))) row.errors.push(`[${vp}] ${r.status()} ${r.url()}`); });
+      // Embedded YouTube and Instagram players keep connections open, so networkidle never arrives.
+      const resp = await page.goto(BASE + p, { waitUntil: 'load' });
       row.status = resp.status();
       await settle(page);
       const ov = await page.evaluate(() => {
