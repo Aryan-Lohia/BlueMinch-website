@@ -111,7 +111,7 @@ function footer(ctx) {
       <nav aria-label="Solutions"><h2 class="foot-h mono">Solutions</h2><ul>${nav.solutions.map((n) => `<li><a href="${ctx.url(n.path)}">${esc(n.short || n.name)}</a></li>`).join('')}</ul></nav>
       <nav aria-label="Company"><h2 class="foot-h mono">Company</h2><ul>${nav.company.map((n) => `<li><a href="${ctx.url(n.path)}">${esc(n.name)}</a></li>`).join('')}</ul></nav>
     </div>
-    <div class="foot-base mono"><span>© ${new Date().getFullYear()} ${esc(s.brand.legalName || s.brand.name)}. All rights reserved.</span>
+    <div class="foot-base mono"><span>© 2024 ${esc(s.brand.legalName || s.brand.name)}. All rights reserved.</span>
       <span><a href="${ctx.url('privacy-policy/')}">Privacy</a> · <a href="${ctx.url('terms-and-conditions/')}">Terms</a></span></div>
   </div>
 </footer>
