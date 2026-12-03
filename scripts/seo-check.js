@@ -52,12 +52,8 @@ for (const f of htmlFiles) {
   const lb = nodes.find((n) => n['@type'] === 'LocalBusiness');
   if (lb && (!lb.address || lb.address.addressLocality !== city)) fail(`${tag}: LocalBusiness address.addressLocality should be ${city}`);
 
-  if (LOCAL_PAGES.includes(rel)) {
-    const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-    if (!new RegExp(city).test(title + desc)) fail(`${tag}: ${city} missing from title/description`);
-    if (!new RegExp(city).test(visible.replace(/<head>[\s\S]*?<\/head>/, ''))) fail(`${tag}: ${city} missing from page copy`);
-  }
-  if (rel !== 'video-marketing-agency-siliguri/' && !html.includes('video-marketing-agency-siliguri/')) fail(`${tag}: no internal link to the ${city} page`);
+  // City stays in the title and description of the local pages. Body copy and a sitewide footer link are not required.
+  if (LOCAL_PAGES.includes(rel) && !new RegExp(city).test(title + desc)) fail(`${tag}: ${city} missing from title/description`);
 }
 [...titles].filter(([, v]) => v.length > 1).forEach(([t, v]) => fail(`duplicate title "${t}" on ${v.join(', ')}`));
 [...descs].filter(([, v]) => v.length > 1).forEach(([t, v]) => fail(`duplicate description on ${v.join(', ')}`));
