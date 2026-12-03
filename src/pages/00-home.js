@@ -1,5 +1,5 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel, answerBlock, SILIGURI_PATH } = require('../lib');
+const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH } = require('../lib');
 const nav = require('../partials/nav');
 
 module.exports = {
@@ -26,7 +26,7 @@ module.exports = {
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-top mono reveal"><span>Blue Minch® / Video marketing agency, ${esc(s.location.city)}</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
-    <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('master-ugc', { eager: true })} of them.</h1>
+    <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('buddy-1', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
       <div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('work/'), 'Watch Our Work', 'ghost')}</div>
@@ -111,7 +111,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
     <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
       <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
     <div class="collage wide">
-      ${photo(ctx, 'team-office', 'cl cl-a')}${photo(ctx, 'team-party', 'cl cl-b')}${photo(ctx, 'team-lounge', 'cl cl-c')}
+      ${photo(ctx, 'army-1', 'cl cl-a')}${photo(ctx, 'army-2', 'cl cl-b')}${photo(ctx, 'army-3', 'cl cl-c')}
     </div>
   </div>
 </section>
@@ -119,7 +119,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <!-- S08 Academy — L-split / orange -->
 <section class="s-academy L-split tone-pop" aria-labelledby="ac-h">
   <div class="wrap split-5050">
-    <div class="split-media split-photo">${pic(ctx, 'academy-door', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
+    <div class="split-media split-photo">${slideshow(ctx, ACADEMY_SLIDES, { aria: 'Photos from Blue Minch Academy' })}</div>
     <div class="ac-body">
       ${label('07 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, we build.</h2>
       <p class="lead">“Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.”</p>
@@ -166,12 +166,13 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
   </div>
 </section>
 
-<!-- S12 Company origin — L-quote / white -->
-<section class="s-origin L-quote tone-white" aria-labelledby="or-h">
-  <div class="wrap quote-wrap">
+<!-- S12 Company origin — photo background, text over the bridge -->
+<section class="s-origin origin-photo L-quote" aria-labelledby="or-h">
+  <div class="origin-media" aria-hidden="true"><img src="${ctx.url('assets/media/p/origin-bridge.jpg')}" alt="" width="1024" height="682"></div>
+  <div class="wrap quote-wrap origin-copy">
     ${label('11 — Origin')}
     <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
-    <blockquote class="manifesto reveal"><p>“Founded in ${esc(s.brand.founded)}. <em class="serif">Geography should never define ambition.”</em></p></blockquote>
+    <blockquote class="manifesto reveal"><p><span class="origin-founded">Founded in ${esc(s.brand.founded)}.</span> <em class="serif">“Geography should never define ambition.”</em></p></blockquote>
     <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume video production company in Siliguri, West Bengal — one of India’s most unconventional addresses — and we’re proud of it.</p>
     <div class="btns">${btn(ctx.url('about/'), 'Our story', 'ghost')}${btn(ctx.url(SILIGURI_PATH), 'Our Siliguri agency', 'ghost')}</div>
   </div>
@@ -206,9 +207,11 @@ const ICONS = {
 const LANGCODE = { Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Malayalam: 'ml', Hindi: 'hi', Bengali: 'bn', Punjabi: 'pa', Marwari: 'mwr', Nepali: 'ne', English: 'en' };
 module.exports.ICONS = ICONS;
 // Bento tile media: a real clip per service, framed on the face (object-position from the clip's focal point).
-const BT_VIDEO = { 0: 'astrotalk-ai-ad', 1: 'mystical-boy', 2: 'sri-mandir-annadaan', 3: 'buddy-1', 4: 'podcast-edit-excerpt', 5: 'master-ugc-2' };
+// Tiles 2 (White-Label, Instagram) and 4 (Podcast, YouTube) use clips listed under `bento` in content/site.json.
+// Every tile is a muted loop that starts when scrolled into view and keeps running until it leaves the screen.
+const BT_VIDEO = { 0: 'astrotalk-ai-ad', 1: 'mystical-boy', 3: 'ugc-buddy-1', 5: 'inf-reel-3' };
 function btArt(ctx, i) {
-  const v = vById(ctx, BT_VIDEO[i]);
+  const v = (ctx.site.bento && ctx.site.bento[i]) || vById(ctx, BT_VIDEO[i]);
   return `<span class="bt-art bt-vid"><img style="${fp(v)}" src="${ctx.url(v.posterLg)}" alt="" loading="lazy" decoding="async" width="720" height="1280"><video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" aria-hidden="true"></video></span>`;
 }
 module.exports.btArt = btArt;

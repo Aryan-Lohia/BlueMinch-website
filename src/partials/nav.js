@@ -16,6 +16,7 @@ module.exports = {
   secondary: [
     { name: 'Academy', path: 'academy/' },
     { name: 'Careers', path: 'careers/' },
+    { name: 'Podcasts', path: 'podcasts/' },
     { name: 'Contact Us', path: 'contact/' }
   ],
   company: [

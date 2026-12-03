@@ -1,13 +1,14 @@
 // Our Work, About, Infrastructure, Academy, Careers — spec missing from the truncated PRD; built from PRD positioning,
 // §5 figure mappings and the client's previous site (inferred spec, needs PRD confirmation).
-const { esc, label, btn, videoTile, photo, pic, photoStrip, bleedVideo, phoneRow, timeline, ctaBand, pageHero, chip, heroVideo } = require('../lib');
+const { esc, label, btn, videoTile, photo, pic, photoStrip, bleedVideo, phoneRow, timeline, ctaBand, pageHero, chip, heroVideo, slideshow, ACADEMY_SLIDES } = require('../lib');
+const rotate = (list, first) => { const i = Math.max(0, list.indexOf(first)); return list.slice(i).concat(list.slice(0, i)); };
 const forms = require('../partials/forms');
 const { ICONS } = require('./00-home');
 
 
 // Shared section builders (layout + tone are set per call so each page can alternate).
 const academySplit = (ctx, k, h, p, tone, rev = false, ph = 'academy-door') => `<section class="s-academy L-split tone-${tone}"><div class="wrap split-5050${rev ? ' rev' : ''}">
-  <div class="split-media split-photo">${pic(ctx, ph, { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
+  <div class="split-media split-photo">${slideshow(ctx, rotate(ACADEMY_SLIDES, ph), { aria: 'Photos from Blue Minch Academy' })}</div>
   <div class="ac-body">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="lead">${p}</p>${btn(ctx.url('academy/'), 'Blue Minch Academy', tone === 'paper' || tone === 'white' ? 'ghost' : 'dark')}</div></div></section>`;
 const collage = (ctx, k, h, q, keys, tone, wide = false) => `<section class="s-army L-collage tone-${tone}"><div class="wrap collage-grid">
   <div class="collage-text">${label(k)}<h2 class="h2 reveal">${h}</h2><p class="quote-serif reveal">${q}</p></div>

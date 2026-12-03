@@ -10,13 +10,12 @@ const pricing = { q: 'How does pricing work?', a: 'We quote per brief, based on 
 
 const pages = [
   servicePage({
-    name: 'AI Video Ads', heroVideoId: 'avatar-travel', path: 'solutions/ai-video-ads/', category: 'AI Ads', subFilters: true,
-    phones: ['astrotalk-ai-ad', 'dashverse-ai-ad', 'frnd-ai-ugc', 'master-3d-mascot', 'superup', 'learnup-ugc'], phonesH: 'Scroll-stopping. <em class="serif">At volume.</em>',
-    bleed: { src: 'assets/media/v/sri-mandir-avatar-band.mp4', srcSm: 'assets/media/v/sri-mandir-avatar-band-sm.mp4', poster: 'assets/media/v/sri-mandir-avatar-1280.webp', open: 'sri-mandir-avatar', kicker: 'Avatar Ads / 16:9', line: 'Vertical for the feed.<br>Widescreen when you need it.', aria: 'Widescreen avatar ad' },
+    name: 'AI Video Ads', heroVideoId: 'avatar-travel', path: 'solutions/ai-video-ads/', category: 'AI Ads', only: 'svc', subFilters: true,
+    phones: ['learnup-ugc', 'voxy-avatar-ad', 'uni-gold-ad', 'superup'], phonesH: 'Scroll-stopping. <em class="serif">At volume.</em>',
     spec: 'prd-partial',
     title: 'AI Video Ads Agency in Siliguri',
     description: 'AI video ads agency in Siliguri: high-volume AI UGC, avatar ads and creative variations for brands that never stop testing. Send the script, start the clock.',
-    hero: `Make more ads. ${chip('sri-mandir-annadaan', { eager: true })} Find more winners.`,
+    hero: `Make more ads. ${chip('learnup-ugc', { eager: true })} Find more winners.`,
     sub: '“High-volume AI video ad production built for brands that never stop testing. Send us your scripts, references and requirements. We’ll turn them into production-ready creatives at speed.”',
     explore: 'Explore Our Work',
     portfolioH: 'Yes, that’s AI. Look again.',
@@ -24,7 +23,7 @@ const pages = [
     caps: ['AI UGC', 'AI Avatar Ads', 'Product Demonstrations', 'AI Storytelling', 'Multiple Creative Variations', 'Multilingual Video Ads', 'Editing and Final Delivery'],
     capsNote: 'We prefer client-provided scripts and storyboards. We can support additional creative requirements — but what we sell is execution.',
     stats: ['adTat', 'aiMinutes', 'languages'],
-    statement: `Everyone has AI. ${chip('master-ugc')} Not everyone has an army.`,
+    statement: `Everyone has AI. ${chip('speakx-news')} Not everyone has an army.`,
     statementSub: 'More creatives. Less waiting. AI is the tool — execution is the advantage.',
     processH: 'Give us a script. Start the clock.',
     process: [{ t: 'Send your script', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Unleash the army', d: 'The right team on your volume.' }, { t: 'Perfect every frame', d: 'Human quality checks on every creative.' }, { t: 'Delivered ready to launch', d: 'In the formats and languages you need.' }],
@@ -36,8 +35,8 @@ const pages = [
     cta: 'Give us a script. Start the clock.'
   }),
   servicePage({
-    name: 'AI MicroDrama', heroVideoId: 'kuku-chadravhan', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama',
-    phones: ['kuku-chadravhan', 'beast-tamer', 'kuku-commando', 'bullet-talking-head'], phonesH: 'Series, <em class="serif">not scenes.</em>', spec: 'inferred',
+    name: 'AI MicroDrama', heroVideoId: 'kuku-chadravhan', alt: true, path: 'solutions/ai-microdrama/', category: 'MicroDrama', only: 'md',
+    phones: ['mystical-boy', 'princess-ebony', 'kuku-chadravhan', 'beast-tamer', 'dashverse-ai-ad'], phonesH: 'Series, <em class="serif">not scenes.</em>', spec: 'inferred',
     title: 'AI MicroDrama — Episodic AI series production',
     description: 'AI MicroDrama production at breakneck speed: entire episodic series with consistent characters and worlds, from your script.',
     hero: `Fiction. ${chip('kuku-nonlinear', { eager: true })} Without limits.`,
@@ -57,8 +56,15 @@ const pages = [
     cta: 'Give us a story. We’ll give it a world.'
   }),
   servicePage({
-    name: 'White-Label Video Production', heroVideoId: 'superup',
-    phones: ['sri-mandir-annadaan', '3d-ad-kitchen', '3d-story', 'learnup-ugc', 'master-ai-ugc-2'], phonesH: 'Finished films. <em class="serif">Ready for your label.</em>', path: 'solutions/white-label-video-production/', spec: 'inferred',
+    name: 'White-Label Video Production', path: 'solutions/white-label-video-production/', spec: 'inferred',
+    instagram: [
+      { id: 'DgJGi4jBnF8', title: 'If I could talk to my younger self', series: 'Instagram' },
+      { id: 'Df0VMK4hTW1', title: 'MOVA Globes on the court', series: 'Instagram' },
+      { id: 'DfBNMU2PZ-m', title: 'World Series energy for MOVA Globes', series: 'Instagram' },
+      { id: 'DfGU6UMspYQ', title: 'A championship moment for MOVA', series: 'Instagram' },
+      { id: 'DfSBx4aSLWL', title: 'Tova Store on camera', series: 'Instagram' },
+      { id: 'DfYYLxjNf0r', title: 'Tova Store at the W Montreal', series: 'Instagram' }
+    ],
     title: 'White-Label Video Production for agencies',
     description: 'White-label video production for agencies and studios in Siliguri, North Bengal and across India: deliver under your brand and scale without growing payroll.',
     hero: `Your brand. ${chip('academy-row', { eager: true })} Our army.`,
@@ -79,8 +85,8 @@ const pages = [
     cta: 'Go win bigger clients.'
   }),
   servicePage({
-    name: 'UGC Content', heroVideoId: 'sampurna-store-opening', alt: true, path: 'solutions/ugc-content/', category: 'UGC', alsoSub: ['AI UGC'],
-    phones: ['sampurna-store-opening', 'sampurna-store-teaser', 'sampurna-location-clue', 'buddy-1', 'master-ugc'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
+    name: 'UGC Content', heroVideoId: 'ugc-buddy-1', alt: true, path: 'solutions/ugc-content/', category: 'UGC', only: 'ugc',
+    phones: ['ugc-buddy-1', 'ugc-buddy-2', 'ugc-speakx-1', 'ugc-speakx-2', 'ugc-bmvx868', 'ugc-bmvx1195', 'ugc-bmvx1295', 'ugc-bmvx1297'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
     title: 'UGC Content Agency in Siliguri',
     description: 'UGC video production from Siliguri: real and AI creators, ten languages including Bengali, Hindi and Nepali, and content that looks organic and scales.',
     hero: `Looks organic. ${chip('speakx-ugc', { eager: true })} Built to scale.`,
@@ -100,13 +106,22 @@ const pages = [
     cta: 'Your feed needs feeding. We’ve got the content.'
   }),
   servicePage({
-    name: 'Podcast Editing', heroVideoId: 'podcast-jishan', category: 'Podcasts',
-    phones: ['podcast-edit-excerpt', 'podcast-jamie', 'podcast-stefanie', 'podcast-john'], phonesH: 'Talking heads, <em class="serif">made watchable.</em>', path: 'solutions/podcast-editing/', spec: 'inferred',
+    name: 'Podcast Editing', category: 'Podcasts', path: 'solutions/podcast-editing/', spec: 'inferred',
+    youtube: [
+      { id: 'j9v8gYWT6nU', title: 'How Gopal Snacks Conquered India\'s Namkeen Market', series: 'The Founder\'s Dream' },
+      { id: 'WHk0IYg5kO4', title: 'Can Any Coaching Institute Guarantee 100% Selection?', series: 'The Founder\'s Dream' },
+      { id: '5ZrVe87V44E', title: 'Why Developed Countries Get Better Medicines', series: 'The Founder\'s Dream' },
+      { id: 'QmU8PVnjfgo', title: 'Struggling With Multiple Loans and EMIs', series: 'The Founder\'s Dream' },
+      { id: 'BynGGKGmHHY', title: 'The Real Formula for Building a Successful Business', series: 'The Founder\'s Dream' },
+      { id: 'G-CptOt2J9o', title: 'How to Make Customers Buy', series: 'The Founder\'s Dream' },
+      { id: '8IsX4lC3scY', title: 'Beyond Medical Degrees', series: 'The Founder\'s Dream' },
+      { id: '_bU1FPNNWJo', title: 'Buying a Flat in Delhi NCR', series: 'The Founder\'s Dream' }
+    ],
     title: 'Podcast Editing — Episodes and short-form cuts',
     description: 'Podcast post-production: full episodes, multi-camera edits, audio clean-up and short-form clips from every recording.',
     hero: `You do the talking. ${chip('bullet-talking-head', { eager: true })} We make it worth watching.`,
     sub: 'From raw conversations to polished episodes and scroll-stopping short-form content.',
-    portfolioH: 'Good conversations. Great execution.',
+    portfolioH: '<span class="nw">Good conversations.</span><br><span class="nw">Great execution.</span>',
     capsH: 'One conversation. Endless content.',
     caps: ['Full-length episode editing', 'Multi-camera editing', 'Audio post-production', 'Short-form repurposing', 'Captions and graphics', 'Trailers'],
     stats: [],
@@ -121,11 +136,11 @@ const pages = [
     cta: 'Keep talking. We’ll keep creating.'
   }),
   servicePage({
-    name: 'Influencer Marketing', heroVideoId: 'buddy-2',
-    phones: ['master-ugc', 'speakx-ugc', 'master-ugc-2', 'buddy-1'], phonesH: 'Creator-led. <em class="serif">Real faces.</em>', alt: true, path: 'solutions/influencer-marketing/', spec: 'inferred',
+    name: 'Influencer Marketing', heroVideoId: 'inf-reel-1',
+    phones: ['inf-reel-1', 'inf-reel-2', 'inf-reel-3'], phonesH: '<span class="nw">Creator-led. <em class="serif">Real faces.</em></span>', alt: true, path: 'solutions/influencer-marketing/', spec: 'inferred',
     title: 'Influencer Marketing Agency in Siliguri',
     description: 'Influencer marketing from Siliguri: creator discovery, outreach, creative alignment and campaign execution across a 100+ influencer network. Relevance over reach.',
-    hero: `Less celebrity. ${chip('master-ugc', { eager: true })} More relevance.`,
+    hero: `Less celebrity. ${chip('buddy-1', { eager: true })} More relevance.`,
     sub: 'The right creators. The right audience. The right execution.',
     intro: { k: '01 — Approach', h: 'Smaller followings. Meaningful connections.', p: 'We match brands with creators whose audiences actually fit — relevance over vanity metrics.' },
     capsH: 'You set the goal. We handle the moving parts.',
@@ -133,6 +148,7 @@ const pages = [
     stats: ['influencers'],
     statement: `Find your people. ${chip('speakx-ugc')} We’ll handle the rest.`,
     processH: 'From brief to buzz.',
+    processStack: true,
     process: [{ t: 'Understand your brand', d: 'Goals and audience.' }, { t: 'Find the right creators', d: 'From our network.' }, { t: 'Coordinate the campaign', d: 'Briefs, timelines, reviews.' }, { t: 'Review and go live', d: 'Content checked before posting.' }],
     faq: (ctx) => [{ q: 'How big is your creator network?', a: `Our influencer network is ${ctx.fig('influencers')} creators.` }, sample(ctx), pricing],
     cta: 'Find your people. We’ll handle the rest.', ctaPrimary: 'Discuss Your Campaign'

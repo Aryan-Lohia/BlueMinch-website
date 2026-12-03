@@ -154,7 +154,7 @@ Source: the client's Google Drive folder (Portfolio - Videos, Brand Logo, Blue M
 | Showreel | ✅ 12s three-panel cut of client work (muted loop, full screen on tap) | Home band, Work band, inner-page reel bands |
 | Portfolio | ✅ 20 pieces (AI Ads 11, MicroDrama 5, UGC 4), full piece with sound + 6s preview + poster | Home S05, Work mosaic, AI Ads / MicroDrama / UGC strips |
 | Phone-frame rows | ✅ AI Ads, MicroDrama, UGC pages | `lib.js › phoneRow` |
-| Widescreen band | ✅ Sri Mandir avatar ad (16:9) | AI Video Ads page |
+| Widescreen band | Removed (Sri Mandir videos taken off the site) | AI Video Ads page |
 | Bento tiles | ✅ All six tiles play a real clip framed on its face | Home S04, /solutions/ |
 | Client logos | 🟨 13 logos live, 7 typeset names | Home S02 |
 | Photos | 🟨 6 Academy photos | Academy hero/strip/details, home collage + Academy split, About, Infrastructure strip, Careers |

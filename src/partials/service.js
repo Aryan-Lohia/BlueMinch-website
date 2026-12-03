@@ -3,6 +3,26 @@
 // proof numerals → manifesto statement → illustrated timeline → FAQ with side art → giant-type CTA.
 // `d.alt` swaps the colour pair (caps/proof/CTA) so neighbouring service pages don't look identical either.
 const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, phoneRow, bleedVideo } = require('../lib');
+
+function ytSrc(id) {
+  return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+}
+function ytFrame(v, eager) {
+  return `<div class="yt-frame"><iframe src="${ytSrc(v.id)}" title="${esc(v.title)}" loading="${eager ? 'eager' : 'lazy'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+}
+function ytCard(v) {
+  return `<figure class="yt-card">${ytFrame(v)}<figcaption><span class="vt-cat mono">${esc(v.series || 'Podcasts')}</span><span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
+}
+function igSrc(code) {
+  if (!/^[A-Za-z0-9_-]+$/.test(code)) throw new Error('Bad Instagram reel id');
+  return 'https://www.instagram.com/reel/' + code + '/embed';
+}
+function igFrame(v, eager) {
+  return `<div class="ig-frame"><iframe src="${igSrc(v.id)}" title="${esc(v.title)}" loading="${eager ? 'eager' : 'lazy'}" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+}
+function igCard(v) {
+  return `<figure class="ig-card">${igFrame(v)}<figcaption><span class="vt-cat mono">${esc(v.series || 'Instagram')}</span><span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
+}
 const ART = {
   'solutions/ai-video-ads/': 'svc-ai-ads', 'solutions/ai-microdrama/': 'svc-microdrama', 'solutions/white-label-video-production/': 'svc-whitelabel',
   'solutions/ugc-content/': 'svc-ugc', 'solutions/podcast-editing/': 'svc-podcast', 'solutions/influencer-marketing/': 'svc-influencer'
@@ -25,13 +45,25 @@ module.exports = function servicePage(d) {
     }],
     body(ctx) {
       const s = ctx.site;
-      const vids = d.category ? s.videos.filter((v) => v.category === d.category).concat(d.alsoSub ? s.videos.filter((v) => v.category !== d.category && d.alsoSub.includes(v.sub)) : []) : [];
+      // `d.only`: show just the videos carrying that numeric key in site.json (ordered by it); otherwise the whole category.
+      const vids = d.only ? s.videos.filter((v) => v[d.only]).sort((a, b) => a[d.only] - b[d.only]) : d.category ? s.videos.filter((v) => v.category === d.category).concat(d.alsoSub ? s.videos.filter((v) => v.category !== d.category && d.alsoSub.includes(v.sub)) : []) : [];
       const filters = d.subFilters ? s.aiAdFilters : null;
       const hasStats = d.stats && d.stats.some((id) => ctx.shown(id));
+      const yt = Array.isArray(d.youtube) ? d.youtube : null;
+      const ig = Array.isArray(d.instagram) ? d.instagram : null;
+      const embeds = yt || ig;
+      const heroEmbed = yt ? ytFrame(yt[0], true) : ig ? igFrame(ig[0], true) : '';
+      const embedGrid = yt ? `<div class="yt-grid">${yt.map((v) => ytCard(v)).join('')}</div>` : ig ? `<div class="ig-grid">${ig.map((v) => igCard(v)).join('')}</div>` : '';
       return `
-${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroVideoId: d.heroVideoId, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: 'Showreel', reel: d.phones ? 'phones' : true })}
-${d.phones ? phoneRow(ctx, d.phones, { tone: !vids.length && T.caps === 'ink' ? 'blue' : 'ink', kicker: 'Now playing — ' + d.name, h: d.phonesH, aria: d.name + ' previews' }) : ''}
-${vids.length ? `
+${pageHero(ctx, { kicker: 'Solutions / ' + d.name, title: d.hero, sub: d.sub, heroVideoId: embeds ? undefined : d.heroVideoId, heroEmbed, exploreHref: ctx.url('work/' + (d.category ? '?cat=' + encodeURIComponent(d.category) : '')), explore: d.explore || 'Explore Our Work', reelTitle: 'Showreel', reel: embeds ? false : (d.phones ? 'phones' : true) })}
+${d.phones && !embeds ? phoneRow(ctx, d.phones, { tone: !vids.length && T.caps === 'ink' ? 'blue' : 'ink', kicker: 'Now playing — ' + d.name, h: d.phonesH, aria: d.name + ' previews' }) : ''}
+${embeds ? `
+<section class="s-play L-embeds tone-white" aria-labelledby="pf-h">
+  <div class="wrap strip-head">
+    <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
+  </div>
+  <div class="wrap">${embedGrid}</div>
+</section>` : vids.length ? `
 <section class="s-play L-strip tone-white" aria-labelledby="pf-h">
   <div class="wrap strip-head">
     <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
@@ -53,7 +85,7 @@ ${hasStats ? (T.proof === 'ink'
   : `<section class="s-proof L-numerals tone-pop" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-row">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`) : ''}
 <section class="s-statement L-quote tone-white"><div class="wrap quote-wrap"><p class="statement reveal">${d.statement}</p>${d.statementSub ? `<p class="lead reveal">${d.statementSub}</p>` : ''}</div></section>
 <section class="s-flow L-timeline tone-paper" aria-labelledby="pr-h">
-  <div class="wrap"><div class="split-head">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div>${timeline(d.process)}</div>
+  <div class="wrap"><div class="split-head${d.processStack ? ' stack-head' : ''}">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div>${timeline(d.process)}</div>
 </section>
 ${ctx.faq(d.faq(ctx), undefined, undefined, { tone: 'white' })}
 ${ctaBand(ctx, d.cta, { tone: T.cta, kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}

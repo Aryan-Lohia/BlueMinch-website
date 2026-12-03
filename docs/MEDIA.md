@@ -192,3 +192,74 @@ The home page clients band now shows only the brands in the Drive "Brand Logo" f
 | Uni, Stan Shop, tfd | kept from the Drive Brand Logo folder (already clean logos) | background made transparent |
 
 Note: the Drive Supernova, SpeakX and Hitwicket Superstars files are the English-learning / game app listings, so those three follow the Drive artwork rather than the parent-company websites. The Drive files are 1080x1350 canvases with a small logo in the middle, so the icons are cropped at native size.
+
+## AI Video Ads page: 8 videos (3 Dec 2026)
+
+The "Now playing" phone row and the portfolio strip on /solutions/ai-video-ads/ now show only the 8 videos below, in this order. The page hero (`avatar-travel`), the headline chip and the widescreen band are unchanged. Other pages are unchanged: the older AI-ad clips stay in `videos[]`, so they remain on /work/ and wherever they were featured. A video joins the AI Video Ads page when it carries a numeric `svc` in `content/site.json` (the order); `only: 'svc'` in `src/pages/10-solutions.js` switches the page to that rule.
+
+| # | `videos[].id` | Drive file | Sub-filter | Notes |
+|---|---|---|---|---|
+| 1 | learnup-ugc | Copy of Learnup v2.mp4 | AI UGC | already on the site (same 35.7 s file) |
+| 2 | master-clay-story | Master_Video 2.mp4 | Ad films | new; 126 s; the file itself is three clay-animation panels stacked in one 9:16 frame |
+| 3 | voxy-avatar-ad | Copy of 6.mp4 | Avatar Ads | already on the site (same 34.8 s file) |
+| 4 | uni-gold-ad | Copy of Master 6.mp4 | Ad films | new; Uni GoldX credit card ad |
+| 5 | master-ai-creator-ad | Copy of Master_Video 4 | AI UGC | new |
+| 6 | master-3d-mascot | Copy of Master_Video 5 | Ad films | already on the site (same 36.9 s file) |
+| 7 | master-puppet-story | Master_Video 1.mp4 | Ad films | new; 132 s, encoded at CRF 31 to keep it near 12 MB |
+| 8 | superup | UpGrad SuperUp Video 1.mp4 | Ad films | already on the site (same 45.1 s file) |
+
+New clips use the same encode as before (libx264, 720x1280 full clip with audio, 6 s muted loop at half size, WebP posters at 360 and 720). Focal points come from face detection on the poster frame.
+
+## AI MicroDrama page: 5 videos (3 Dec 2026)
+
+The "Now playing" phone row and the portfolio strip on /solutions/ai-microdrama/ now show only the videos below, in this order. All five were already on the site (same files, matched by length), so nothing was re-encoded. The page hero (`kuku-chadravhan`) and the headline chips are unchanged. Other pages are unchanged: the other MicroDrama clips stay in `videos[]` and remain on /work/. A video joins this page when it carries a numeric `md` in `content/site.json` (the order); `only: 'md'` in `src/pages/10-solutions.js` switches the page to that rule.
+
+| # | `videos[].id` | Drive file | Notes |
+|---|---|---|---|
+| 1 | mystical-boy | Copy of 01 Mystical Boy | landscape |
+| 2 | princess-ebony | Copy of 02 Princess Ebony | landscape |
+| 3 | kuku-chadravhan | Copy of 03 Chadravhan.mp4 | |
+| 4 | beast-tamer | Copy of 04 Weakest Beast Tamer | |
+| 5 | dashverse-ai-ad | Copy of Dashverse v1.mp4 | category stays "AI Ads" (also listed there); site copy is cut at 29.7 s of the 30.7 s file to drop a trailing black frame |
+
+## Influencer Marketing page: 6 videos (3 Dec 2026)
+
+The "Now playing" phone row on /solutions/influencer-marketing/ now shows only the six reels below, in this order (this page has no portfolio strip). The page hero (`buddy-2`) and the headline chips are unchanged. The previous four phone clips (master-ugc, speakx-ugc, master-ugc-2, buddy-1) stay in `videos[]`, so they remain on the UGC page, /work/ and the homepage tiles.
+
+The six clips carry a new category, "Influencer" (added to `videoCategories`), so they show on /work/ under their own filter and do not appear on the UGC service page. The Instagram reels were downloaded from their public links; the Sampurna "What is 2?" teaser came from the Drive file. All are encoded as before (libx264, 720x1280 full clip with audio, 6 s muted loop at half size, WebP posters). The Drive teaser is a 360x640 download, so it is kept at native size with the 360 poster for both sizes. Titles are descriptive; none of the sources carried a title.
+
+| # | `videos[].id` | Source | Length |
+|---|---|---|---|
+| 1 | sampurna-festive-showcase | Instagram reel DeWxALRij51 | 18 s |
+| 2 | sampurna-puja-shopping | Instagram reel Dd883qCOi7k | 92 s |
+| 3 | baazar-wedding-ad | Instagram reel DgUFefKgnUT | 17 s |
+| 4 | sampurna-multiverse-teaser | Drive: savefromins "Bro just asked for Sampurna and landed in a whole multiverse" | 45 s |
+| 5 | sampurna-diwali-outfits | Instagram reel DeyrfrTCnta | 26 s |
+| 6 | sampurna-creator-walkthrough | Instagram reel DeG1J46ulCx | 77 s |
+
+The `inf` number on each entry records this order; the page itself reads the `phones` list in `src/pages/10-solutions.js`.
+
+## Home/About/Academy refresh (Sri Mandir removed, bento clips, slideshow, About hero)
+- **Sri Mandir removed everywhere**: the three videos (`sri-mandir-krishna`, `-annadaan`, `-avatar`), the widescreen band on AI Video Ads, the hero chip and all their files in `assets/media/v/` and `assets/media/c/` are deleted. The AI Video Ads headline chip now uses `learnup-ugc`. Older table rows above that mention Sri Mandir are historical.
+- **Home "Pick your firepower" bento** (muted 8 s loops, start when the tile scrolls into view and keep looping until it leaves the screen): 01 AI Ads `astrotalk-ai-ad`, 02 MicroDrama `mystical-boy`, 03 White-Label cut from Instagram reel `Df0VMK4hTW1` (`bt-whitelabel-loop.mp4`), 04 UGC `buddy-1`, 05 Podcast cut from YouTube `BynGGKGmHHY` (`bt-podcast-loop.mp4`, 9:16 crop), 06 Influencer `sampurna-festive-showcase`. The two cut clips are listed under `bento` in `content/site.json`.
+- **Academy slideshow**: the Academy photo on Home, About and Careers is a cross-fading slideshow of the 10 distinct stills in the Academy Drive folder (`academy-door/room/editor/pair/laptop/row` + `academy-s1..s4`). Advances every 4.5 s; pauses on hover/focus and off-screen; reduced motion shows the first photo with dot controls only.
+- **About hero** (`team-lawn`): replaced with Drive file `190A9875.jpg` (team at night on the lawn), full 3:2 frame.
+
+## Podcasts page (/podcasts/)
+- New page for podcasts hosted by the Blue Minch team (separate from the Podcast Editing service). Linked in the top bar between Careers and Contact Us (and in the mobile menu).
+- Episodes are the videos with a `pod` number in `content/site.json`: Jishan, Chad, Jamie, Stefanie, John Readman, Dusted (25-46 s highlight excerpts of the full files in the Podcasts Drive folder; the full episodes are 1.8-3.6 GB each, so they are not hosted on the site). Titles were changed from "Podcast edit - X" to "Podcast - X" and they still also appear under Our Work > Podcasts.
+- The 'Podcasts.xlsx' in the folder only lists two files (Jishan Podcast 1 and dusted 40 MIN PODCAST), both already used.
+
+## Showreel replaced
+`showreel.mp4` / `showreel-sm.mp4` (18 s, silent) is now a three-panel montage cut from six Drive clips (UpGrad SuperUp, master 1165, Buddy, Master, Sampurna clue reel, Uni Cards). The three columns each play two clips and swap at staggered times. It feeds the home band, the Our Work band, the Infrastructure band and the "Play the reel" pop-up. Posters: `showreel-1280.webp`, `showreel-640.webp`.
+
+## Round: UGC / Influencer replacement, brand removals, theme removal
+- **UGC page**: all eight clips from the UGC Drive folder (Buddy 1-2, SpeakX 1-2, BMVX868/1195/1295/1297), `ugc` order key; hero = Buddy 1. The old UGC-page clips (Sampurna x3 stay on Our Work only).
+- **Influencer page**: Instagram reels DRMwmgOkneS, DRzF1sjkvvq (the message listed it twice) and DM2JE4Vuv-j as `inf-reel-1..3` (`inf` key); hero = reel 1. Previous Sampurna/baazar influencer clips deleted.
+- **Home bento**: tile 04 UGC = ugc-buddy-1, tile 05 Podcast = host-on-camera cut from YouTube BynGGKGmHHY (6:02-6:10), tile 06 Influencer = inf-reel-3 (DM2JE4Vuv-j).
+- **Removed everywhere** (entries, tiles, chips, files): Sri Mandir, Seekho videos, and every "Master" video (clay, AI creator, 3D mascot/story/kitchen, puppet, UGC, AI UGC). AI Video Ads now has 4 clips. No "Utsab" video exists in the site data; nothing was removed under that name. Client logos (incl. Seekho) are logos, not videos, and stay.
+- **Showreel** rebuilt without the two Master clips (UpGrad, Sampurna, Buddy, Uni Cards).
+- **Logos**: Hitwicket Superstars removed from the client wall.
+- **Meet the army** collage: the three Drive photos (`army-1..3`).
+- **Theme switch** removed (button, mobile options, script, CSS, saved preference); the default palette is the only one.
+- **Strips** (home "Less talk. More play." and service portfolio strips): every tile is the same 9:16 size; landscape clips are cropped on their focal point.

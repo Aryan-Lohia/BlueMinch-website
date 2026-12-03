@@ -143,7 +143,7 @@ function ctaBand(ctx, line, opts = {}) {
   return `<section class="s-cta L-cta tone-${opts.tone || 'blue'}" aria-labelledby="cta-h">
   <div class="wrap">
     ${label(opts.kicker || 'Your move')}
-    <h2 id="cta-h" class="mega">${esc(line)}</h2>
+    <h2 id="cta-h" class="mega">${String(line).includes('\n') ? String(line).split('\n').map((part) => `<span class="nw">${esc(part)}</span>`).join('<br>') : esc(line)}</h2>
     ${opts.sub ? `<p class="lead">${esc(opts.sub)}</p>` : ''}
     <div class="btns">${btn(ctx.url('enquire/'), opts.primary || 'Get a Free Sample', 'primary')}${btn(ctx.url('enquire/?type=brief'), opts.secondary || 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>
     ${opts.note ? `<p class="cta-note mono">${esc(opts.note)}</p>` : ''}
@@ -163,14 +163,14 @@ const waLink = (ctx) => {
   return w && w.number ? `https://wa.me/${w.number}?text=${encodeURIComponent(w.message || '')}` : '';
 };
 
-const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroVideoId, heroPhoto, heroWide = false, extra = '' }) => `
+const pageHero = (ctx, { kicker, title, sub, ctas = true, explore = 'Explore Our Work', exploreHref, reel = true, reelTitle, heroVideoId, heroPhoto, heroWide = false, heroEmbed = '', extra = '' }) => `
 <section class="s-hero s-hero-inner L-hero-split tone-paper" aria-labelledby="h1">
   <div class="wrap hero-split"><div>
     ${label(kicker)}
     <h1 id="h1" class="h1 split">${title}</h1>
     ${sub ? `<p class="lead reveal">${sub}</p>` : ''}
     ${ctas ? `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(exploreHref || ctx.url('work/'), explore, 'ghost')}</div>` : ''}${extra}
-  </div>${heroPhoto ? `<div class="hero-art hero-photo${heroWide ? ' wide' : ''}">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroVideoId ? heroVideo(ctx, heroVideoId) : ''}</div>
+  </div>${heroPhoto ? `<div class="hero-art hero-photo${heroWide ? ' wide' : ''}">${pic(ctx, heroPhoto, { eager: true, sizes: '(min-width:960px) 42vw, 90vw' })}</div>` : heroEmbed ? `<div class="hero-art hero-yt">${heroEmbed}</div>` : heroVideoId ? heroVideo(ctx, heroVideoId) : ''}</div>
 </section>
 ${reel === 'phones' ? '' : reel ? `<section class="s-reel L-bleed tone-image" aria-label="Showreel"><div class="wrap-wide">${showreel(ctx, reelTitle)}</div></section>` : ''}`;
 
@@ -214,4 +214,17 @@ function bleedPhoto(ctx, key, o = {}) {
 </section>`;
 }
 
-module.exports = { answerBlock, addressLine, SILIGURI_PATH, bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
+// Photo slideshow (cross-fade). Slide 1 is visible without JS; assets/js/main.js adds auto-advance (paused on hover/focus,
+// off-screen and with reduced motion) plus the dot buttons.
+function slideshow(ctx, keys, o = {}) {
+  const sizes = o.sizes || '(min-width:960px) 45vw, 100vw';
+  return `<div class="slides" data-slides role="group" aria-roledescription="carousel" aria-label="${esc(o.aria || 'Photos')}">
+    ${keys.map((k, i) => `<div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${keys.length}"${i === 0 ? '' : ' aria-hidden="true"'}>${pic(ctx, k, { sizes })}</div>`).join('')}
+    <div class="slides-dots" role="group" aria-label="Choose photo">${keys.map((k, i) => `<button type="button" class="slides-dot" aria-label="Photo ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>
+  </div>`;
+}
+
+// Every distinct shot from the Academy Drive folder, in slideshow order.
+const ACADEMY_SLIDES = ['academy-door', 'academy-room', 'academy-editor', 'academy-s1', 'academy-pair', 'academy-s3', 'academy-laptop', 'academy-s2', 'academy-row', 'academy-s4'];
+
+module.exports = { slideshow, ACADEMY_SLIDES, answerBlock, addressLine, SILIGURI_PATH, bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };

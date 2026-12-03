@@ -18,32 +18,6 @@
     li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
   });
 
-  /* ---------- Home page theme switch (home only; the choice is remembered) ---------- */
-  var themeBtns = $$('[data-theme-set]');
-  if (themeBtns.length) {
-    var KEY = 'bm-home-theme', NAMES = { blue: 1, sand: 1, gold: 1 };
-    var cur = html.getAttribute('data-theme');
-    var applyTheme = function (t, save) {
-      if (NAMES[t]) html.setAttribute('data-theme', t); else { t = 'default'; html.removeAttribute('data-theme'); }
-      themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
-      if (save) { try { if (t === 'default') localStorage.removeItem(KEY); else localStorage.setItem(KEY, t); } catch (e) {} }
-    };
-    applyTheme(NAMES[cur] ? cur : 'default', false);
-    themeBtns.forEach(function (b) {
-      b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-set'), true); setOpen(false); });
-    });
-    var tsw = $('[data-theme-sw]'), tbtn = tsw && $('.ts-btn', tsw), tmenu = tsw && $('.ts-menu', tsw);
-    var setOpen = function (o) {
-      if (!tsw) return;
-      tmenu.hidden = !o; tbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); tsw.classList.toggle('open', o);
-    };
-    if (tsw) {
-      tbtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(tmenu.hidden); });
-      d.addEventListener('click', function (e) { if (!tsw.contains(e.target)) setOpen(false); });
-      tsw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); tbtn.focus(); } });
-    }
-  }
-
   /* ---------- Full-screen mobile menu ---------- */
   var burger = $('[data-burger]'), menu = $('#mmenu');
   if (burger && menu) {
@@ -323,6 +297,28 @@
         .catch(function () { status.className = 'form-status mono bad'; status.textContent = 'Something went wrong — please try again.'; })
         .then(function () { btnEl.disabled = false; });
     });
+  });
+
+  // Photo slideshows: cross-fade every 4.5s; pauses on hover/focus and off-screen; never auto-advances under reduced motion.
+  $$('[data-slides]').forEach(function (box) {
+    var slides = $$('.slide', box), dots = $$('.slides-dot', box), cur = 0, timer = null, inView = false, held = false;
+    if (slides.length < 2) return;
+    var show = function (n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-on', i === cur); if (i === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    var go = function () { stop(); if (!reduce && inView && !held && !document.hidden) timer = setInterval(function () { show(cur + 1); }, 4500); };
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); go(); }); });
+    box.addEventListener('mouseenter', function () { held = true; go(); });
+    box.addEventListener('mouseleave', function () { held = false; go(); });
+    box.addEventListener('focusin', function () { held = true; go(); });
+    box.addEventListener('focusout', function () { held = false; go(); });
+    document.addEventListener('visibilitychange', go);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; go(); }, { threshold: 0.25 }).observe(box);
+    } else { inView = true; go(); }
   });
 
   // Subtle parallax on full-bleed bands (off under reduced motion)
