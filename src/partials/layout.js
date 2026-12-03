@@ -1,4 +1,4 @@
-const { esc, btn, waLink, addressLine, SILIGURI_PATH } = require('../lib');
+const { esc, btn, waLink } = require('../lib');
 const nav = require('./nav');
 
 function head(ctx, meta) {
@@ -74,8 +74,10 @@ function header(ctx, meta) {
 </header>
 <div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="mmenu-in">
-    <p class="label mono"><span class="rec"></span>Solutions</p>
-    <ul class="mm-sol">${nav.solutions.map((n, i) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}><span class="mono">0${i + 1}</span>${esc(n.short || n.name)}</a></li>`).join('')}</ul>
+    <div class="mm-dd">
+      <button class="mm-dd-btn" type="button" aria-expanded="false" aria-controls="mm-sol">Solutions<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <ul class="mm-sol" id="mm-sol" hidden>${nav.solutions.map((n, i) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}><span class="mono">0${i + 1}</span>${esc(n.short || n.name)}</a></li>`).join('')}</ul>
+    </div>
     <ul class="mm-main">${[...nav.primary, ...nav.secondary].map((n) => `<li><a href="${ctx.url(n.path)}"${cur(n.path)}>${esc(n.name)}</a></li>`).join('')}</ul>
     ${btn(ctx.url('enquire/'), 'Get a Free Sample')}
   </div>
@@ -93,7 +95,6 @@ function footer(ctx) {
   const contactRows = [
     s.contact.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(s.contact.email)}">${esc(s.contact.email)}</a></dd>`,
     s.contact.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(s.contact.phone)}">${esc(s.contact.phone)}</a></dd>`,
-    `<dt class="mono">Office</dt><dd><address>${esc(addressLine(s))}</address></dd>`,
     wa && `<dt class="mono">WhatsApp</dt><dd><a href="${wa}" target="_blank" rel="noopener">Message us</a></dd>`
   ].filter(Boolean).join('');
   return `<footer class="site-footer">
@@ -102,9 +103,6 @@ function footer(ctx) {
     <div class="foot-cols">
       <div class="foot-brand">
         <img src="${ctx.asset('img/logo-color.png')}" alt="${esc(s.brand.name)}" width="202" height="59" loading="lazy">
-        <p class="foot-tag">${esc(s.brand.tagline)}</p>
-        <p class="muted">${esc(s.brand.origin)}</p>
-        <p class="foot-local"><a href="${ctx.url(SILIGURI_PATH)}">Video marketing agency in ${esc(s.location.city)}</a></p>
         ${contactRows ? `<dl class="foot-contact">${contactRows}</dl>` : ''}
         ${socials.length ? `<ul class="socials">${socials.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}
       </div>

@@ -1,5 +1,5 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, videoTile, photo, pic, clientWall, timeline, ctaBand, chip, fp, vById, showreel, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH } = require('../lib');
+const { esc, label, btn, photo, clientWall, timeline, ctaBand, chip, fp, vById, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH } = require('../lib');
 const nav = require('../partials/nav');
 
 module.exports = {
@@ -11,7 +11,6 @@ module.exports = {
   body(ctx) {
     const s = ctx.site;
     const clients = clientWall(ctx);
-    const featured = s.videos.filter((v) => v.featured);
     const svcDesc = {
       'AI Video Ads': 'High-volume AI ad production for brands that never stop testing. Send the script. Start the clock.',
       'AI MicroDrama': 'Episodic AI fiction with consistent characters and worlds — entire series, not single scenes.',
@@ -25,7 +24,7 @@ module.exports = {
 <!-- S01 Hero — L-hero / paper -->
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
-    <div class="hero-top mono reveal"><span>Blue Minch® / Video marketing agency, ${esc(s.location.city)}</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
+    <div class="hero-top mono reveal"><span>Blue Minch® / Video marketing agency</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
     <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('buddy-1', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
@@ -42,7 +41,7 @@ module.exports = {
 </section>
 
 <!-- Answer-first entity block (AEO / local SEO) — L-answer / paper -->
-${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue Minch?', cta: `<div class="btns">${btn(ctx.url(SILIGURI_PATH), `Agency in ${esc(s.location.city)}`, 'ghost')}${btn(ctx.url('solutions/'), 'See all solutions', 'ghost')}</div>` })}
+${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue Minch?', lead: 'Blue Minch is an AI-enabled video marketing and production agency. It makes AI video ads, AI MicroDrama, UGC, influencer campaigns, podcast edits and white-label video for brands across India, with an in-house team of 150+ professionals.' })}
 
 <!-- S02 Client logos — L-marquee / white -->
 <section class="s-clients L-marquee tone-white" aria-labelledby="clients-h">
@@ -77,26 +76,15 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
           <span class="bt-d">${esc(svcDesc[n.name])}</span>
           <span class="bt-go mono">View service →</span>
         </a></li>`).join('')}
-    </ol>
+      </ol>
+    <p class="more">${btn(ctx.url('work/'), 'See the full portfolio', 'ghost')}</p>
   </div>
 </section>
 
-<!-- S05 Portfolio preview — L-strip / white -->
-<section class="s-play L-strip tone-white" aria-labelledby="play-h">
-  <div class="wrap strip-head">
-    <div>${label('04 — The work')}<h2 id="play-h" class="h2 reveal">Less talk. More play.</h2></div>
-    <div class="filters" role="group" aria-label="Filter work" data-filters="#home-grid">
-      <button type="button" aria-pressed="true" data-filter="all">All</button>${s.videoCategories.filter((c) => featured.some((v) => v.category === c)).map((c) => `<button type="button" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
-    </div>
-  </div>
-  <div class="hstrip vgrid" id="home-grid" tabindex="0" aria-label="Featured work, scrolls sideways">${featured.map((v) => videoTile(ctx, v)).join('')}<p class="empty mono" hidden>Nothing in this category yet.</p></div>
-  <div class="wrap"><p class="more">${btn(ctx.url('work/'), 'See the full portfolio', 'ghost')}</p></div>
-</section>
-
-<!-- S06 Production advantage — L-sticky / blue -->
+<!-- S05 Production advantage — L-sticky / blue -->
 <section class="s-adv L-sticky tone-blue" aria-labelledby="adv-h">
   <div class="wrap sticky-grid">
-    <div class="sticky-col">${label('05 — Why us')}<h2 id="adv-h" class="h2 reveal">Your deadline is our <span class="nw">warm-up.</span></h2>
+    <div class="sticky-col">${label('04 — Why us')}<h2 id="adv-h" class="h2 reveal">Your deadline is our <span class="nw">warm-up.</span></h2>
       <p class="reveal">Speed isn’t a slogan here. It comes from how we’re built: ${ctx.fig('professionals')} full-time professionals on ${ctx.fig('workstations')} in-house workstations, a residential editor ecosystem, our own academy feeding new talent, and AI-enabled workflows checked by people.</p></div>
     <ul class="sticky-list">
       ${[['Ridiculous bandwidth', 'Capacity most teams can’t build internally.'], ['Unbelievable TAT', 'Turnaround built into the operating structure, not promised in a pitch.'], ['Surgical precision', 'Every deliverable checked against the agreed requirements.'], ['In-house production control', 'Our floor, our people, our process.'], ['Scale without growing pains', `Workforce expansion in ${ctx.fig('expansion')}.`], ['AI-powered, human-perfected', 'AI speeds it up. People make it right.']]
@@ -108,7 +96,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <!-- S07 Meet the Army — L-collage / paper -->
 <section class="s-army L-collage tone-paper" aria-labelledby="army-h">
   <div class="wrap collage-grid">
-    <div class="collage-text">${label('06 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
+    <div class="collage-text">${label('05 — The team')}<h2 id="army-h" class="h2 reveal">Meet the army.</h2>
       <p class="quote-serif reveal">“150+ creative minds. One mission. Relentless execution.”</p></div>
     <div class="collage wide">
       ${photo(ctx, 'army-1', 'cl cl-a')}${photo(ctx, 'army-2', 'cl cl-b')}${photo(ctx, 'army-3', 'cl cl-c')}
@@ -121,7 +109,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
   <div class="wrap split-5050">
     <div class="split-media split-photo">${slideshow(ctx, ACADEMY_SLIDES, { aria: 'Photos from Blue Minch Academy' })}</div>
     <div class="ac-body">
-      ${label('07 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, we build.</h2>
+      ${label('06 — Academy')}<h2 id="ac-h" class="h2 reveal">While others hire, we build.</h2>
       <p class="lead">“Blue Minch Academy trains aspiring video editors through free practical training, creating a continuous talent pipeline for the production industry.”</p>
       <div class="facts">
         <div class="stat"><span class="fig"><span class="fig-v">Free</span></span><span class="stat-l">practical education</span></div>
@@ -138,7 +126,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
   <div class="wrap asym-grid">
     <div class="asym-big">${ctx.shown('residential') ? `<span class="asym-num">${ctx.fig('residential', { unit: false })}</span><span class="mono asym-cap">${ctx.label('residential')}</span>` : ''}</div>
     <div>
-      ${label('08 — Residential ecosystem')}
+      ${label('07 — Residential ecosystem')}
       <h2 id="resi-h" class="h2 reveal">Talent lives here. Literally.</h2>
       <p class="lead reveal">“Our residential editor ecosystem helps us build, onboard and coordinate production talent at scale.”</p>
       <ul class="icons">
@@ -151,7 +139,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <!-- S10 Production workflow — L-timeline / paper -->
 <section class="s-flow L-timeline tone-paper" aria-labelledby="flow-h">
   <div class="wrap">
-    <div class="split-head">${label('09 — Workflow')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
+    <div class="split-head">${label('08 — Workflow')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
     ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.' }])}
   </div>
 </section>
@@ -159,7 +147,7 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <!-- S11 Languages — L-statement / black -->
 <section class="s-lang L-statement tone-ink" aria-labelledby="lang-h">
   <div class="wrap">
-    ${label('10 — Languages')}
+    ${label('09 — Languages')}
     <h2 id="lang-h" class="statement reveal">We speak content. <em class="serif">In ten languages.</em></h2>
     <ul class="langs">${s.languages.map((l, i) => `<li class="reveal${i % 3 === 1 ? ' alt' : ''}"><span class="ln">${esc(l.name)}</span>${l.native !== l.name ? `<span class="lnat" lang="${LANGCODE[l.name]}">${esc(l.native)}</span>` : ''}</li>`).join('')}</ul>
     <p class="note mono">Content is produced in the language selected by the client, subject to the specific production requirements and availability of appropriate talent.</p>
@@ -170,18 +158,18 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <section class="s-origin origin-photo L-quote tone-image" aria-labelledby="or-h">
   <div class="origin-media" aria-hidden="true"><img src="${ctx.url('assets/media/p/origin-bridge.jpg')}" alt="" width="1024" height="682"></div>
   <div class="wrap quote-wrap origin-copy">
-    ${label('11 — Origin')}
+    ${label('10 — Origin')}
     <h2 id="or-h" class="h2 reveal">From the Chicken’s Neck of India.</h2>
     <blockquote class="manifesto reveal"><p><span class="origin-founded">Founded in ${esc(s.brand.founded)}.</span> <em class="serif">“Geography should never define ambition.”</em></p></blockquote>
     <p class="reveal">Not Mumbai. Not Bangalore. Not Delhi. We built a high-volume video production company in Siliguri, West Bengal — one of India’s most unconventional addresses — and we’re proud of it.</p>
-    <div class="btns">${btn(ctx.url('about/'), 'Our story', 'ghost')}${btn(ctx.url(SILIGURI_PATH), 'Our Siliguri agency', 'ghost')}</div>
+    <div class="btns">${btn(ctx.url('about/'), 'Our story', 'ghost')}</div>
   </div>
 </section>
 
 <!-- S13 FAQs -->
 ${ctx.faq([
   { q: 'Is Blue Minch a video marketing agency in Siliguri?', a: `Yes. Blue Minch is based in ${esc(s.location.city)}, ${esc(s.location.region)}, and was founded in ${esc(s.brand.founded)}. We are an AI-enabled video marketing and production agency, making AI video ads, UGC, influencer campaigns, MicroDrama and podcast edits for brands in Siliguri, North Bengal and across India. <a href="${ctx.url(SILIGURI_PATH)}">More about our Siliguri agency</a>.` },
-  { q: 'Can businesses in Siliguri and North Bengal work with you?', a: `Yes. Share your brief through the <a href="${ctx.url('enquire/')}">enquiry form</a> and we’ll agree a free sample first. We produce in Bengali, Hindi and Nepali as well as English, so local campaigns don’t need a translation step.` },
+  { q: 'Can businesses work with you?', a: `Yes. Share your brief through the <a href="${ctx.url('enquire/')}">enquiry form</a> and we’ll agree a free sample first. We produce in Tamil, Telugu, Kannada and Malayalam as well as English, so local campaigns don’t need a translation step.` },
   { q: 'What can Blue Minch produce?', a: 'AI video ads, AI MicroDrama, white-label video production, UGC content, podcast editing and influencer marketing — executed in-house by a team of ' + ctx.figText('professionals') + ' full-time professionals.' },
   { q: 'How fast is your turnaround?', a: `Standard AI ads are built for ${ctx.fig('adTat')} delivery, UGC typically takes ${ctx.fig('ugcTat')}, and a standard MicroDrama turnaround is ${ctx.fig('dramaTat')}. Complex briefs, client approvals and creator availability affect timelines, so every schedule is agreed before production starts.` },
   { q: 'Can I get a free sample?', a: `Yes. <a href="${ctx.url('enquire/')}">Request a free sample</a> with your brief and we’ll agree what the sample covers.` },

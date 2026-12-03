@@ -95,6 +95,11 @@ main:focus{outline:none}
 .mmenu{position:fixed;inset:0;z-index:35;background:var(--bg);padding:calc(68px + 1.5rem) var(--pad) 2rem;overflow-y:auto}
 .mmenu[hidden]{display:none}
 .mmenu ul{list-style:none;margin:0 0 1.5rem;padding:0}
+.mm-dd-btn{display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem;padding:.2rem 0 .9rem;border:0;border-bottom:1px solid var(--ink);background:none;cursor:pointer;color:var(--ink);font:400 clamp(1.7rem,8vw,2.6rem)/1.15 var(--f-display);letter-spacing:.015em;text-transform:uppercase;text-align:left}
+.mm-dd-btn svg{width:14px;height:14px;flex:none;transition:transform .2s var(--ease)}
+.mm-dd-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mm-sol[hidden]{display:none}
+.mm-sol{margin-top:.6rem}
 .mm-sol a{display:flex;gap:.8rem;align-items:baseline;font:400 clamp(1.7rem,8vw,2.6rem)/1.15 var(--f-display);letter-spacing:.015em;text-transform:uppercase;text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--rule)}
 .mm-sol .mono{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .mm-main{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem}
@@ -214,6 +219,7 @@ button.vt-frame:hover .play-ico{transform:scale(1.1)}
 .vt-t{font-weight:600}
 .empty{grid-column:1/-1;color:var(--muted)}
 .more{margin-top:2.5rem}
+.s-firepower .more{text-align:center}
 
 /* Advantage */
 .adv-grid{display:grid;gap:2rem 4rem}
@@ -759,8 +765,8 @@ main>section{border-top:0}
 .tone-blue :focus-visible,.tone-pop :focus-visible{outline-color:#fff}
 .tone-blue .asym-num,.tone-pop .asym-num,.tone-blue .fig,.tone-pop .fig,.tone-blue .unit,.tone-pop .unit{color:#fff}
 .s-cta.tone-blue .cta-note,.s-cta.tone-pop .cta-note{color:rgba(255,255,255,.88)}
-.bt-5 a{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff} .bt-5 .bt-d,.bt-5 .bt-n,.bt-5 .bt-go,.bt-5 .bt-name{color:#fff}
-.bt-6 a{background:var(--pop-deep);border-color:var(--pop-deep);color:#fff} .bt-6 .bt-d,.bt-6 .bt-n,.bt-6 .bt-go,.bt-6 .bt-name{color:#fff}
+.s-firepower .bt a,.s-firepower .bt-2 a,.s-firepower .bt-5 a,.s-firepower .bt-6 a{background:#fff;border-color:var(--rule);color:#0A0A0A}
+.s-firepower .bt-n,.s-firepower .bt-name,.s-firepower .bt-d,.s-firepower .bt-go{color:#0A0A0A}
 
 /* Video loops: poster image under a lazy muted loop that fades in once it is actually playing */
 video[data-lazy]{opacity:0;transition:opacity .45s var(--ease)}
@@ -932,6 +938,11 @@ address{font-style:normal}
 .slides-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:transform .2s,background .2s}
 .slides-dot[aria-current="true"]::before{background:#fff;transform:scale(1.35)}
 .slides-dot:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.slides-arrow{position:absolute;top:50%;z-index:3;width:42px;height:42px;margin-top:-21px;padding:0;border:1px solid rgba(10,10,10,.18);border-radius:50%;background:rgba(255,255,255,.94);color:#0A0A0A;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -16px rgba(0,0,0,.8)}
+.slides-prev{left:.7rem}.slides-next{right:.7rem}
+.slides-arrow svg{width:18px;height:18px}
+.slides-arrow:hover{background:#fff}
+.slides-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.slides .slide{transition:none}}
 .pod-note{max-width:60ch;margin:0 0 clamp(1.5rem,3vw,2.5rem)}
 .vgrid-pod{grid-template-columns:1fr;gap:2.2rem 1.25rem}

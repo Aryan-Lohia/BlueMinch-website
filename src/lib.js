@@ -198,7 +198,7 @@ function answerBlock(ctx, o = {}) {
   <div class="wrap ans-grid">
     <div>${label(o.kicker || 'The short answer')}<h2 id="ans-h" class="h2 reveal">${o.h || 'What is Blue Minch?'}</h2></div>
     <div>
-      <p class="ans-lead reveal">${esc(s.seo.summary)}</p>
+      <p class="ans-lead reveal">${esc(o.lead || s.seo.summary)}</p>
       <dl class="specs ans-facts reveal">${rows.map(([k, v]) => `<dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       ${o.cta || ''}
     </div>
@@ -218,8 +218,10 @@ function bleedPhoto(ctx, key, o = {}) {
 // off-screen and with reduced motion) plus the dot buttons.
 function slideshow(ctx, keys, o = {}) {
   const sizes = o.sizes || '(min-width:960px) 45vw, 100vw';
+  const arrow = (dir, labelText) => `<button type="button" class="slides-arrow slides-${dir}" aria-label="${labelText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir === 'prev' ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`;
   return `<div class="slides" data-slides role="group" aria-roledescription="carousel" aria-label="${esc(o.aria || 'Photos')}">
     ${keys.map((k, i) => `<div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${keys.length}"${i === 0 ? '' : ' aria-hidden="true"'}>${pic(ctx, k, { sizes })}</div>`).join('')}
+    ${keys.length > 1 ? `${arrow('prev', 'Previous photo')}${arrow('next', 'Next photo')}` : ''}
     <div class="slides-dots" role="group" aria-label="Choose photo">${keys.map((k, i) => `<button type="button" class="slides-dot" aria-label="Photo ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>
   </div>`;
 }

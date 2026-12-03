@@ -48,7 +48,7 @@ const about = {
 </div></section>
 <section class="s-intro L-split tone-white"><div class="wrap split-5050">
   <div>${label('01 — What we are')}<h2 class="h2 reveal">An agency that actually makes the work.</h2>
-  <p class="lead reveal">Blue Minch is an AI-enabled, high-volume video marketing and production agency based in ${esc(s.location.city)}, ${esc(s.location.region)}, built for unbelievable turnaround times and precise execution at scale. Clients send scripts, storyboards and references — we turn them into finished deliverables, quickly and consistently.</p>
+  <p class="lead reveal">Blue Minch is an AI-enabled, high-volume video marketing and production agency built for unbelievable turnaround times and precise execution at scale. Clients send scripts, storyboards and references — we turn them into finished deliverables, quickly and consistently.</p>
   <p class="reveal">${btn(ctx.url('video-marketing-agency-siliguri/'), `Our ${esc(s.location.city)} agency`, 'ghost')}</p></div>
   <div class="split-media">${heroVideo(ctx, 'speakx-news')}</div></div></section>
 <section class="s-numbers L-numerals tone-blue"><div class="wrap">${label('02 — Built for scale')}<h2 class="h2 reveal">Ambition needs infrastructure.</h2>
@@ -79,7 +79,7 @@ ${bleedVideo(ctx, { src: ctx.site.showreel.src, srcSm: ctx.site.showreel.srcSm, 
     <li class="reveal"><span class="mono">03</span><h3>Built to grow before you ask</h3><p>Scalable AI capacity of ${ctx.fig('aiScale')} and workforce expansion in ${ctx.fig('expansion')}.</p></li>
   </ul></div></section>
 <section class="s-resi L-split tone-white"><div class="wrap split-5050 rev">
-  <div class="split-media split-photo">${pic(ctx, 'academy-laptop', { sizes: '(min-width:960px) 45vw, 100vw' })}</div>
+  <div class="split-media split-photo">${slideshow(ctx, rotate(ACADEMY_SLIDES, 'academy-laptop'), { aria: 'Photos from Blue Minch Academy' })}</div>
   <div>${label('04 — Residential ecosystem')}<h2 class="h2 reveal">Talent lives here. Literally.</h2>
   <p class="lead reveal">Our residential editor ecosystem — ${ctx.fig('residential')} residential editors — helps us build, onboard and coordinate production talent at scale.</p>
   <ul class="icons">${[['home', 'Accommodation for editors'], ['build', 'Build talent'], ['onboard', 'Onboard faster'], ['coord', 'Coordinate at scale']].map(([k, t]) => `<li class="reveal">${ICONS[k]}<span>${t}</span></li>`).join('')}</ul></div></div></section>

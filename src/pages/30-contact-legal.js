@@ -1,4 +1,4 @@
-const { esc, label, btn, chip, waLink, pageHero, heroVideo, addressLine, SILIGURI_PATH } = require('../lib');
+const { esc, label, btn, chip, waLink, pageHero, heroVideo, addressLine } = require('../lib');
 const forms = require('../partials/forms');
 
 const enquire = {
@@ -20,7 +20,7 @@ const contact = {
     return `${pageHero(ctx, { kicker: 'Contact us', title: `Enough scrolling. ${chip('speakx-ugc', { eager: true })} Let’s make something.`, sub: 'A brief. A deadline. A ridiculous production requirement. Whatever you’ve got, we’d love to hear it.', ctas: false, reel: false, heroVideoId: 'bullet-live', extra: `<div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('enquire/?type=brief'), 'Discuss Your Requirements', 'ghost')}${wa ? btn(wa, 'WhatsApp us', 'ghost', ' target="_blank" rel="noopener"') : ''}</div>` })}
 <section class="s-form L-form tone-ink" aria-label="Contact form"><div class="wrap form-grid"><div class="form-aside">${label('Direct')}
 <dl class="specs">${[c.email && `<dt class="mono">Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`, c.phone && `<dt class="mono">Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>`, `<dt class="mono">Office</dt><dd><address>${esc(addressLine(ctx.site))}</address>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}</dd>`].filter(Boolean).join('')}</dl>
-<p class="small muted">Blue Minch is a video marketing agency in ${esc(ctx.site.location.city)}. <a href="${ctx.url(SILIGURI_PATH)}">About our ${esc(ctx.site.location.city)} agency</a>.</p></div>${forms.contact()}</div></section>`;
+<p class="small muted">Blue Minch is a video marketing agency.</p></div>${forms.contact()}</div></section>`;
   }
 };
 
