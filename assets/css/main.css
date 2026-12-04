@@ -868,7 +868,6 @@ button.vt-frame:hover .vt-poster{transform:scale(1.04)}
 .vt-frame .play-ico{z-index:2;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
 .vt-sound{position:absolute;left:.75rem;bottom:.7rem;z-index:2;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(4px);transition:.3s var(--ease)}
 button.vt-frame:hover .vt-sound,button.vt-frame:focus-visible .vt-sound{opacity:1;transform:none}
-.vt-frame:has(video.is-on) .play-ico{opacity:0;transform:scale(.8)}
 .vt-vert .vt-frame{aspect-ratio:9/16!important}
 .vt-land .vt-frame{aspect-ratio:16/9!important}
 @media (hover:none){.vt-sound{opacity:1;transform:none}}

@@ -66,7 +66,7 @@ function videoTile(ctx, v, cls = '') {
   return `<figure class="vt ${land ? 'vt-land' : 'vt-vert'} ${cls}" ${data}>
   <button class="vt-frame" type="button" data-video="${esc(ctx.url(v.src))}" data-poster="${esc(ctx.url(v.posterLg || v.poster))}" data-orient="${land ? 'landscape' : 'portrait'}" data-type="file" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)} with sound">
     <img class="vt-poster" style="${fp(v)}" src="${ctx.url(v.poster)}" srcset="${ctx.url(v.poster)} ${land ? 640 : 360}w, ${ctx.url(v.posterLg)} ${land ? 1280 : 720}w" sizes="(min-width:960px) 22vw, 60vw" alt="" loading="lazy" decoding="async">
-    <video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" data-hover aria-hidden="true"></video>
+    <video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${esc(ctx.url(v.loop))}" aria-hidden="true"></video>
     ${playIcon}<span class="vt-sound mono" aria-hidden="true">▶ Watch with sound</span></button>
   <figcaption>${tag}<span class="vt-t">${esc(v.title)}</span></figcaption></figure>`;
 }

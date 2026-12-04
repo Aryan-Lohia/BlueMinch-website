@@ -14,7 +14,28 @@ const server = http.createServer((req, res) => {
     f = path.join(f, 'index.html');
   }
   if (!fs.existsSync(f)) return send404();
-  res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
+  const type = types[path.extname(f)] || 'application/octet-stream';
+  const { size } = fs.statSync(f);
+  const headers = { 'Content-Type': type, 'Content-Length': size };
+  if (type.startsWith('video/')) {
+    headers['Accept-Ranges'] = 'bytes';
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+      if (start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+        return res.end();
+      }
+      headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+      headers['Content-Length'] = end - start + 1;
+      res.writeHead(206, headers);
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(f, { start, end }).pipe(res);
+    }
+  }
+  res.writeHead(200, headers);
+  if (req.method === 'HEAD') return res.end();
   fs.createReadStream(f).pipe(res);
   function send404() { res.writeHead(404, { 'Content-Type': types['.html'] }); fs.createReadStream(path.join(ROOT, '404.html')).pipe(res); }
 });

@@ -123,46 +123,30 @@
   });
 
   /* ---------- Lazy video previews + full-screen modal ---------- */
-  // Muted loops: load near the viewport, play while visible, pause off-screen. Tiles marked data-hover play on
-  // hover where a mouse is available (in view on touch). Reduced motion: never load — the poster stays.
+  // Start muted previews as they enter view. Keep posters for reduced motion.
   var lazy = $$('video[data-lazy]');
-  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var small = window.matchMedia('(max-width: 719px)').matches;
-  var load = function (v) { if (!v.getAttribute('src')) { v.src = (small && v.getAttribute('data-lazy-sm')) || v.getAttribute('data-lazy'); } };
+  var small = window.matchMedia('(max-width: 719px)');
   var play = function (v) {
-    load(v);
-    var start = function () { var p = v.play(); p && p.catch(function () {}); };
-    if (v.readyState >= 2) start();
-    else { v.addEventListener('loadeddata', start, { once: true }); v.addEventListener('canplay', start, { once: true }); }
+    v.muted = true;
+    if (!v.hasAttribute('src')) {
+      v.src = (small.matches && v.getAttribute('data-lazy-sm')) || v.getAttribute('data-lazy');
+    }
+    var pending = v.play();
+    if (pending) pending.catch(function () {});
   };
   lazy.forEach(function (v) {
     v.addEventListener('playing', function () { v.classList.add('is-on'); });
-    if (reduce) return;
-    if (canHover && v.hasAttribute('data-hover')) {
-      var host = v.closest('.vt-frame') || v.parentNode;
-      host.addEventListener('mouseenter', function () { play(v); });
-      host.addEventListener('mouseleave', function () { v.pause(); });
-      host.addEventListener('focus', function () { play(v); });
-      host.addEventListener('blur', function () { v.pause(); });
-    }
   });
   if (!reduce && 'IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var v = e.target, hoverOnly = canHover && v.hasAttribute('data-hover');
-        if (e.isIntersecting) { if (!hoverOnly) play(v); }
-        else if (v.getAttribute('src')) v.pause(); });
-    }, { rootMargin: '120px', threshold: 0.25 });
-    lazy.forEach(function (v) { if (!v.closest('.adv-reels')) vio.observe(v); });
-    var gate = d.querySelector('.s-adv'), bg = $$('.adv-reels video[data-lazy]');
-    if (gate && bg.length) {
-      new IntersectionObserver(function (es) {
-        var on = es.some(function (e) { return e.isIntersecting; });
-        bg.forEach(function (v, i) {
-          if (on) setTimeout(function () { play(v); }, (i % 6) * 120);
-          else if (v.getAttribute('src')) v.pause();
-        });
-      }, { rootMargin: '80px', threshold: 0.08 }).observe(gate);
-    }
+      es.forEach(function (e) {
+        if (e.isIntersecting) play(e.target);
+        else e.target.pause();
+      });
+    });
+    lazy.forEach(function (v) { vio.observe(v); });
+  } else if (!reduce) {
+    lazy.forEach(play);
   }
   // Video pop-up. Opens in-page (never navigates to the file). A history entry is pushed on open so the browser or
   // Android Back button closes the pop-up and stays on the page; closing with X/Esc/backdrop pops that entry again.
