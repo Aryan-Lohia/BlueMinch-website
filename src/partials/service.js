@@ -2,7 +2,7 @@
 // Order: hero split + art → showreel band → portfolio strip → intro asym → split columns → capabilities sticky list →
 // proof numerals → manifesto statement → illustrated timeline → FAQ with side art → giant-type CTA.
 // `d.alt` swaps the colour pair (caps/proof/CTA) so neighbouring service pages don't look identical either.
-const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, phoneRow, bleedVideo } = require('../lib');
+const { esc, label, btn, videoTile, timeline, ctaBand, pageHero, phoneRow, bleedVideo, processH2 } = require('../lib');
 
 function ytSrc(id) {
   return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
@@ -63,7 +63,7 @@ ${embeds ? `
     <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
   </div>
   <div class="wrap">${embedGrid}</div>
-</section>` : vids.length ? `
+</section>` : vids.length && d.portfolioStrip !== false ? `
 <section class="s-play L-strip tone-white" aria-labelledby="pf-h">
   <div class="wrap strip-head">
     <div>${label('01 — Portfolio')}<h2 id="pf-h" class="h2 reveal">${d.portfolioH}</h2></div>
@@ -85,7 +85,7 @@ ${hasStats ? (T.proof === 'ink'
   : `<section class="s-proof L-numerals tone-pop" aria-label="${esc(d.name)} in numbers"><div class="wrap"><div class="numbers numbers-row">${d.stats.map((id) => ctx.stat(id, 'num-row reveal')).join('')}</div></div></section>`) : ''}
 <section class="s-statement L-quote tone-white"><div class="wrap quote-wrap"><p class="statement reveal">${d.statement}</p>${d.statementSub ? `<p class="lead reveal">${d.statementSub}</p>` : ''}</div></section>
 <section class="s-flow L-timeline tone-paper" aria-labelledby="pr-h">
-  <div class="wrap"><div class="split-head${d.processStack ? ' stack-head' : ''}">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${d.processH}</h2></div>${timeline(d.process)}</div>
+  <div class="wrap"><div class="split-head">${label('03 — Process')}<h2 id="pr-h" class="h2 reveal">${processH2(d.processH, d.processAccent)}</h2></div>${timeline(d.process)}</div>
 </section>
 ${ctx.faq(d.faq(ctx), undefined, undefined, { tone: 'white' })}
 ${ctaBand(ctx, d.cta, { tone: T.cta, kicker: d.ctaKicker || 'Your move', sub: 'Give us a brief. Experience our execution.', primary: d.ctaPrimary })}

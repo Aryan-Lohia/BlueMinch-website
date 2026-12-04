@@ -1,6 +1,7 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
-const { esc, label, btn, photo, clientWall, timeline, ctaBand, chip, fp, vById, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH } = require('../lib');
+const { esc, label, btn, photo, clientWall, timeline, ctaBand, chip, fp, vById, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH, processH2 } = require('../lib');
 const nav = require('../partials/nav');
+const forms = require('../partials/forms');
 
 module.exports = {
   path: '',
@@ -20,12 +21,24 @@ module.exports = {
       'Influencer Marketing': 'Smaller followings. Meaningful connections.'
     };
     
+    const advRows = [
+      ['astrotalk-ai-ad', 'dashverse-ai-ad', 'speakx-news', 'kuku-commando'],
+      ['frnd-ai-ugc', 'learnup-ugc', 'ugc-buddy-1', 'inf-reel-1'],
+      ['superup', 'voxy-avatar-ad', 'beast-tamer', 'bullet-talking-head']
+    ];
+    const advCell = (id, live) => {
+      const v = vById(ctx, id);
+      const vid = live ? `<video style="${fp(v)}" muted loop playsinline preload="none" data-lazy="${ctx.url(v.loop)}" poster="${ctx.url(v.poster)}" aria-hidden="true"></video>` : '';
+      return `<div class="adv-cell"><img style="${fp(v)}" src="${ctx.url(v.poster)}" alt="" width="360" height="640" decoding="async">${vid}</div>`;
+    };
+    const advGallery = `<div class="adv-reels" aria-hidden="true">${advRows.map((row) => `<div class="adv-row"><div class="adv-track">${[...row, ...row].map((id) => advCell(id, true)).join('')}</div></div>`).join('')}</div><div class="adv-veil" aria-hidden="true"></div>`;
+
     return `
 <!-- S01 Hero — L-hero / paper -->
 <section class="s-hero L-hero tone-paper" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-top mono reveal"><span>Blue Minch® / Video marketing agency</span><span>Est. ${esc(s.brand.founded)}</span><span class="hide-sm">${esc(s.brand.origin)}</span></div>
-    <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} videos.<br>A lot ${chip('buddy-1', { eager: true })} of them.</h1>
+    <h1 id="h1" class="display split">We make ${chip('speakx-news', { eager: true })} <span class="word-blue">videos</span>.<br>A lot ${chip('buddy-1', { eager: true })} of them.</h1>
     <div class="hero-foot">
       <p class="lead reveal">“We’re a high-volume, AI-enabled video production company built for brands that need ridiculous production bandwidth, fast turnaround and precise execution.”</p>
       <div class="btns reveal">${btn(ctx.url('enquire/'), 'Get a Free Sample')}${btn(ctx.url('work/'), 'Watch Our Work', 'ghost')}</div>
@@ -36,7 +49,7 @@ module.exports = {
 <!-- Showreel band — L-bleed / image (client footage, muted loop; tap for full screen) -->
 <section class="s-band s-band-reel L-bleed tone-image" aria-label="Showreel">
   <div class="band-media"><video class="band-video" muted loop playsinline preload="none" data-lazy="${ctx.url(s.showreel.src)}" data-lazy-sm="${ctx.url(s.showreel.srcSm)}" poster="${ctx.url(s.showreel.poster)}" aria-hidden="true"></video></div>
-  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br>Unbelievable TAT.</p>
+  <div class="wrap band-cap"><p class="band-kicker mono">Ads · AI · UGC · MicroDrama · Podcasts · Influencers</p><p class="band-line">Ridiculous bandwidth.<br><span class="word-blue">Unbelievable TAT</span>.</p>
     <button class="btn btn-ghost band-play" type="button" data-video="${ctx.url(s.showreel.src)}" data-poster="${ctx.url(s.showreel.poster)}" data-orient="landscape" data-type="file" data-title="${esc(s.showreel.title)}"><span>Play the reel</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button></div>
 </section>
 
@@ -83,11 +96,12 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 
 <!-- S05 Production advantage — L-sticky / blue -->
 <section class="s-adv L-sticky tone-blue" aria-labelledby="adv-h">
+  ${advGallery}
   <div class="wrap sticky-grid">
     <div class="sticky-col">${label('04 — Why us')}<h2 id="adv-h" class="h2 reveal">Your deadline is our <span class="nw">warm-up.</span></h2>
       <p class="reveal">Speed isn’t a slogan here. It comes from how we’re built: ${ctx.fig('professionals')} full-time professionals on ${ctx.fig('workstations')} in-house workstations, a residential editor ecosystem, our own academy feeding new talent, and AI-enabled workflows checked by people.</p></div>
     <ul class="sticky-list">
-      ${[['Ridiculous bandwidth', 'Capacity most teams can’t build internally.'], ['Unbelievable TAT', 'Turnaround built into the operating structure, not promised in a pitch.'], ['Surgical precision', 'Every deliverable checked against the agreed requirements.'], ['In-house production control', 'Our floor, our people, our process.'], ['Scale without growing pains', `Workforce expansion in ${ctx.fig('expansion')}.`], ['AI-powered, human-perfected', 'AI speeds it up. People make it right.']]
+      ${[['Ridiculous bandwidth', `With a team of ${ctx.figText('professionals')} on ${ctx.figText('workstations')} workstations, we decide our own capacity.`], ['Unbelievable TAT', `Standard AI ads are built for ${ctx.figText('adTat')}, because the editors are already on the floor when the brief arrives.`], ['Surgical precision', 'The same in-house team that makes the file checks it against the brief before it ships.'], ['In-house production control', `The job stays on our ${ctx.figText('space')} floor. We don’t pass it to a vendor halfway through.`], ['Scale without growing pains', `The academy feeds the floor, so the team can grow in ${ctx.figText('expansion')} instead of a hiring scramble.`], ['AI-powered, human-perfected', 'AI shortens the make. A person still signs off every file against the brief.']]
         .map(([t, d], i) => `<li class="reveal"><span class="mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${d}</p></li>`).join('')}
     </ul>
   </div>
@@ -139,8 +153,8 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <!-- S10 Production workflow — L-timeline / paper -->
 <section class="s-flow L-timeline tone-paper" aria-labelledby="flow-h">
   <div class="wrap">
-    <div class="split-head">${label('08 — Workflow')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
-    ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.' }])}
+    <div class="split-head">${label('08 — Workflow')}<h2 id="flow-h" class="h2 reveal">${processH2('Brief. Build. Ship. Repeat.')}</h2></div>
+    ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.', cta: { href: ctx.url('enquire/'), label: 'Try now' } }])}
   </div>
 </section>
 
@@ -148,8 +162,8 @@ ${answerBlock(ctx, { tone: 'paper', kicker: 'The short answer', h: 'What is Blue
 <section class="s-lang L-statement tone-ink" aria-labelledby="lang-h">
   <div class="wrap">
     ${label('09 — Languages')}
-    <h2 id="lang-h" class="statement reveal">We speak content. <em class="serif">In ten languages.</em></h2>
-    <ul class="langs">${s.languages.map((l, i) => `<li class="reveal${i % 3 === 1 ? ' alt' : ''}"><span class="ln">${esc(l.name)}</span>${l.native !== l.name ? `<span class="lnat" lang="${LANGCODE[l.name]}">${esc(l.native)}</span>` : ''}</li>`).join('')}</ul>
+    <h2 id="lang-h" class="statement reveal">We speak content. <em class="serif">In <span class="word-pop">ten languages</span>.</em></h2>
+    <ul class="langs">${s.languages.map((l, i) => `<li class="reveal${l.name === 'Hindi' || l.name === 'English' ? ' hot' : i % 3 === 1 ? ' alt' : ''}"><span class="ln">${esc(l.name)}</span>${l.native !== l.name ? `<span class="lnat" lang="${LANGCODE[l.name]}">${esc(l.native)}</span>` : ''}</li>`).join('')}</ul>
     <p class="note mono">Content is produced in the language selected by the client, subject to the specific production requirements and availability of appropriate talent.</p>
   </div>
 </section>
@@ -182,6 +196,7 @@ ${ctx.faq([
 
 <!-- S14 Final CTA -->
 ${ctaBand(ctx, s.closingLine.text, { tone: 'blue', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.' })}
+${forms.quick(ctx)}
 `;
   }
 };

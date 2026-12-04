@@ -1,7 +1,7 @@
 // Local landing page for "video marketing agency in Siliguri" (and the long-tail around it).
 // Written as a genuine page, not a doorway: it answers who we are, what a Siliguri business gets, how to start, and carries
 // location facts from content/site.json (location + seo). Nothing here invents clients, awards, reviews or an address.
-const { esc, label, btn, chip, pageHero, timeline, ctaBand, answerBlock, addressLine, SILIGURI_PATH } = require('../lib');
+const { esc, label, btn, chip, pageHero, timeline, ctaBand, answerBlock, addressLine, SILIGURI_PATH, processH2 } = require('../lib');
 const nav = require('../partials/nav');
 
 // How each solution helps a business in Siliguri / North Bengal (one honest line each, linked to the full page).
@@ -60,7 +60,7 @@ ${answerBlock(ctx, { tone: 'ink', kicker: 'The short answer', h: `Who is Blue Mi
 <section class="s-caps L-tiles tone-ink" aria-labelledby="brief-h"><div class="wrap">${label('02 — Briefs we’re built for')}<h2 id="brief-h" class="h2 reveal">Every kind of ${esc(l.city)} business has a story to sell.</h2>
   <ol class="tiles">${BRIEFS.map((b, i) => `<li class="tile tile-${i % 4} reveal"><span class="mono">${String(i + 1).padStart(2, '0')}</span><h3>${esc(b)}</h3></li>`).join('')}</ol></div></section>
 <section class="s-flow L-timeline tone-paper" aria-labelledby="flow-h">
-  <div class="wrap"><div class="split-head">${label('03 — How it works')}<h2 id="flow-h" class="h2 reveal">Brief. Build. Ship. Repeat.</h2></div>
+  <div class="wrap"><div class="split-head">${label('03 — How it works')}<h2 id="flow-h" class="h2 reveal">${processH2('Brief. Build. Ship. Repeat.')}</h2></div>
   ${timeline([{ t: 'Drop the brief', d: 'Scripts, storyboards, references, requirements.' }, { t: 'Test the waters', d: 'Start with a free sample.' }, { t: 'Unleash the army', d: 'We put the right team on your volume.' }, { t: 'Ship, scale, repeat', d: 'Deliver, test, go again.' }])}</div>
 </section>
 ${ctx.faq(faqs, `Video marketing in ${l.city}: straight answers.`, 'FAQ', { tone: 'white' })}

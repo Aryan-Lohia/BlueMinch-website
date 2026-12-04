@@ -152,7 +152,7 @@
       "qualifier": "Pending confirmation: guaranteed capacity vs. expansion target (PRD §5 Q2)."
     },
     "dramaHours": {
-      "value": "100+",
+      "value": "200+",
       "unit": "hrs",
       "label": "of MicroDrama produced",
       "verified": true
@@ -273,71 +273,85 @@
     {
       "name": "AstroTalk",
       "logo": "assets/media/logos/astrotalk.webp",
+      "url": "https://astrotalk.com/",
       "permission": "pending"
     },
     {
       "name": "PocketFM",
       "logo": "assets/media/logos/pocketfm.webp",
+      "url": "https://pocketfm.com/",
       "permission": "pending"
     },
     {
       "name": "UpGrad",
       "logo": "assets/media/logos/upgrad.webp",
+      "url": "https://www.upgrad.com/",
       "permission": "pending"
     },
     {
       "name": "HitWicket",
       "logo": "assets/media/logos/hitwicket.webp",
+      "url": "https://www.hitwicket.com/",
       "permission": "pending"
     },
     {
       "name": "UniCard",
       "logo": "assets/media/logos/unicard.webp",
+      "url": "https://www.getunicard.com/",
       "permission": "pending"
     },
     {
       "name": "Kuku",
       "logo": "assets/media/logos/kuku.webp",
+      "url": "https://kukufm.com/",
       "permission": "pending"
     },
     {
       "name": "Orcafy",
       "logo": "assets/media/logos/orcafy.webp",
+      "url": "https://orcafy.com/",
       "permission": "pending"
     },
     {
       "name": "Nubra",
       "logo": "assets/media/logos/nubra.webp",
+      "url": "https://nubra.io/",
       "permission": "pending"
     },
     {
       "name": "Frnd",
       "logo": "assets/media/logos/frnd.webp",
+      "url": "https://frnd.app/",
       "permission": "pending"
     },
     {
       "name": "SpeakX",
       "logo": "assets/media/logos/speakx.webp",
+      "url": "https://www.speakx.in/",
       "permission": "pending"
     },
     {
       "name": "SuperNova",
       "logo": "assets/media/logos/supernova.webp",
+      "url": "https://supernova.ai/",
       "permission": "pending"
     },
     {
       "name": "Seekho",
       "logo": "assets/media/logos/seekho.webp",
+      "url": "https://seekho.in/",
       "permission": "pending"
     },
     {
       "name": "Stan Shop",
       "logo": "assets/media/logos/stan-shop.webp",
+      "url": "https://www.stan.store/",
       "permission": "pending"
     },
     {
       "name": "tfd",
       "logo": "assets/media/logos/tfd.webp",
+      "url": "https://www.tfd.co.in/",
       "permission": "pending"
     }
   ],

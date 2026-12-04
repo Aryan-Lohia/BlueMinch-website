@@ -39,8 +39,10 @@ function makeCtx(site, page, root) {
 
 const label = (t, cls = '') => `<p class="label mono ${cls}"><span class="rec" aria-hidden="true"></span>${esc(t)}</p>`;
 
-const btn = (href, text, kind = 'primary', extra = '') =>
-  `<a class="btn btn-${kind}" href="${href}"${extra}><span>${esc(text)}</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>`;
+const btn = (href, text, kind = 'primary', extra = '') => {
+  const [k, ...rest] = String(kind).split(/\s+/);
+  return `<a class="${['btn', 'btn-' + k, ...rest].join(' ')}" href="${href}"${extra}><span>${esc(text)}</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>`;
+};
 
 const playIcon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="play-ico"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 20v24l19-12z" fill="currentColor"/></svg>`;
 
@@ -122,9 +124,12 @@ function photo(ctx, key, cls = '') {
 
 function clientWall(ctx) {
   const list = ctx.site.clients.filter((c) => c.permission === 'granted' || ctx.site.showPendingClients);
+  const link = (c, inner) => c.url
+    ? `<a class="logo-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.name)} (opens in a new tab)">${inner}</a>`
+    : inner;
   const item = (c) => c.logo
-    ? `<li class="logo logo-img"><img src="${ctx.url(c.logo)}" alt="${esc(c.name)}" loading="lazy" decoding="async"></li>`
-    : `<li class="logo logo-text"><span>${esc(c.name)}</span></li>`;
+    ? `<li class="logo logo-img">${link(c, `<img src="${ctx.url(c.logo)}" alt="" loading="lazy" decoding="async">`)}</li>`
+    : `<li class="logo logo-text">${link(c, `<span>${esc(c.name)}</span>`)}</li>`;
   const row = (arr, rev) => `<div class="marquee${rev ? ' rev' : ''}"><ul class="marquee-track">${arr.map(item).join('')}</ul><ul class="marquee-track" aria-hidden="true">${arr.map(item).join('')}</ul></div>`;
   // logos and wordmarks alternate so each row mixes both
   const withLogo = list.filter((c) => c.logo), noLogo = list.filter((c) => !c.logo), mixed = [];
@@ -135,7 +140,7 @@ function clientWall(ctx) {
 
 function timeline(steps, cls = '') {
   return `<ol class="timeline ${cls}" style="--n:${steps.length}">${steps.map((s, i) => `
-  <li class="tl-step reveal" style="--i:${i}"><span class="tl-tc mono">${'0' + (i + 1)} / ${'0' + steps.length}</span><span class="tl-dot" aria-hidden="true"></span><h3 class="tl-h">${esc(s.t)}</h3>${s.d ? `<p>${esc(s.d)}</p>` : ''}</li>`).join('')}</ol>`;
+  <li class="tl-step reveal" style="--i:${i}"><span class="tl-tc mono">${'0' + (i + 1)} / ${'0' + steps.length}</span><span class="tl-dot" aria-hidden="true"></span><h3 class="tl-h">${esc(s.t)}</h3>${s.d ? `<p>${esc(s.d)}</p>` : ''}${s.cta ? btn(s.cta.href, s.cta.label, 'primary tl-try') : ''}</li>`).join('')}</ol>`;
 }
 
 function ctaBand(ctx, line, opts = {}) {
@@ -229,4 +234,20 @@ function slideshow(ctx, keys, o = {}) {
 // Every distinct shot from the Academy Drive folder, in slideshow order.
 const ACADEMY_SLIDES = ['academy-door', 'academy-room', 'academy-editor', 'academy-s1', 'academy-pair', 'academy-s3', 'academy-laptop', 'academy-s2', 'academy-row', 'academy-s4'];
 
-module.exports = { slideshow, ACADEMY_SLIDES, answerBlock, addressLine, SILIGURI_PATH, bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon };
+/** Process / workflow section h2: first sentence on line 1, remainder on line 2; optional accent phrase in orange. */
+function processH2(h, accent) {
+  if (!h) return '';
+  const dot = h.indexOf('. ');
+  if (dot === -1) return esc(h);
+  let line1 = h.slice(0, dot + 1);
+  const line2 = h.slice(dot + 2);
+  if (accent) {
+    const i = line1.toLowerCase().indexOf(String(accent).toLowerCase());
+    if (i >= 0) {
+      line1 = esc(line1.slice(0, i)) + '<span class="word-pop">' + esc(line1.slice(i, i + accent.length)) + '</span>' + esc(line1.slice(i + accent.length));
+    } else line1 = esc(line1);
+  } else line1 = esc(line1);
+  return line1 + '<br><span class="process-h-l2">' + esc(line2) + '</span>';
+}
+
+module.exports = { slideshow, ACADEMY_SLIDES, answerBlock, addressLine, SILIGURI_PATH, bleedPhoto, chip, heroVideo, fp, esc, slug, makeCtx, label, btn, videoTile, showreel, photo, pic, phone, phoneRow, bleedVideo, photoStrip, vById, clientWall, timeline, ctaBand, waLink, pageHero, playIcon, processH2 };

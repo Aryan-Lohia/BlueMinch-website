@@ -76,6 +76,7 @@ const pages = [
     statement: `Scale your agency. ${chip('academy-pair')} Not your payroll.`,
     statementSub: 'Your clients stay yours. Your success. Our best-kept secret.',
     processH: 'You win the client. We handle the rest.',
+    processAccent: 'win the client',
     process: [{ t: 'Get aligned', d: 'Your standards, formats and workflow.' }, { t: 'Test our execution', d: 'Start with a free sample.' }, { t: 'Plug in our army', d: 'A team sized to your pipeline.' }, { t: 'Deliver under your brand', d: 'Your name on the work.' }, { t: 'Grow together', d: 'Scale up as you win more.' }],
     faq: (ctx) => [
       { q: 'Will you ever contact our clients?', a: 'No — unless you explicitly ask us to. Your clients stay yours.' },
@@ -85,7 +86,7 @@ const pages = [
     cta: 'Go win bigger clients.'
   }),
   servicePage({
-    name: 'UGC Content', heroVideoId: 'ugc-buddy-1', alt: true, path: 'solutions/ugc-content/', category: 'UGC', only: 'ugc',
+    name: 'UGC Content', heroVideoId: 'ugc-buddy-1', alt: true, path: 'solutions/ugc-content/', category: 'UGC', only: 'ugc', portfolioStrip: false,
     phones: ['ugc-buddy-1', 'ugc-buddy-2', 'ugc-speakx-1', 'ugc-speakx-2', 'ugc-bmvx868', 'ugc-bmvx1195', 'ugc-bmvx1295', 'ugc-bmvx1297'], phonesH: 'Made for the feed. <em class="serif">Not the billboard.</em>', spec: 'inferred',
     title: 'UGC Content Agency in Siliguri',
     description: 'UGC video production from Siliguri: real and AI creators, ten languages including Bengali, Hindi and Nepali, and content that looks organic and scales.',
@@ -148,7 +149,6 @@ const pages = [
     stats: ['influencers'],
     statement: `Find your people. ${chip('speakx-ugc')} We’ll handle the rest.`,
     processH: 'From brief to buzz.',
-    processStack: true,
     process: [{ t: 'Understand your brand', d: 'Goals and audience.' }, { t: 'Find the right creators', d: 'From our network.' }, { t: 'Coordinate the campaign', d: 'Briefs, timelines, reviews.' }, { t: 'Review and go live', d: 'Content checked before posting.' }],
     faq: (ctx) => [{ q: 'How big is your creator network?', a: `Our influencer network is ${ctx.fig('influencers')} creators.` }, sample(ctx), pricing],
     cta: 'Find your people. We’ll handle the rest.', ctaPrimary: 'Discuss Your Campaign'

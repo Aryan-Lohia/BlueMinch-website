@@ -99,7 +99,7 @@ function footer(ctx) {
   ].filter(Boolean).join('');
   return `<footer class="site-footer">
   <div class="wrap">
-    <p class="foot-mega" aria-hidden="true">EXECUTION IS EVERYTHING.</p>
+    <p class="foot-mega" aria-hidden="true">EXECUTION IS <span class="word-pop">EVERYTHING</span>.</p>
     <div class="foot-cols">
       <div class="foot-brand">
         <img src="${ctx.asset('img/logo-color.png')}" alt="${esc(s.brand.name)}" width="202" height="59" loading="lazy">

@@ -98,6 +98,7 @@
         t.hidden = !ok || t.hasAttribute('data-subhide'); if (!t.hidden) shown++;
       });
       var empty = $('.empty', grid); if (empty) empty.hidden = shown > 0;
+      if (typeof relayoutHscroll === 'function') requestAnimationFrame(relayoutHscroll);
       if (sub) { sub.hidden = val !== 'AI Ads'; if (val !== 'AI Ads') $$('button', sub).forEach(function (b, i) { b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); }); }
       if (push && group.hasAttribute('data-url') && history.replaceState) {
         var u = new URL(location.href); if (val === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', val); history.replaceState(null, '', u);
@@ -110,7 +111,9 @@
         var shown = 0;
         $$('.vt', grid).forEach(function (t) { var inParent = t.getAttribute('data-cat') === group.getAttribute('data-parent');
           var ok = inParent && (v === 'all' || t.getAttribute('data-sub') === v); t.hidden = !ok; if (ok) shown++; });
-        var empty = $('.empty', grid); if (empty) empty.hidden = shown > 0; return;
+        var empty = $('.empty', grid); if (empty) empty.hidden = shown > 0;
+        if (typeof relayoutHscroll === 'function') requestAnimationFrame(relayoutHscroll);
+        return;
       }
       apply(b.getAttribute('data-filter'), true); }); });
     if (group.hasAttribute('data-url')) {
@@ -126,7 +129,12 @@
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var small = window.matchMedia('(max-width: 719px)').matches;
   var load = function (v) { if (!v.getAttribute('src')) { v.src = (small && v.getAttribute('data-lazy-sm')) || v.getAttribute('data-lazy'); } };
-  var play = function (v) { load(v); var p = v.play(); p && p.catch(function () {}); };
+  var play = function (v) {
+    load(v);
+    var start = function () { var p = v.play(); p && p.catch(function () {}); };
+    if (v.readyState >= 2) start();
+    else { v.addEventListener('loadeddata', start, { once: true }); v.addEventListener('canplay', start, { once: true }); }
+  };
   lazy.forEach(function (v) {
     v.addEventListener('playing', function () { v.classList.add('is-on'); });
     if (reduce) return;
@@ -144,7 +152,17 @@
         if (e.isIntersecting) { if (!hoverOnly) play(v); }
         else if (v.getAttribute('src')) v.pause(); });
     }, { rootMargin: '120px', threshold: 0.25 });
-    lazy.forEach(function (v) { vio.observe(v); });
+    lazy.forEach(function (v) { if (!v.closest('.adv-reels')) vio.observe(v); });
+    var gate = d.querySelector('.s-adv'), bg = $$('.adv-reels video[data-lazy]');
+    if (gate && bg.length) {
+      new IntersectionObserver(function (es) {
+        var on = es.some(function (e) { return e.isIntersecting; });
+        bg.forEach(function (v, i) {
+          if (on) setTimeout(function () { play(v); }, (i % 6) * 120);
+          else if (v.getAttribute('src')) v.pause();
+        });
+      }, { rootMargin: '80px', threshold: 0.08 }).observe(gate);
+    }
   }
   // Video pop-up. Opens in-page (never navigates to the file). A history entry is pushed on open so the browser or
   // Android Back button closes the pop-up and stays on the page; closing with X/Esc/backdrop pops that entry again.
@@ -303,7 +321,7 @@
     });
   });
 
-  // Photo slideshows: cross-fade every 4.5s; pauses on hover/focus and off-screen; never auto-advances under reduced motion.
+  // Photo slideshows: cross-fade (default 3.2s; override with data-interval ms); pauses on hover/focus and off-screen.
   $$('[data-slides]').forEach(function (box) {
     var slides = $$('.slide', box), dots = $$('.slides-dot', box), cur = 0, timer = null, inView = false, held = false;
     if (slides.length < 2) return;
@@ -313,7 +331,8 @@
       dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
     };
     var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
-    var go = function () { stop(); if (!reduce && inView && !held && !document.hidden) timer = setInterval(function () { show(cur + 1); }, 4500); };
+    var interval = parseInt(box.getAttribute('data-interval'), 10) || 3200;
+    var go = function () { stop(); if (!reduce && inView && !held && !document.hidden) timer = setInterval(function () { show(cur + 1); }, interval); };
     dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); go(); }); });
     var prev = $('.slides-prev', box), next = $('.slides-next', box);
     if (prev) prev.addEventListener('click', function () { show(cur - 1); go(); });
@@ -343,5 +362,82 @@
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(movePx); } }, { passive: true });
     movePx();
+  }
+
+  /* ---------- Horizontal scroll strips: wheel, fit-center, gentle autoscroll ---------- */
+  // Portfolio .hstrip grids are manual-only (autoscroll fought scroll-snap and felt glitchy).
+  var hscrollSel = '.phones, .hstrip, .bts, .army-strip';
+  var hscrollAutoSel = '.phones, .bts, .army-strip';
+  var hscrollEls = $$(hscrollSel);
+  var hscrollAutoEls = $$(hscrollAutoSel);
+  var syncHscrollLayout = function (el) {
+    if (!el.classList.contains('phones')) return;
+    el.classList.toggle('phones--scroll', el.scrollWidth > el.clientWidth + 2);
+  };
+  hscrollEls.forEach(function (el) {
+    syncHscrollLayout(el);
+    el.addEventListener('wheel', function (e) {
+      if (el.scrollWidth <= el.clientWidth + 2) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+      el._hscrollPause = true;
+      clearTimeout(el._hscrollPauseT);
+      el._hscrollPauseT = setTimeout(function () { el._hscrollPause = false; }, 2800);
+    }, { passive: false });
+    var pause = function () { el._hscrollPause = true; };
+    var resume = function () { el._hscrollPause = false; };
+    el.addEventListener('pointerdown', pause);
+    el.addEventListener('touchstart', pause, { passive: true });
+    el.addEventListener('pointerup', function () { clearTimeout(el._hscrollPauseT); el._hscrollPauseT = setTimeout(resume, 1200); });
+    el.addEventListener('touchend', function () { clearTimeout(el._hscrollPauseT); el._hscrollPauseT = setTimeout(resume, 1200); });
+    el.addEventListener('mouseenter', pause);
+    el.addEventListener('mouseleave', resume);
+    el.addEventListener('focusin', pause);
+    el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) resume(); });
+  });
+  var relayoutHscroll = function () { hscrollEls.forEach(syncHscrollLayout); };
+  window.addEventListener('load', relayoutHscroll);
+  window.addEventListener('resize', relayoutHscroll);
+  if (!reduce && hscrollAutoEls.length) {
+    var dir = {}, lastT = 0, pxPerMs = 0.028;
+    hscrollAutoEls.forEach(function (el, i) { el._hscrollId = 'hs' + i; dir[el._hscrollId] = 1; });
+    var stepHscroll = function (t) {
+      if (!lastT) lastT = t;
+      var dt = Math.min(48, t - lastT);
+      lastT = t;
+      hscrollAutoEls.forEach(function (el) {
+        if (el._hscrollPause || el.scrollWidth <= el.clientWidth + 2 || document.hidden) return;
+        var r = el.getBoundingClientRect();
+        if (r.bottom < 40 || r.top > window.innerHeight - 40) return;
+        var max = el.scrollWidth - el.clientWidth, d = dir[el._hscrollId];
+        el.scrollLeft += d * pxPerMs * dt;
+        if (el.scrollLeft <= 0) { el.scrollLeft = 0; dir[el._hscrollId] = 1; }
+        else if (el.scrollLeft >= max - 1) { el.scrollLeft = max; dir[el._hscrollId] = -1; }
+      });
+      requestAnimationFrame(stepHscroll);
+    };
+    requestAnimationFrame(stepHscroll);
+  }
+
+  // Homepage: once the solutions block has scrolled above the viewport, open a short enquiry dialog.
+  var qe = d.getElementById('qe'), gate = d.querySelector('.s-firepower');
+  if (qe && gate && typeof qe.showModal === 'function') {
+    var qeShown = false;
+    var openQe = function () {
+      if (qeShown || qe.open) return;
+      qeShown = true;
+      qe.showModal();
+      d.body.classList.add('qe-open');
+      var first = qe.querySelector('input:not([type="hidden"])');
+      if (first) first.focus();
+    };
+    var closeQe = function () { if (qe.open) qe.close(); };
+    qe.addEventListener('close', function () { d.body.classList.remove('qe-open'); });
+    qe.querySelector('[data-qe-close]').addEventListener('click', closeQe);
+    qe.addEventListener('click', function (e) { if (e.target === qe) closeQe(); });
+    var pastGate = function () { if (gate.getBoundingClientRect().bottom < 72) openQe(); };
+    window.addEventListener('scroll', pastGate, { passive: true });
+    pastGate();
   }
 })();
