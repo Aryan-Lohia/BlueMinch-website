@@ -242,7 +242,7 @@ async function settle(page) {
       const popupP = page.waitForEvent('popup', { timeout: 5000 }).catch(() => null);
       await page.click(`${f} button[type=submit]`);
       const opened = await page.evaluate(() => (window.__wa && window.__wa[0]) || '');
-      assert(/wa\.me\/916294804277\?text=/.test(opened), opened.slice(0, 180));
+      assert(/wa\.me\/918101414114\?text=/.test(opened), opened.slice(0, 180));
       const text = new URL(opened).searchParams.get('text') || '';
       assert(/qa@example.com/.test(text), 'email missing: ' + text.slice(0, 240));
       assert(/QA Tester/.test(text), 'name missing');
